@@ -1,0 +1,87 @@
+{
+  "id": "visualisation-chart-name-missing",
+  "title": "Chart exposes no accessible name or description",
+  "description": "Chart A is an SVG image with no title, description or accessible name. Chart B on the same page exposes a title and a description. Both charts are followed by an equivalent data table, so the difference is the chart's own accessible identity, not the availability of the values.",
+  "service": "explore",
+  "fixtureId": null,
+  "aliases": [],
+  "component": "Unnamed monthly sightings chart (chart A)",
+  "category": "data-visualisation",
+  "classification": "candidate-wcag-failure",
+  "url": "explore/experiments/missing-name/",
+  "fragment": null,
+  "locators": [
+    { "type": "css", "value": "#chart-a svg" }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "comparison-control",
+      "css": "#chart-b svg",
+      "note": "Chart B exposes a title and description through aria-labelledby."
+    }
+  ],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "expectedBehaviour": "A chart that conveys information exposes a non-empty accessible name and, where useful, a description that states its purpose and important trend.",
+  "actualBehaviour": "The SVG has no title, description, aria-label or aria-labelledby. A screen reader encounters an unnamed graphic.",
+  "userImpact": "A screen-reader user cannot tell what the graphic represents without leaving it and inferring the purpose from surrounding text.",
+  "affectedCapabilities": ["screen-reader", "cognitive"],
+  "wcag": [
+    {
+      "criterion": "1.1.1",
+      "status": "candidate",
+      "note": "The chart is non-text content that conveys information and has no text alternative on the graphic itself. The page-level table may satisfy the equivalent-information requirement; no independent review is recorded."
+    }
+  ],
+  "actRules": [],
+  "detection": {
+    "expectedMethods": ["accessibility-tree-inspection", "static-markup-analysis"],
+    "observed": [],
+    "note": "Automated rules can detect an SVG with role img and no name. The experiment requires comparing the two charts rather than relying on a page-level count."
+  },
+  "manualTests": [
+    "Open the accessibility tree and inspect each chart's name and description.",
+    "Navigate the page with a screen reader and record what is announced when each chart is reached."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Navigate to each chart and record the announced role and name.",
+      "status": "not-run",
+      "note": "The procedure has not been performed. Do not infer the announcement from the DOM."
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "Chart A has no accessible name; chart B exposes a non-empty title and description."
+    ],
+    "tests": [
+      "tests/visualisation-experiments.spec.js: only chart B exposes a chart name and description"
+    ],
+    "artifacts": [],
+    "commands": ["npx playwright test tests/visualisation-experiments.spec.js"]
+  },
+  "controlFixtureId": null,
+  "introducedIn": "visualisation-service@2026-12-13",
+  "lastVerified": null,
+  "notApplicable": ["fixtureId", "actRules", "controlFixtureId"],
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test inspects the accessible name of each chart. The screen-reader procedure remains not run."
+  }
+}

@@ -1,0 +1,40 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Species information — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Species information</h1>
+
+  <p class="goose-lede">Four fictional goose species are used throughout the synthetic dataset.</p>
+
+  <div class="goose-notice">
+    <p>Identification text is written for this research playground. It is not a field guide, and the observations are not real records.</p>
+  </div>
+
+  {% for species in speciesList %}
+    <section aria-labelledby="species-{{ species.slug }}">
+      <h2 id="species-{{ species.slug }}">{{ species.name }}</h2>
+      <p><em>{{ species.scientificName }}</em></p>
+      <p>{{ species.summary }}</p>
+
+      <dl class="goose-definition-list">
+        <dt>Typical size</dt>
+        <dd>{{ species.size }}</dd>
+        <dt>Call</dt>
+        <dd>{{ species.call }}</dd>
+        <dt>Records in the synthetic dataset</dt>
+        <dd>{{ species.records }} records; {{ species.total }} recorded sightings; {{ species.missing }} missing counts.</dd>
+        <dt>Years represented</dt>
+        <dd>{{ species.years }}</dd>
+      </dl>
+
+      <p>
+        <a href="{{ siteUrl('explore/statistics/species/' + species.slug + '/') }}">View statistics for {{ species.name }}</a>
+      </p>
+    </section>
+  {% endfor %}
+
+  <h2>Empty results are intentional</h2>
+
+  <p>Greylag goose has no observations in 2024. The <a href="{{ siteUrl('explore/statistics/2024/greylag-goose/') }}">2024 Greylag goose view</a> demonstrates a deterministic empty result rather than a failed load.</p>
+{% endblock %}

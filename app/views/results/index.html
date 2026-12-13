@@ -1,0 +1,106 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Independent test results — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Independent test results</h1>
+
+  <p class="goose-lede">This section is reserved for observed results from independent evaluation. Record a Goose Sighting does not run a scanner and does not manufacture a history.</p>
+
+  <div class="goose-notice goose-notice--warning">
+    <p><strong>No independent Open Scans run has been imported.</strong> There is no latest evaluation date, no detection rate and no historical trend to display. The absence of results is not evidence that any defect is absent.</p>
+    <p>When a dated, versioned result artefact exists, this page will show it and link to the original evidence. Until then, the capability mapping and reference expectations are published without an observed result.</p>
+  </div>
+
+  <h2>What a result would contain</h2>
+
+  <ol class="goose-link-list">
+    <li>The latest evaluation date and the exact configuration.</li>
+    <li>What changed since the previous comparable evaluation.</li>
+    <li>Known defects detected, with matching evidence.</li>
+    <li>Eligible known defects missed, with the scope that made them eligible.</li>
+    <li>Reviewed controls incorrectly flagged, separated from unsupported findings.</li>
+    <li>Newly observed findings requiring review.</li>
+    <li>Journey completion and journey coverage, reported separately from accessibility observations.</li>
+    <li>Conditions evaluated and conditions not evaluated.</li>
+    <li>Engines and versions, with unavailable version fields omitted rather than printed as a placeholder.</li>
+    <li>Links to the original evidence.</li>
+  </ol>
+
+  <h2>Why there is no detection rate yet</h2>
+
+  <p>A detection rate needs a denominator of eligible defects that were actually evaluated under applicable conditions. Without an observed result, a matching methodology and a recorded configuration, any number would be invented.</p>
+
+  <p>The calculation will accept only a non-negative integer number of detections no greater than a positive integer number of eligible evaluated defects. Unsupported, untested and inconclusive cases must not be added to the denominator.</p>
+
+  <h2>Reference coverage</h2>
+
+  <p>This is declared coverage, not observed coverage. It records what the repository has registered and which journeys have an automated completion helper. It does not show whether an independent evaluator covered the journey.</p>
+
+  <p>{{ coverageTotals.journeys }} journeys, {{ coverageTotals.steps }} steps and {{ coverageTotals.scenarios }} scenarios are registered.</p>
+
+  <div class="goose-table-wrapper" tabindex="0" role="region" aria-label="Journey and scenario reference coverage">
+    <table class="goose-table">
+      <caption>Registered journey coverage</caption>
+      <thead>
+        <tr>
+          <th scope="col">Journey</th>
+          <th scope="col">Steps</th>
+          <th scope="col">Scenarios</th>
+          <th scope="col">Automation in this repository</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for journey in journeyCoverage %}
+          <tr>
+            <th scope="row">{{ journey.id }} — {{ journey.title }}</th>
+            <td>{{ journey.steps }}</td>
+            <td>{{ journey.scenarios }}</td>
+            <td>{{ journey.automationLabel }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Capability mapping</h2>
+
+  <p>This mapping records what this repository can hand over and what it believes an independent evaluator would need. It is not a claim that Open Scans currently supports every item.</p>
+
+  <div class="goose-table-wrapper" tabindex="0" role="region" aria-label="Open Scans capability mapping">
+    <table class="goose-table">
+      <caption>Open Scans capability mapping, reviewed {{ capability.reviewedAt }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Capability</th>
+          <th scope="col">Status</th>
+          <th scope="col">Evidence and note</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in capability.capabilities %}
+          <tr>
+            <th scope="row">{{ item.capability }}</th>
+            <td>{{ item.statusLabel }}</td>
+            <td>{{ item.evidence }} {{ item.note }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Comparable and non-comparable evaluations</h2>
+
+  <p>An evaluation is comparable only when the same targets, conditions, matching methodology and denominator rules were used. A change in browser version, engine version, rule set, viewport, appearance or application state can change a result. A change in testing capability is not the same as a change in accessibility.</p>
+
+  <h2>Continue</h2>
+
+  <ul class="goose-link-list">
+    <li><a href="{{ siteUrl('results/methodology/') }}">Result methodology and matching rules</a></li>
+    <li><a href="{{ siteUrl('results/scenarios/') }}">Scenario coverage and conditions</a></li>
+    <li><a href="{{ siteUrl('manifests/evaluation.json') }}">Evaluation manifest (JSON)</a></li>
+    <li><a href="{{ siteUrl('manifests/open-scans-capability.json') }}">Open Scans capability mapping (JSON)</a></li>
+    <li><a href="{{ siteUrl('defects/manifest.json') }}">Published defect manifest</a></li>
+    <li><a href="{{ siteUrl('controls/manifest.json') }}">Published control manifest</a></li>
+  </ul>
+{% endblock %}

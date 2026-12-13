@@ -1,0 +1,50 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Explore fictional wildlife — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Explore fictional wildlife</h1>
+
+  <p class="goose-lede">Species information, synthetic sightings, statistics and a schematic map. Every observation is fictional research data.</p>
+
+  <div class="goose-notice">
+    <p><strong>Synthetic data:</strong> the observations are generated from a fixed seed and checked in. They do not describe real people, places or wildlife populations.</p>
+  </div>
+
+  <h2>Wildlife services</h2>
+
+  <ul class="goose-entry-list">
+    <li>
+      <h3><a href="{{ siteUrl('explore/species/') }}">Species information</a></h3>
+      <p>Identification notes, scientific names and recorded totals for four fictional goose species.</p>
+    </li>
+    <li>
+      <h3><a href="{{ siteUrl('explore/statistics/') }}">Wildlife statistics</a></h3>
+      <p>Monthly trends, species and year filters, an equivalent data table and a downloadable dataset.</p>
+    </li>
+    <li>
+      <h3><a href="{{ siteUrl('explore/map/') }}">Maps and geographic information</a></h3>
+      <p>A local schematic map with a regional summary and a list of observations, without external tile servers.</p>
+    </li>
+    <li>
+      <h3><a href="{{ siteUrl('explore/sightings/') }}">Browse observations</a></h3>
+      <p>The complete synthetic observation table, including missing counts and uncertain records.</p>
+    </li>
+    <li>
+      <h3><a href="{{ siteUrl('explore/data/observations.csv') }}">Download the dataset</a></h3>
+      <p>Comma-separated data generated from the same source as every chart and table.</p>
+    </li>
+    <li>
+      <h3><a href="{{ siteUrl('explore/experiments/') }}">Discoverable experiments</a></h3>
+      <p>Controlled chart variants with one declared difference each.</p>
+    </li>
+  </ul>
+
+  <h2>How to read the visualisations</h2>
+
+  <p>Every baseline visualisation has a title, a short explanation of its purpose, a text summary of important trends, a data table and a download link. The chart is not the only route to the information.</p>
+
+  <p>The schematic map is deliberately not an interactive geographic information system. It has no external tiles, no drag gesture and no hover-only content. A regional table and a searchable list provide the same practical information.</p>
+
+  <p>Read the <a href="{{ siteUrl('reference/dataset/') }}">dataset provenance</a> or the <a href="{{ siteUrl('reference/methodology/') }}">research methodology</a>.</p>
+{% endblock %}

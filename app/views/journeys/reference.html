@@ -1,0 +1,69 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Journey research reference — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Journey research reference</h1>
+
+  <p class="goose-lede">Identifiers, step references, known defects, controls and scenarios. This page is the answer key for the journey catalogue.</p>
+
+  <div class="goose-notice goose-notice--warning">
+    <p><strong>Contains known answers.</strong> Do not give this page to an evaluator during a blind comparison. The public defect registry means that answer hiding is advisory, not a security boundary.</p>
+  </div>
+
+  <p><a href="{{ siteUrl('journeys/manifest.json') }}">Download the journey manifest (JSON)</a>.</p>
+
+  {% for journey in journeyReference %}
+    <section aria-labelledby="ref-{{ journey.id }}">
+      <h2 id="ref-{{ journey.id }}">{{ journey.id }} — {{ journey.title }}</h2>
+
+      <dl class="goose-definition-list">
+        <dt>Slug</dt>
+        <dd><code class="goose-code">{{ journey.slug }}</code></dd>
+        <dt>Objective</dt>
+        <dd>{{ journey.objective }}</dd>
+        <dt>Entry point</dt>
+        <dd><a href="{{ journey.entryHref }}">{{ journey.entryPoint }}</a></dd>
+        <dt>Technologies</dt>
+        <dd>{{ journey.technologiesLabel }}</dd>
+        <dt>Reset strategy</dt>
+        <dd>{{ journey.resetStrategy }}</dd>
+        <dt>Scenarios</dt>
+        <dd>{{ journey.scenarioLabel }}</dd>
+      </dl>
+
+      <div class="goose-table-wrapper" tabindex="0" role="region" aria-label="Steps for {{ journey.id }}">
+        <table class="goose-table">
+          <caption>Steps for {{ journey.id }} — {{ journey.title }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Step</th>
+              <th scope="col">Instruction</th>
+              <th scope="col">Defect references</th>
+              <th scope="col">Control references</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for step in journey.steps %}
+              <tr>
+                <th scope="row"><code class="goose-code">{{ step.id }}</code></th>
+                <td>{{ step.instruction }}</td>
+                <td>{{ step.defectLabel }}</td>
+                <td>{{ step.controlLabel }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endfor %}
+
+  <h2>Machine-readable resources</h2>
+
+  <ul class="goose-link-list">
+    <li><a href="{{ siteUrl('journeys/manifest.json') }}">Journey manifest</a></li>
+    <li><a href="{{ siteUrl('scenarios/manifest.json') }}">Scenario manifest</a></li>
+    <li><a href="{{ siteUrl('defects/manifest.json') }}">Defect manifest</a></li>
+    <li><a href="{{ siteUrl('controls/manifest.json') }}">Control manifest</a></li>
+  </ul>
+{% endblock %}

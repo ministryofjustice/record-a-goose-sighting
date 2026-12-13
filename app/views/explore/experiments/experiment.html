@@ -1,0 +1,42 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}{{ experiment.pageTitle }} — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>{{ experiment.title }}</h1>
+
+  <p class="goose-lede">{{ experiment.researchQuestion }}</p>
+
+  <div class="goose-notice goose-notice--warning">
+    <p><strong>Controlled experiment.</strong> One variant on this page contains a declared barrier. Both variants use the same synthetic monthly values. The answer is recorded in the <a href="{{ siteUrl('defects/') }}">known defect catalogue</a>, not here.</p>
+    <p><a href="{{ siteUrl('explore/experiments/') }}">Return to the experiment list</a>.</p>
+  </div>
+
+  <section aria-labelledby="variant-a-heading">
+    <h2 id="variant-a-heading">Chart A</h2>
+    <p>{{ experiment.variantA.description }}</p>
+    {{ experiment.variantA.svg | safe }}
+    {% if experiment.variantA.table %}
+      <h3>Data for Chart A</h3>
+      {{ experiment.variantA.table | safe }}
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="variant-b-heading">
+    <h2 id="variant-b-heading">Chart B</h2>
+    <p>{{ experiment.variantB.description }}</p>
+    {{ experiment.variantB.svg | safe }}
+    {% if experiment.variantB.table %}
+      <h3>Data for Chart B</h3>
+      {{ experiment.variantB.table | safe }}
+    {% endif %}
+  </section>
+
+  <h2>What to investigate</h2>
+
+  <p>{{ experiment.investigation }}</p>
+
+  <p>Record what you can identify, how you identified it, and what the chart alone does not provide. A chart that fails one task may still be usable for another; state the task before classifying the result.</p>
+
+  <p>Related scenario: <a href="{{ siteUrl('reference/scenarios/#' + experiment.scenarioId) }}">{{ experiment.scenarioId }}</a>.</p>
+{% endblock %}

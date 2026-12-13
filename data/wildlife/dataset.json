@@ -1,0 +1,5224 @@
+{
+  "schemaVersion": "wildlife-observations/1",
+  "datasetVersion": "2026.1",
+  "description": "Deterministic synthetic wildlife observations for accessibility research. No real people, locations or wildlife records are represented.",
+  "synthetic": true,
+  "seed": 20260415,
+  "generatedBy": "scripts/wildlife-data.mjs",
+  "licence": "MIT (fictional research data)",
+  "coverage": {
+    "years": [
+      2024,
+      2025,
+      2026
+    ],
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "species": [
+      "Canada goose",
+      "Snow goose",
+      "Barnacle goose",
+      "Greylag goose"
+    ],
+    "regions": [
+      "Northern wetlands and upper river corridor",
+      "River valley",
+      "Coastal marsh",
+      "Urban lakes",
+      "Southern grasslands"
+    ],
+    "habitats": [
+      "Wetland",
+      "River",
+      "Estuary",
+      "Lake",
+      "Grassland"
+    ]
+  },
+  "notes": [
+    "All observations are synthetic and are not evidence about real goose populations.",
+    "Greylag goose has no observations in 2024 to provide a deterministic empty state.",
+    "Some counts are null to represent a missing observation; null is not zero.",
+    "The dataset includes zero counts, a large outlier, uncertain records and long region labels."
+  ],
+  "species": [
+    {
+      "slug": "canada-goose",
+      "name": "Canada goose",
+      "scientificName": "Branta canadensis",
+      "summary": "Large grey-brown goose with a black neck and a white cheek patch. Common on lakes, rivers and grassland.",
+      "size": "76 to 110 cm",
+      "call": "A deep honk, often in flight."
+    },
+    {
+      "slug": "snow-goose",
+      "name": "Snow goose",
+      "scientificName": "Anser caerulescens",
+      "summary": "White goose with black wing tips. A dark colour form also occurs. Seen in large flocks on wetlands and farmland.",
+      "size": "66 to 84 cm",
+      "call": "A high, nasal honk."
+    },
+    {
+      "slug": "barnacle-goose",
+      "name": "Barnacle goose",
+      "scientificName": "Branta leucopsis",
+      "summary": "Small goose with a black breast, white face and barred flanks. Associated with coastal grassland and estuary edges.",
+      "size": "58 to 70 cm",
+      "call": "A short, sharp bark."
+    },
+    {
+      "slug": "greylag-goose",
+      "name": "Greylag goose",
+      "scientificName": "Anser anser",
+      "summary": "Large grey goose with an orange bill. The ancestor of most domestic geese. Found on wetlands and farmland.",
+      "size": "76 to 89 cm",
+      "call": "A loud, reedy honk."
+    }
+  ],
+  "regions": [
+    {
+      "slug": "northern-wetlands",
+      "name": "Northern wetlands and upper river corridor",
+      "shortName": "Northern wetlands",
+      "habitat": "Wetland",
+      "bounds": {
+        "minLat": 54.1,
+        "maxLat": 55.4,
+        "minLon": -4.9,
+        "maxLon": -3.1
+      },
+      "map": {
+        "x": 180,
+        "y": 40,
+        "width": 260,
+        "height": 96
+      },
+      "summary": "Lowland mires, shallow lochs and the upper river floodplain. The largest survey area."
+    },
+    {
+      "slug": "river-valley",
+      "name": "River valley",
+      "shortName": "River valley",
+      "habitat": "River",
+      "bounds": {
+        "minLat": 52.4,
+        "maxLat": 53.6,
+        "minLon": -3.4,
+        "maxLon": -1.6
+      },
+      "map": {
+        "x": 260,
+        "y": 156,
+        "width": 190,
+        "height": 84
+      },
+      "summary": "A slow river with gravel shoals, wet meadows and small reservoirs."
+    },
+    {
+      "slug": "coastal-marsh",
+      "name": "Coastal marsh",
+      "shortName": "Coastal marsh",
+      "habitat": "Estuary",
+      "bounds": {
+        "minLat": 51.2,
+        "maxLat": 52.3,
+        "minLon": -4.6,
+        "maxLon": -2.4
+      },
+      "map": {
+        "x": 120,
+        "y": 196,
+        "width": 160,
+        "height": 90
+      },
+      "summary": "Tidal creeks, saltmarsh and estuary sandbanks used by wintering flocks."
+    },
+    {
+      "slug": "urban-lakes",
+      "name": "Urban lakes",
+      "shortName": "Urban lakes",
+      "habitat": "Lake",
+      "bounds": {
+        "minLat": 51.7,
+        "maxLat": 52.5,
+        "minLon": -2.2,
+        "maxLon": -0.4
+      },
+      "map": {
+        "x": 330,
+        "y": 250,
+        "width": 150,
+        "height": 74
+      },
+      "summary": "Park lakes, canals and reservoirs with high public reporting rates."
+    },
+    {
+      "slug": "southern-grasslands",
+      "name": "Southern grasslands",
+      "shortName": "Southern grasslands",
+      "habitat": "Grassland",
+      "bounds": {
+        "minLat": 50.2,
+        "maxLat": 51.4,
+        "minLon": -3.6,
+        "maxLon": -1.2
+      },
+      "map": {
+        "x": 290,
+        "y": 326,
+        "width": 210,
+        "height": 54
+      },
+      "summary": "Improved pasture and wet grassland managed for wintering wildfowl."
+    }
+  ],
+  "observations": [
+    {
+      "id": "SIGHTING-0001",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-01-04",
+      "year": 2024,
+      "month": 1,
+      "monthName": "January",
+      "count": 10,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.3539,
+        "longitude": -2.3035
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0002",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-01-01",
+      "year": 2024,
+      "month": 1,
+      "monthName": "January",
+      "count": 18,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.9637,
+        "longitude": -1.684
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0003",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-01-10",
+      "year": 2024,
+      "month": 1,
+      "monthName": "January",
+      "count": 7,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.0333,
+        "longitude": -2.668
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0004",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-01-31",
+      "year": 2024,
+      "month": 1,
+      "monthName": "January",
+      "count": 6,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.3585,
+        "longitude": -4.2703
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0005",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-01-27",
+      "year": 2024,
+      "month": 1,
+      "monthName": "January",
+      "count": 6,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.2542,
+        "longitude": -2.7883
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0006",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-01-15",
+      "year": 2024,
+      "month": 1,
+      "monthName": "January",
+      "count": 2,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.1151,
+        "longitude": -4.4947
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0007",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-01-28",
+      "year": 2024,
+      "month": 1,
+      "monthName": "January",
+      "count": 4,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.1865,
+        "longitude": -1.4649
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0008",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-02-07",
+      "year": 2024,
+      "month": 2,
+      "monthName": "February",
+      "count": 24,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.6316,
+        "longitude": -3.2369
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0009",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-02-13",
+      "year": 2024,
+      "month": 2,
+      "monthName": "February",
+      "count": 19,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.914,
+        "longitude": -0.8422
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0010",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-02-22",
+      "year": 2024,
+      "month": 2,
+      "monthName": "February",
+      "count": 6,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.2224,
+        "longitude": -2.4157
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0011",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-02-23",
+      "year": 2024,
+      "month": 2,
+      "monthName": "February",
+      "count": 10,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.8181,
+        "longitude": -1.7549
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0012",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-02-06",
+      "year": 2024,
+      "month": 2,
+      "monthName": "February",
+      "count": 7,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.2775,
+        "longitude": -2.0802
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0013",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-02-08",
+      "year": 2024,
+      "month": 2,
+      "monthName": "February",
+      "count": 8,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.1833,
+        "longitude": -2.4184
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0014",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-02-24",
+      "year": 2024,
+      "month": 2,
+      "monthName": "February",
+      "count": 7,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.4575,
+        "longitude": -2.4839
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0015",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-03-21",
+      "year": 2024,
+      "month": 3,
+      "monthName": "March",
+      "count": 13,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.0973,
+        "longitude": -1.8675
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0016",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-03-19",
+      "year": 2024,
+      "month": 3,
+      "monthName": "March",
+      "count": 20,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.2544,
+        "longitude": -2.9217
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0017",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-03-17",
+      "year": 2024,
+      "month": 3,
+      "monthName": "March",
+      "count": 16,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.7637,
+        "longitude": -4.5042
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0018",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-03-20",
+      "year": 2024,
+      "month": 3,
+      "monthName": "March",
+      "count": 16,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.3084,
+        "longitude": -2.6319
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0019",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-03-29",
+      "year": 2024,
+      "month": 3,
+      "monthName": "March",
+      "count": 24,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.9343,
+        "longitude": -2.7794
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0020",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-03-12",
+      "year": 2024,
+      "month": 3,
+      "monthName": "March",
+      "count": 10,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.3737,
+        "longitude": -4.0749
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0021",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-03-11",
+      "year": 2024,
+      "month": 3,
+      "monthName": "March",
+      "count": 9,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.7827,
+        "longitude": -4.6872
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0022",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-04-28",
+      "year": 2024,
+      "month": 4,
+      "monthName": "April",
+      "count": 32,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.554,
+        "longitude": -1.9921
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0023",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-04-13",
+      "year": 2024,
+      "month": 4,
+      "monthName": "April",
+      "count": 53,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.7963,
+        "longitude": -1.847
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0024",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-04-26",
+      "year": 2024,
+      "month": 4,
+      "monthName": "April",
+      "count": 13,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.2245,
+        "longitude": -4.7567
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0025",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-04-29",
+      "year": 2024,
+      "month": 4,
+      "monthName": "April",
+      "count": 11,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.3209,
+        "longitude": -2.7042
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0026",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-04-27",
+      "year": 2024,
+      "month": 4,
+      "monthName": "April",
+      "count": 27,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.4003,
+        "longitude": -2.9473
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0027",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-04-29",
+      "year": 2024,
+      "month": 4,
+      "monthName": "April",
+      "count": 19,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.0915,
+        "longitude": -2.7231
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0028",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-05-13",
+      "year": 2024,
+      "month": 5,
+      "monthName": "May",
+      "count": 27,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.8388,
+        "longitude": -4.1775
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0029",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-05-28",
+      "year": 2024,
+      "month": 5,
+      "monthName": "May",
+      "count": 38,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.3088,
+        "longitude": -0.4255
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0030",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-05-28",
+      "year": 2024,
+      "month": 5,
+      "monthName": "May",
+      "count": 24,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.162,
+        "longitude": -4.1264
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0031",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-05-31",
+      "year": 2024,
+      "month": 5,
+      "monthName": "May",
+      "count": 17,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.0649,
+        "longitude": -3.4146
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0032",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-05-18",
+      "year": 2024,
+      "month": 5,
+      "monthName": "May",
+      "count": 6,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.0264,
+        "longitude": -3.2409
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0033",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-05-16",
+      "year": 2024,
+      "month": 5,
+      "monthName": "May",
+      "count": 5,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.0378,
+        "longitude": -2.3434
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0034",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-06-09",
+      "year": 2024,
+      "month": 6,
+      "monthName": "June",
+      "count": 22,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.1334,
+        "longitude": -0.5375
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0035",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-06-03",
+      "year": 2024,
+      "month": 6,
+      "monthName": "June",
+      "count": 19,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.8707,
+        "longitude": -1.6505
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0036",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-06-20",
+      "year": 2024,
+      "month": 6,
+      "monthName": "June",
+      "count": 24,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.7651,
+        "longitude": -2.7106
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0037",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-06-15",
+      "year": 2024,
+      "month": 6,
+      "monthName": "June",
+      "count": 0,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.4186,
+        "longitude": -0.7656
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0038",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-06-26",
+      "year": 2024,
+      "month": 6,
+      "monthName": "June",
+      "count": 8,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.3442,
+        "longitude": -1.5454
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0039",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-07-05",
+      "year": 2024,
+      "month": 7,
+      "monthName": "July",
+      "count": 11,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.5699,
+        "longitude": -4.3703
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0040",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-07-04",
+      "year": 2024,
+      "month": 7,
+      "monthName": "July",
+      "count": 13,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.644,
+        "longitude": -2.7165
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0041",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-07-19",
+      "year": 2024,
+      "month": 7,
+      "monthName": "July",
+      "count": 5,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.2244,
+        "longitude": -3.151
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0042",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-07-12",
+      "year": 2024,
+      "month": 7,
+      "monthName": "July",
+      "count": 3,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.0414,
+        "longitude": -3.8136
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0043",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-07-22",
+      "year": 2024,
+      "month": 7,
+      "monthName": "July",
+      "count": 7,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.0761,
+        "longitude": -1.5938
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0044",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-07-18",
+      "year": 2024,
+      "month": 7,
+      "monthName": "July",
+      "count": 2,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.0475,
+        "longitude": -4.7511
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0045",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-07-14",
+      "year": 2024,
+      "month": 7,
+      "monthName": "July",
+      "count": 4,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.2323,
+        "longitude": -1.7838
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0046",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-08-13",
+      "year": 2024,
+      "month": 8,
+      "monthName": "August",
+      "count": 7,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.4233,
+        "longitude": -4.2435
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0047",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-08-23",
+      "year": 2024,
+      "month": 8,
+      "monthName": "August",
+      "count": 14,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.3654,
+        "longitude": -2.0505
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0048",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-08-12",
+      "year": 2024,
+      "month": 8,
+      "monthName": "August",
+      "count": 17,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.0513,
+        "longitude": -4.2919
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0049",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-08-03",
+      "year": 2024,
+      "month": 8,
+      "monthName": "August",
+      "count": 5,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.9226,
+        "longitude": -3.9878
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0050",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-08-17",
+      "year": 2024,
+      "month": 8,
+      "monthName": "August",
+      "count": 7,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.2632,
+        "longitude": -4.1887
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0051",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-08-29",
+      "year": 2024,
+      "month": 8,
+      "monthName": "August",
+      "count": 5,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.9472,
+        "longitude": -3.8581
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0052",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-08-27",
+      "year": 2024,
+      "month": 8,
+      "monthName": "August",
+      "count": 4,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.0584,
+        "longitude": -2.868
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0053",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-08-23",
+      "year": 2024,
+      "month": 8,
+      "monthName": "August",
+      "count": null,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.6446,
+        "longitude": -2.1207
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0054",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-09-21",
+      "year": 2024,
+      "month": 9,
+      "monthName": "September",
+      "count": 11,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.402,
+        "longitude": -3.1571
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0055",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-09-17",
+      "year": 2024,
+      "month": 9,
+      "monthName": "September",
+      "count": 11,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.5088,
+        "longitude": -4.6412
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0056",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-09-14",
+      "year": 2024,
+      "month": 9,
+      "monthName": "September",
+      "count": 10,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.7421,
+        "longitude": -2.2245
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0057",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-09-09",
+      "year": 2024,
+      "month": 9,
+      "monthName": "September",
+      "count": 6,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.4477,
+        "longitude": -2.3116
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0058",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-09-19",
+      "year": 2024,
+      "month": 9,
+      "monthName": "September",
+      "count": 3,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.9733,
+        "longitude": -1.8522
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0059",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-09-06",
+      "year": 2024,
+      "month": 9,
+      "monthName": "September",
+      "count": 8,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.5575,
+        "longitude": -3.4963
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0060",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-10-25",
+      "year": 2024,
+      "month": 10,
+      "monthName": "October",
+      "count": 19,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.0054,
+        "longitude": -4.5731
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0061",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-10-24",
+      "year": 2024,
+      "month": 10,
+      "monthName": "October",
+      "count": 480,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.6666,
+        "longitude": -3.1244
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0062",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-10-09",
+      "year": 2024,
+      "month": 10,
+      "monthName": "October",
+      "count": 15,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.8769,
+        "longitude": -0.9866
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0063",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-10-10",
+      "year": 2024,
+      "month": 10,
+      "monthName": "October",
+      "count": 7,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.7836,
+        "longitude": -2.9509
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0064",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-10-11",
+      "year": 2024,
+      "month": 10,
+      "monthName": "October",
+      "count": 13,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.35,
+        "longitude": -4.0003
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0065",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-10-20",
+      "year": 2024,
+      "month": 10,
+      "monthName": "October",
+      "count": 8,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.4915,
+        "longitude": -1.2162
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0066",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-11-30",
+      "year": 2024,
+      "month": 11,
+      "monthName": "November",
+      "count": 27,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.3179,
+        "longitude": -2.181
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0067",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-11-23",
+      "year": 2024,
+      "month": 11,
+      "monthName": "November",
+      "count": 25,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.8246,
+        "longitude": -2.8045
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0068",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-11-28",
+      "year": 2024,
+      "month": 11,
+      "monthName": "November",
+      "count": 8,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.4074,
+        "longitude": -3.9499
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0069",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-11-24",
+      "year": 2024,
+      "month": 11,
+      "monthName": "November",
+      "count": 5,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.3372,
+        "longitude": -3.3586
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0070",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2024-12-13",
+      "year": 2024,
+      "month": 12,
+      "monthName": "December",
+      "count": 28,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.6764,
+        "longitude": -3.7558
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0071",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-12-15",
+      "year": 2024,
+      "month": 12,
+      "monthName": "December",
+      "count": 15,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.363,
+        "longitude": -4.3541
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0072",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2024-12-23",
+      "year": 2024,
+      "month": 12,
+      "monthName": "December",
+      "count": 12,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.1069,
+        "longitude": -2.4669
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0073",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-12-04",
+      "year": 2024,
+      "month": 12,
+      "monthName": "December",
+      "count": 7,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.7077,
+        "longitude": -2.9158
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0074",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-12-26",
+      "year": 2024,
+      "month": 12,
+      "monthName": "December",
+      "count": 0,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.324,
+        "longitude": -3.2777
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0075",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2024-12-21",
+      "year": 2024,
+      "month": 12,
+      "monthName": "December",
+      "count": 7,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.672,
+        "longitude": -4.5616
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0076",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-01-07",
+      "year": 2025,
+      "month": 1,
+      "monthName": "January",
+      "count": 17,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.3764,
+        "longitude": -4.0402
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0077",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-01-22",
+      "year": 2025,
+      "month": 1,
+      "monthName": "January",
+      "count": 7,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.8496,
+        "longitude": -4.8512
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0078",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-01-29",
+      "year": 2025,
+      "month": 1,
+      "monthName": "January",
+      "count": 9,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.8307,
+        "longitude": -4.5056
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0079",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-01-10",
+      "year": 2025,
+      "month": 1,
+      "monthName": "January",
+      "count": 3,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.0883,
+        "longitude": -4.3637
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0080",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-01-17",
+      "year": 2025,
+      "month": 1,
+      "monthName": "January",
+      "count": 3,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.9563,
+        "longitude": -3.1688
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0081",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-01-22",
+      "year": 2025,
+      "month": 1,
+      "monthName": "January",
+      "count": 5,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.4005,
+        "longitude": -2.9777
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0082",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-01-22",
+      "year": 2025,
+      "month": 1,
+      "monthName": "January",
+      "count": 4,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.1181,
+        "longitude": -3.5209
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0083",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-01-07",
+      "year": 2025,
+      "month": 1,
+      "monthName": "January",
+      "count": 7,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.0431,
+        "longitude": -3.1093
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0084",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-01-26",
+      "year": 2025,
+      "month": 1,
+      "monthName": "January",
+      "count": 5,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.4067,
+        "longitude": -2.0972
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0085",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-01-07",
+      "year": 2025,
+      "month": 1,
+      "monthName": "January",
+      "count": 4,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.4072,
+        "longitude": -0.8255
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0086",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-02-13",
+      "year": 2025,
+      "month": 2,
+      "monthName": "February",
+      "count": 17,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.9702,
+        "longitude": -1.6355
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0087",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-02-20",
+      "year": 2025,
+      "month": 2,
+      "monthName": "February",
+      "count": 13,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.1667,
+        "longitude": -4.3487
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0088",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-02-21",
+      "year": 2025,
+      "month": 2,
+      "monthName": "February",
+      "count": 7,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.0755,
+        "longitude": -1.0345
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0089",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-02-04",
+      "year": 2025,
+      "month": 2,
+      "monthName": "February",
+      "count": 8,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.9992,
+        "longitude": -4.202
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0090",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-02-06",
+      "year": 2025,
+      "month": 2,
+      "monthName": "February",
+      "count": 8,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.5869,
+        "longitude": -4.2804
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0091",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-02-15",
+      "year": 2025,
+      "month": 2,
+      "monthName": "February",
+      "count": 6,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.2369,
+        "longitude": -1.2906
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0092",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-02-27",
+      "year": 2025,
+      "month": 2,
+      "monthName": "February",
+      "count": 7,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.4105,
+        "longitude": -2.5477
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0093",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-02-08",
+      "year": 2025,
+      "month": 2,
+      "monthName": "February",
+      "count": 4,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.6318,
+        "longitude": -4.0928
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0094",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-03-11",
+      "year": 2025,
+      "month": 3,
+      "monthName": "March",
+      "count": 42,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.1463,
+        "longitude": -3.5054
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0095",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-03-11",
+      "year": 2025,
+      "month": 3,
+      "monthName": "March",
+      "count": 21,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.4004,
+        "longitude": -2.9479
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0096",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-03-18",
+      "year": 2025,
+      "month": 3,
+      "monthName": "March",
+      "count": 13,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.6846,
+        "longitude": -2.8218
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0097",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-03-08",
+      "year": 2025,
+      "month": 3,
+      "monthName": "March",
+      "count": 9,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.9931,
+        "longitude": -4.5006
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0098",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-03-10",
+      "year": 2025,
+      "month": 3,
+      "monthName": "March",
+      "count": 12,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.5848,
+        "longitude": -3.0851
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0099",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-03-02",
+      "year": 2025,
+      "month": 3,
+      "monthName": "March",
+      "count": 9,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.3414,
+        "longitude": -2.5989
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0100",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-03-17",
+      "year": 2025,
+      "month": 3,
+      "monthName": "March",
+      "count": 13,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.5537,
+        "longitude": -2.8577
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0101",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-03-22",
+      "year": 2025,
+      "month": 3,
+      "monthName": "March",
+      "count": 18,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.1006,
+        "longitude": -3.9414
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0102",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-04-08",
+      "year": 2025,
+      "month": 4,
+      "monthName": "April",
+      "count": 39,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.2286,
+        "longitude": -3.631
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0103",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-04-21",
+      "year": 2025,
+      "month": 4,
+      "monthName": "April",
+      "count": 40,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.4451,
+        "longitude": -3.2017
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0104",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-04-30",
+      "year": 2025,
+      "month": 4,
+      "monthName": "April",
+      "count": 34,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.4783,
+        "longitude": -1.7022
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0105",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-04-07",
+      "year": 2025,
+      "month": 4,
+      "monthName": "April",
+      "count": 13,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.9549,
+        "longitude": -3.2073
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0106",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-04-08",
+      "year": 2025,
+      "month": 4,
+      "monthName": "April",
+      "count": null,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.5609,
+        "longitude": -2.5828
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0107",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-04-24",
+      "year": 2025,
+      "month": 4,
+      "monthName": "April",
+      "count": 28,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.6167,
+        "longitude": -1.6458
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0108",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-04-11",
+      "year": 2025,
+      "month": 4,
+      "monthName": "April",
+      "count": 13,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.3033,
+        "longitude": -1.9005
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0109",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-05-28",
+      "year": 2025,
+      "month": 5,
+      "monthName": "May",
+      "count": 20,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.7007,
+        "longitude": -4.1482
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0110",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-05-18",
+      "year": 2025,
+      "month": 5,
+      "monthName": "May",
+      "count": 31,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.0594,
+        "longitude": -1.7832
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0111",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-05-04",
+      "year": 2025,
+      "month": 5,
+      "monthName": "May",
+      "count": 0,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.0922,
+        "longitude": -1.5495
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0112",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-05-28",
+      "year": 2025,
+      "month": 5,
+      "monthName": "May",
+      "count": 24,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.5827,
+        "longitude": -2.8518
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0113",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-05-01",
+      "year": 2025,
+      "month": 5,
+      "monthName": "May",
+      "count": 20,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.4364,
+        "longitude": -3.6625
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0114",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-05-21",
+      "year": 2025,
+      "month": 5,
+      "monthName": "May",
+      "count": 9,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.633,
+        "longitude": -1.9512
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0115",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-05-09",
+      "year": 2025,
+      "month": 5,
+      "monthName": "May",
+      "count": 10,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.0116,
+        "longitude": -2.5958
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0116",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-05-27",
+      "year": 2025,
+      "month": 5,
+      "monthName": "May",
+      "count": 15,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.5513,
+        "longitude": -3.6858
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0117",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-05-27",
+      "year": 2025,
+      "month": 5,
+      "monthName": "May",
+      "count": 21,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.2108,
+        "longitude": -1.237
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0118",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-05-20",
+      "year": 2025,
+      "month": 5,
+      "monthName": "May",
+      "count": 16,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.9901,
+        "longitude": -1.7187
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0119",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-06-20",
+      "year": 2025,
+      "month": 6,
+      "monthName": "June",
+      "count": 19,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.6376,
+        "longitude": -2.1699
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0120",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-06-27",
+      "year": 2025,
+      "month": 6,
+      "monthName": "June",
+      "count": 9,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.9249,
+        "longitude": -3.1191
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0121",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-06-05",
+      "year": 2025,
+      "month": 6,
+      "monthName": "June",
+      "count": 11,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.8003,
+        "longitude": -2.035
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0122",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-06-24",
+      "year": 2025,
+      "month": 6,
+      "monthName": "June",
+      "count": 4,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.5518,
+        "longitude": -3.6576
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0123",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-06-14",
+      "year": 2025,
+      "month": 6,
+      "monthName": "June",
+      "count": 3,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.4686,
+        "longitude": -4.837
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0124",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-06-10",
+      "year": 2025,
+      "month": 6,
+      "monthName": "June",
+      "count": 7,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.5498,
+        "longitude": -1.6396
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0125",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-07-17",
+      "year": 2025,
+      "month": 7,
+      "monthName": "July",
+      "count": 12,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.5648,
+        "longitude": -4.328
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0126",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-07-30",
+      "year": 2025,
+      "month": 7,
+      "monthName": "July",
+      "count": 5,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.4954,
+        "longitude": -4.0541
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0127",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-07-21",
+      "year": 2025,
+      "month": 7,
+      "monthName": "July",
+      "count": 6,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.9346,
+        "longitude": -3.3864
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0128",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-07-23",
+      "year": 2025,
+      "month": 7,
+      "monthName": "July",
+      "count": 3,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.3639,
+        "longitude": -3.1963
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0129",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-07-07",
+      "year": 2025,
+      "month": 7,
+      "monthName": "July",
+      "count": 3,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.3987,
+        "longitude": -3.8265
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0130",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-07-08",
+      "year": 2025,
+      "month": 7,
+      "monthName": "July",
+      "count": 4,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.0156,
+        "longitude": -1.324
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0131",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-08-14",
+      "year": 2025,
+      "month": 8,
+      "monthName": "August",
+      "count": 9,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.5898,
+        "longitude": -1.9915
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0132",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-08-13",
+      "year": 2025,
+      "month": 8,
+      "monthName": "August",
+      "count": 5,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.2291,
+        "longitude": -3.6558
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0133",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-08-22",
+      "year": 2025,
+      "month": 8,
+      "monthName": "August",
+      "count": 4,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.4858,
+        "longitude": -4.3241
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0134",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-08-15",
+      "year": 2025,
+      "month": 8,
+      "monthName": "August",
+      "count": 4,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.9871,
+        "longitude": -4.5024
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0135",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-08-30",
+      "year": 2025,
+      "month": 8,
+      "monthName": "August",
+      "count": 5,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.8277,
+        "longitude": -1.5949
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0136",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-08-30",
+      "year": 2025,
+      "month": 8,
+      "monthName": "August",
+      "count": 3,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.2194,
+        "longitude": -3.4796
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0137",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-08-29",
+      "year": 2025,
+      "month": 8,
+      "monthName": "August",
+      "count": 6,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.4808,
+        "longitude": -3.8384
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0138",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-08-19",
+      "year": 2025,
+      "month": 8,
+      "monthName": "August",
+      "count": 3,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.3088,
+        "longitude": -0.7462
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0139",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-09-24",
+      "year": 2025,
+      "month": 9,
+      "monthName": "September",
+      "count": 15,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.1553,
+        "longitude": -4.3794
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0140",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-09-02",
+      "year": 2025,
+      "month": 9,
+      "monthName": "September",
+      "count": 13,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.016,
+        "longitude": -1.0434
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0141",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-09-30",
+      "year": 2025,
+      "month": 9,
+      "monthName": "September",
+      "count": 8,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.8125,
+        "longitude": -3.2506
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0142",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-09-22",
+      "year": 2025,
+      "month": 9,
+      "monthName": "September",
+      "count": 10,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.0496,
+        "longitude": -4.8427
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0143",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-09-19",
+      "year": 2025,
+      "month": 9,
+      "monthName": "September",
+      "count": 11,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.3878,
+        "longitude": -4.8079
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0144",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-09-16",
+      "year": 2025,
+      "month": 9,
+      "monthName": "September",
+      "count": 15,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.1666,
+        "longitude": -4.4345
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0145",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-09-26",
+      "year": 2025,
+      "month": 9,
+      "monthName": "September",
+      "count": 8,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.0567,
+        "longitude": -2.1628
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0146",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-09-10",
+      "year": 2025,
+      "month": 9,
+      "monthName": "September",
+      "count": 8,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.28,
+        "longitude": -3.9058
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0147",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-09-09",
+      "year": 2025,
+      "month": 9,
+      "monthName": "September",
+      "count": 11,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.1118,
+        "longitude": -3.8905
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0148",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-10-31",
+      "year": 2025,
+      "month": 10,
+      "monthName": "October",
+      "count": 0,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.6262,
+        "longitude": -4.8201
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0149",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-10-06",
+      "year": 2025,
+      "month": 10,
+      "monthName": "October",
+      "count": 15,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.5646,
+        "longitude": -2.4218
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0150",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-10-16",
+      "year": 2025,
+      "month": 10,
+      "monthName": "October",
+      "count": 16,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.7581,
+        "longitude": -3.5492
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0151",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-10-02",
+      "year": 2025,
+      "month": 10,
+      "monthName": "October",
+      "count": 20,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.309,
+        "longitude": -3.8756
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0152",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-10-02",
+      "year": 2025,
+      "month": 10,
+      "monthName": "October",
+      "count": 6,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.4424,
+        "longitude": -3.5411
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0153",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-10-21",
+      "year": 2025,
+      "month": 10,
+      "monthName": "October",
+      "count": 5,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.4366,
+        "longitude": -2.0422
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0154",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-10-22",
+      "year": 2025,
+      "month": 10,
+      "monthName": "October",
+      "count": 10,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.1806,
+        "longitude": -3.9026
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0155",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-10-06",
+      "year": 2025,
+      "month": 10,
+      "monthName": "October",
+      "count": 15,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.4043,
+        "longitude": -3.5686
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0156",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-10-27",
+      "year": 2025,
+      "month": 10,
+      "monthName": "October",
+      "count": 16,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.6762,
+        "longitude": -4.5387
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0157",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-10-29",
+      "year": 2025,
+      "month": 10,
+      "monthName": "October",
+      "count": 8,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.3466,
+        "longitude": -2.536
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0158",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-11-02",
+      "year": 2025,
+      "month": 11,
+      "monthName": "November",
+      "count": 30,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.3699,
+        "longitude": -4.7437
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0159",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-11-20",
+      "year": 2025,
+      "month": 11,
+      "monthName": "November",
+      "count": null,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.4193,
+        "longitude": -1.9651
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0160",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-11-22",
+      "year": 2025,
+      "month": 11,
+      "monthName": "November",
+      "count": 6,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.2373,
+        "longitude": -4.5862
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0161",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-11-09",
+      "year": 2025,
+      "month": 11,
+      "monthName": "November",
+      "count": 8,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.888,
+        "longitude": -3.0492
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0162",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-11-14",
+      "year": 2025,
+      "month": 11,
+      "monthName": "November",
+      "count": 15,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.4662,
+        "longitude": -1.6569
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0163",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-11-11",
+      "year": 2025,
+      "month": 11,
+      "monthName": "November",
+      "count": 14,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.71,
+        "longitude": -2.4836
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0164",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-12-06",
+      "year": 2025,
+      "month": 12,
+      "monthName": "December",
+      "count": 22,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.8665,
+        "longitude": -1.849
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0165",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-12-21",
+      "year": 2025,
+      "month": 12,
+      "monthName": "December",
+      "count": 11,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.208,
+        "longitude": -3.1941
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0166",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2025-12-10",
+      "year": 2025,
+      "month": 12,
+      "monthName": "December",
+      "count": 27,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.0358,
+        "longitude": -2.0261
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0167",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-12-11",
+      "year": 2025,
+      "month": 12,
+      "monthName": "December",
+      "count": 12,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.8277,
+        "longitude": -3.8447
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0168",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-12-16",
+      "year": 2025,
+      "month": 12,
+      "monthName": "December",
+      "count": 14,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.9469,
+        "longitude": -3.5009
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0169",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2025-12-04",
+      "year": 2025,
+      "month": 12,
+      "monthName": "December",
+      "count": 7,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.3082,
+        "longitude": -4.113
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0170",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2025-12-11",
+      "year": 2025,
+      "month": 12,
+      "monthName": "December",
+      "count": 8,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.6728,
+        "longitude": -2.4941
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0171",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2025-12-03",
+      "year": 2025,
+      "month": 12,
+      "monthName": "December",
+      "count": 9,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.5474,
+        "longitude": -2.2645
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0172",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-01-14",
+      "year": 2026,
+      "month": 1,
+      "monthName": "January",
+      "count": 14,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.3166,
+        "longitude": -1.4891
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0173",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-01-13",
+      "year": 2026,
+      "month": 1,
+      "monthName": "January",
+      "count": 7,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.445,
+        "longitude": -2.7999
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0174",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-01-08",
+      "year": 2026,
+      "month": 1,
+      "monthName": "January",
+      "count": 4,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.7695,
+        "longitude": -1.5416
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0175",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-01-24",
+      "year": 2026,
+      "month": 1,
+      "monthName": "January",
+      "count": 5,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.0914,
+        "longitude": -3.6733
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0176",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-02-02",
+      "year": 2026,
+      "month": 2,
+      "monthName": "February",
+      "count": 25,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.1287,
+        "longitude": -3.2074
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0177",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-02-01",
+      "year": 2026,
+      "month": 2,
+      "monthName": "February",
+      "count": 16,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.7745,
+        "longitude": -3.4755
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0178",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-02-26",
+      "year": 2026,
+      "month": 2,
+      "monthName": "February",
+      "count": 14,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.6634,
+        "longitude": -3.241
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0179",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-02-21",
+      "year": 2026,
+      "month": 2,
+      "monthName": "February",
+      "count": 7,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.0471,
+        "longitude": -3.5594
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0180",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-02-23",
+      "year": 2026,
+      "month": 2,
+      "monthName": "February",
+      "count": 11,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.8756,
+        "longitude": -3.7949
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0181",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-02-17",
+      "year": 2026,
+      "month": 2,
+      "monthName": "February",
+      "count": 8,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.2027,
+        "longitude": -4.2697
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0182",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-02-05",
+      "year": 2026,
+      "month": 2,
+      "monthName": "February",
+      "count": 3,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.3616,
+        "longitude": -1.5756
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0183",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-02-10",
+      "year": 2026,
+      "month": 2,
+      "monthName": "February",
+      "count": 8,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.7903,
+        "longitude": -0.5023
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0184",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-02-25",
+      "year": 2026,
+      "month": 2,
+      "monthName": "February",
+      "count": 10,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.4332,
+        "longitude": -2.6954
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0185",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-03-07",
+      "year": 2026,
+      "month": 3,
+      "monthName": "March",
+      "count": 0,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.2228,
+        "longitude": -1.7194
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0186",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-03-10",
+      "year": 2026,
+      "month": 3,
+      "monthName": "March",
+      "count": 39,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.8409,
+        "longitude": -2.7787
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0187",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-03-17",
+      "year": 2026,
+      "month": 3,
+      "monthName": "March",
+      "count": 22,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.0159,
+        "longitude": -0.7778
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0188",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-03-13",
+      "year": 2026,
+      "month": 3,
+      "monthName": "March",
+      "count": 7,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.8878,
+        "longitude": -2.7448
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0189",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-03-23",
+      "year": 2026,
+      "month": 3,
+      "monthName": "March",
+      "count": 6,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.6899,
+        "longitude": -3.7128
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0190",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-03-14",
+      "year": 2026,
+      "month": 3,
+      "monthName": "March",
+      "count": 7,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.7914,
+        "longitude": -2.2043
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0191",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-04-14",
+      "year": 2026,
+      "month": 4,
+      "monthName": "April",
+      "count": 20,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.3091,
+        "longitude": -1.174
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0192",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-04-26",
+      "year": 2026,
+      "month": 4,
+      "monthName": "April",
+      "count": 44,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.7647,
+        "longitude": -4.1112
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0193",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-04-11",
+      "year": 2026,
+      "month": 4,
+      "monthName": "April",
+      "count": 28,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.7061,
+        "longitude": -4.8552
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0194",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-04-10",
+      "year": 2026,
+      "month": 4,
+      "monthName": "April",
+      "count": 50,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.1097,
+        "longitude": -1.3117
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0195",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-04-02",
+      "year": 2026,
+      "month": 4,
+      "monthName": "April",
+      "count": 16,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.0594,
+        "longitude": -1.6583
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0196",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-04-28",
+      "year": 2026,
+      "month": 4,
+      "monthName": "April",
+      "count": 29,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.2609,
+        "longitude": -3.1449
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0197",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-04-19",
+      "year": 2026,
+      "month": 4,
+      "monthName": "April",
+      "count": 20,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.38,
+        "longitude": -4.218
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0198",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-04-20",
+      "year": 2026,
+      "month": 4,
+      "monthName": "April",
+      "count": 9,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.4877,
+        "longitude": -3.3069
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0199",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-05-12",
+      "year": 2026,
+      "month": 5,
+      "monthName": "May",
+      "count": 16,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.3898,
+        "longitude": -3.2786
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0200",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-05-30",
+      "year": 2026,
+      "month": 5,
+      "monthName": "May",
+      "count": 36,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.833,
+        "longitude": -4.6378
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0201",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-05-23",
+      "year": 2026,
+      "month": 5,
+      "monthName": "May",
+      "count": 40,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.9825,
+        "longitude": -4.3875
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0202",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-05-21",
+      "year": 2026,
+      "month": 5,
+      "monthName": "May",
+      "count": 25,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.7862,
+        "longitude": -1.7436
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0203",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-05-01",
+      "year": 2026,
+      "month": 5,
+      "monthName": "May",
+      "count": 29,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.8838,
+        "longitude": -4.5204
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0204",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-05-10",
+      "year": 2026,
+      "month": 5,
+      "monthName": "May",
+      "count": 12,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.7823,
+        "longitude": -2.52
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0205",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-05-28",
+      "year": 2026,
+      "month": 5,
+      "monthName": "May",
+      "count": 16,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.2346,
+        "longitude": -3.3595
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0206",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-05-06",
+      "year": 2026,
+      "month": 5,
+      "monthName": "May",
+      "count": 13,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.0472,
+        "longitude": -2.9425
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0207",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-05-09",
+      "year": 2026,
+      "month": 5,
+      "monthName": "May",
+      "count": 7,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.8332,
+        "longitude": -1.5705
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0208",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-06-14",
+      "year": 2026,
+      "month": 6,
+      "monthName": "June",
+      "count": 8,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.364,
+        "longitude": -4.2797
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0209",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-06-12",
+      "year": 2026,
+      "month": 6,
+      "monthName": "June",
+      "count": 15,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.3479,
+        "longitude": -3.4602
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0210",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-06-22",
+      "year": 2026,
+      "month": 6,
+      "monthName": "June",
+      "count": 10,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.1125,
+        "longitude": -4.7228
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0211",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-06-06",
+      "year": 2026,
+      "month": 6,
+      "monthName": "June",
+      "count": 11,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.1155,
+        "longitude": -3.2196
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0212",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-06-08",
+      "year": 2026,
+      "month": 6,
+      "monthName": "June",
+      "count": null,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.7396,
+        "longitude": -1.8377
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0213",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-06-23",
+      "year": 2026,
+      "month": 6,
+      "monthName": "June",
+      "count": 6,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.9337,
+        "longitude": -0.5438
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0214",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-06-09",
+      "year": 2026,
+      "month": 6,
+      "monthName": "June",
+      "count": 3,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.4633,
+        "longitude": -2.1784
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0215",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-06-24",
+      "year": 2026,
+      "month": 6,
+      "monthName": "June",
+      "count": 3,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.2094,
+        "longitude": -1.8578
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0216",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-06-19",
+      "year": 2026,
+      "month": 6,
+      "monthName": "June",
+      "count": 4,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.7546,
+        "longitude": -0.888
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0217",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-06-26",
+      "year": 2026,
+      "month": 6,
+      "monthName": "June",
+      "count": 4,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.8948,
+        "longitude": -2.0378
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0218",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-07-28",
+      "year": 2026,
+      "month": 7,
+      "monthName": "July",
+      "count": 10,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.0232,
+        "longitude": -1.4511
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0219",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-07-06",
+      "year": 2026,
+      "month": 7,
+      "monthName": "July",
+      "count": 6,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.3799,
+        "longitude": -3.9934
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0220",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-07-28",
+      "year": 2026,
+      "month": 7,
+      "monthName": "July",
+      "count": 8,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.7975,
+        "longitude": -4.2792
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0221",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-07-30",
+      "year": 2026,
+      "month": 7,
+      "monthName": "July",
+      "count": 2,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.605,
+        "longitude": -1.816
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0222",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-07-11",
+      "year": 2026,
+      "month": 7,
+      "monthName": "July",
+      "count": 0,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.0395,
+        "longitude": -4.4863
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0223",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-07-15",
+      "year": 2026,
+      "month": 7,
+      "monthName": "July",
+      "count": 2,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.2008,
+        "longitude": -3.1729
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0224",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-07-22",
+      "year": 2026,
+      "month": 7,
+      "monthName": "July",
+      "count": 4,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.5226,
+        "longitude": -2.3166
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0225",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-07-04",
+      "year": 2026,
+      "month": 7,
+      "monthName": "July",
+      "count": 6,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.057,
+        "longitude": -2.9522
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0226",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-08-11",
+      "year": 2026,
+      "month": 8,
+      "monthName": "August",
+      "count": 13,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.2258,
+        "longitude": -3.3531
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0227",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-08-28",
+      "year": 2026,
+      "month": 8,
+      "monthName": "August",
+      "count": 5,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.4345,
+        "longitude": -3.6686
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0228",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-08-09",
+      "year": 2026,
+      "month": 8,
+      "monthName": "August",
+      "count": 4,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.7976,
+        "longitude": -2.4311
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0229",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-08-02",
+      "year": 2026,
+      "month": 8,
+      "monthName": "August",
+      "count": 9,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.6322,
+        "longitude": -3.004
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0230",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-08-20",
+      "year": 2026,
+      "month": 8,
+      "monthName": "August",
+      "count": 5,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.3261,
+        "longitude": -4.1254
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0231",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-08-31",
+      "year": 2026,
+      "month": 8,
+      "monthName": "August",
+      "count": 3,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.4529,
+        "longitude": -2.5483
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0232",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-08-24",
+      "year": 2026,
+      "month": 8,
+      "monthName": "August",
+      "count": 5,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.9977,
+        "longitude": -4.3635
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0233",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-09-13",
+      "year": 2026,
+      "month": 9,
+      "monthName": "September",
+      "count": 12,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.1579,
+        "longitude": -4.1927
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0234",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-09-20",
+      "year": 2026,
+      "month": 9,
+      "monthName": "September",
+      "count": 5,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.32,
+        "longitude": -3.1448
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0235",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-09-25",
+      "year": 2026,
+      "month": 9,
+      "monthName": "September",
+      "count": 4,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.1415,
+        "longitude": -2.4128
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0236",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-09-05",
+      "year": 2026,
+      "month": 9,
+      "monthName": "September",
+      "count": 4,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.6532,
+        "longitude": -3.8941
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0237",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-09-11",
+      "year": 2026,
+      "month": 9,
+      "monthName": "September",
+      "count": 12,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.5596,
+        "longitude": -1.7003
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0238",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-10-21",
+      "year": 2026,
+      "month": 10,
+      "monthName": "October",
+      "count": 20,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.5425,
+        "longitude": -2.8609
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0239",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-10-09",
+      "year": 2026,
+      "month": 10,
+      "monthName": "October",
+      "count": 16,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.8962,
+        "longitude": -4.4034
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0240",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-10-14",
+      "year": 2026,
+      "month": 10,
+      "monthName": "October",
+      "count": 9,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.9026,
+        "longitude": -4.0536
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0241",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-10-11",
+      "year": 2026,
+      "month": 10,
+      "monthName": "October",
+      "count": 22,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.8222,
+        "longitude": -4.7471
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0242",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-10-21",
+      "year": 2026,
+      "month": 10,
+      "monthName": "October",
+      "count": 9,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.6813,
+        "longitude": -1.9252
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0243",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-10-25",
+      "year": 2026,
+      "month": 10,
+      "monthName": "October",
+      "count": 6,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.2757,
+        "longitude": -3.531
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0244",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-10-25",
+      "year": 2026,
+      "month": 10,
+      "monthName": "October",
+      "count": 9,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.4423,
+        "longitude": -3.161
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0245",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-10-22",
+      "year": 2026,
+      "month": 10,
+      "monthName": "October",
+      "count": 11,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.0601,
+        "longitude": -2.2504
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0246",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-11-21",
+      "year": 2026,
+      "month": 11,
+      "monthName": "November",
+      "count": 26,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.9844,
+        "longitude": -0.7685
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0247",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-11-24",
+      "year": 2026,
+      "month": 11,
+      "monthName": "November",
+      "count": 40,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.8756,
+        "longitude": -2.7289
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0248",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-11-18",
+      "year": 2026,
+      "month": 11,
+      "monthName": "November",
+      "count": 19,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 51.0905,
+        "longitude": -2.7726
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Volunteer transect"
+    },
+    {
+      "id": "SIGHTING-0249",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-11-24",
+      "year": 2026,
+      "month": 11,
+      "monthName": "November",
+      "count": 22,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 54.7015,
+        "longitude": -4.8425
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0250",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-11-10",
+      "year": 2026,
+      "month": 11,
+      "monthName": "November",
+      "count": 12,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 52.8539,
+        "longitude": -1.8097
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0251",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-11-29",
+      "year": 2026,
+      "month": 11,
+      "monthName": "November",
+      "count": 7,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.4703,
+        "longitude": -0.8365
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0252",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-11-07",
+      "year": 2026,
+      "month": 11,
+      "monthName": "November",
+      "count": 9,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.3045,
+        "longitude": -2.9546
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0253",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-11-30",
+      "year": 2026,
+      "month": 11,
+      "monthName": "November",
+      "count": 13,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.4,
+        "longitude": -1.6825
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0254",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-11-03",
+      "year": 2026,
+      "month": 11,
+      "monthName": "November",
+      "count": 8,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.7663,
+        "longitude": -2.4446
+      },
+      "verificationStatus": "uncertain",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0255",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-12-16",
+      "year": 2026,
+      "month": 12,
+      "monthName": "December",
+      "count": 25,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.5063,
+        "longitude": -2.3486
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0256",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-12-07",
+      "year": 2026,
+      "month": 12,
+      "monthName": "December",
+      "count": 23,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.1114,
+        "longitude": -4.2295
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0257",
+      "species": "Canada goose",
+      "speciesSlug": "canada-goose",
+      "date": "2026-12-23",
+      "year": 2026,
+      "month": 12,
+      "monthName": "December",
+      "count": 17,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.2189,
+        "longitude": -1.7946
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0258",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-12-09",
+      "year": 2026,
+      "month": 12,
+      "monthName": "December",
+      "count": 7,
+      "region": "Northern wetlands and upper river corridor",
+      "regionSlug": "northern-wetlands",
+      "habitat": "Wetland",
+      "location": {
+        "latitude": 55.1217,
+        "longitude": -3.9464
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0259",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-12-27",
+      "year": 2026,
+      "month": 12,
+      "monthName": "December",
+      "count": 0,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 52.4483,
+        "longitude": -0.9152
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0260",
+      "species": "Snow goose",
+      "speciesSlug": "snow-goose",
+      "date": "2026-12-28",
+      "year": 2026,
+      "month": 12,
+      "monthName": "December",
+      "count": 15,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 52.0918,
+        "longitude": -2.942
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0261",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-12-07",
+      "year": 2026,
+      "month": 12,
+      "monthName": "December",
+      "count": 6,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.8602,
+        "longitude": -3.927
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Warden survey"
+    },
+    {
+      "id": "SIGHTING-0262",
+      "species": "Barnacle goose",
+      "speciesSlug": "barnacle-goose",
+      "date": "2026-12-02",
+      "year": 2026,
+      "month": 12,
+      "monthName": "December",
+      "count": 6,
+      "region": "Urban lakes",
+      "regionSlug": "urban-lakes",
+      "habitat": "Lake",
+      "location": {
+        "latitude": 51.8326,
+        "longitude": -0.6342
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Public report"
+    },
+    {
+      "id": "SIGHTING-0263",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-12-30",
+      "year": 2026,
+      "month": 12,
+      "monthName": "December",
+      "count": 12,
+      "region": "Coastal marsh",
+      "regionSlug": "coastal-marsh",
+      "habitat": "Estuary",
+      "location": {
+        "latitude": 51.9498,
+        "longitude": -4.4014
+      },
+      "verificationStatus": "confirmed",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0264",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-12-14",
+      "year": 2026,
+      "month": 12,
+      "monthName": "December",
+      "count": 9,
+      "region": "River valley",
+      "regionSlug": "river-valley",
+      "habitat": "River",
+      "location": {
+        "latitude": 53.4439,
+        "longitude": -2.9333
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Stationary count"
+    },
+    {
+      "id": "SIGHTING-0265",
+      "species": "Greylag goose",
+      "speciesSlug": "greylag-goose",
+      "date": "2026-12-23",
+      "year": 2026,
+      "month": 12,
+      "monthName": "December",
+      "count": null,
+      "region": "Southern grasslands",
+      "regionSlug": "southern-grasslands",
+      "habitat": "Grassland",
+      "location": {
+        "latitude": 50.5541,
+        "longitude": -3.1593
+      },
+      "verificationStatus": "pending",
+      "surveyMethod": "Public report"
+    }
+  ]
+}

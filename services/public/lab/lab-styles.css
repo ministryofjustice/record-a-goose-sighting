@@ -271,3 +271,18 @@ main > iframe,
 .compare-frameworks p {
   margin: 0;
 }
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -8rem;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  background: var(--focus);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}

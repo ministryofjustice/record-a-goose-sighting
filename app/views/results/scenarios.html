@@ -1,0 +1,52 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Scenario coverage — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Scenario coverage</h1>
+
+  <p class="goose-lede">Reproducible conditions, their scope and their declared reference expectations. A scenario is not an observed result.</p>
+
+  <div class="goose-notice">
+    <p>{{ scenarioSummary }} The baseline is stable; rotating scenarios add coverage without creating a Cartesian product of every condition.</p>
+  </div>
+
+  <p><a href="{{ siteUrl('scenarios/manifest.json') }}">Download the scenario manifest (JSON)</a>.</p>
+
+  <div class="goose-table-wrapper" tabindex="0" role="region" aria-label="Scenario catalogue">
+    <table class="goose-table">
+      <caption>Registered evaluation scenarios</caption>
+      <thead>
+        <tr>
+          <th scope="col">Scenario</th>
+          <th scope="col">Conditions</th>
+          <th scope="col">Scope</th>
+          <th scope="col">Reference expectations</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for scenario in scenarioList %}
+          <tr id="{{ scenario.id }}">
+            <th scope="row">
+              <a href="{{ siteUrl('reference/scenarios/#' + scenario.id) }}">{{ scenario.id }}</a><br>
+              {{ scenario.title }}
+              {% if scenario.baseline %}<span class="goose-tag">Baseline</span>{% endif %}
+            </th>
+            <td>{{ scenario.conditionsLabel }}</td>
+            <td>{{ scenario.scopeLabel }}</td>
+            <td>{{ scenario.expectationLabel }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Conditions this project does not claim to reproduce</h2>
+
+  <ul class="goose-link-list">
+    <li>Real screen reader, speech input or switch access behaviour. Emulation is not a substitute.</li>
+    <li>Every Windows high-contrast configuration. The forced-colours scenario records one emulated condition.</li>
+    <li>Every browser and operating-system version. The baseline pins a family and viewport, not a release.</li>
+    <li>Network conditions and third-party failures that the static site does not control.</li>
+  </ul>
+{% endblock %}

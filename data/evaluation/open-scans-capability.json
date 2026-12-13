@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "open-scans-capability/1",
+  "reviewedAt": "2026-12-13",
+  "source": "https://github.com/mgifford/open-scans/issues/401",
+  "owner": "Open Scans",
+  "disclaimer": "This is a capability mapping maintained by Record a Goose Sighting. It records what this repository can hand over and what it believes an independent evaluator could consume. It is not a statement that Open Scans currently supports every item, and it is not a ranking of engines.",
+  "capabilities": [
+    {
+      "id": "CAP-001",
+      "capability": "Scan a published static route",
+      "status": "supported-now",
+      "evidence": "Every exercise, service and fixture route is published under the GitHub Pages base path.",
+      "journeyRefs": ["JRN-001", "JRN-003"],
+      "note": "Page-level scanning does not evaluate application states or journey completion."
+    },
+    {
+      "id": "CAP-002",
+      "capability": "Execute ACT fixture cases",
+      "status": "supported-now",
+      "evidence": "services/lab/fixtures.json, lab/provenance.json and the isolated fixture routes.",
+      "journeyRefs": [],
+      "note": "The existing ACT manifest is unchanged. A fixture outcome is a rule result, not a WCAG conformance result."
+    },
+    {
+      "id": "CAP-003",
+      "capability": "Scan conditional application states",
+      "status": "requires-upstream",
+      "evidence": "Scenario manifest records states, but this repository does not execute engines.",
+      "journeyRefs": ["JRN-001", "JRN-002"],
+      "note": "Open Scans needs an interaction and environment contract before these scenarios can be executed automatically."
+    },
+    {
+      "id": "CAP-004",
+      "capability": "Consume journey manifests",
+      "status": "supported-with-configuration",
+      "evidence": "journeys/manifest.json publishes objectives, steps, routes, reset strategies and reference identifiers.",
+      "journeyRefs": ["JRN-001", "JRN-002", "JRN-003", "JRN-004", "JRN-005", "JRN-006"],
+      "note": "A consumer must interpret reset strategies and application-state routes. The manifest does not prescribe an engine."
+    },
+    {
+      "id": "CAP-005",
+      "capability": "Consume scenario manifests",
+      "status": "supported-with-configuration",
+      "evidence": "scenarios/manifest.json publishes reproducible conditions and expected reference identifiers.",
+      "journeyRefs": ["JRN-001", "JRN-004"],
+      "note": "Browser emulation is not equivalent to a real assistive-technology evaluation."
+    },
+    {
+      "id": "CAP-006",
+      "capability": "Evaluate dark, forced-colours, reduced-motion and text-spacing states",
+      "status": "requires-upstream",
+      "evidence": "The scenarios exist and the repository tests basic availability in these conditions.",
+      "journeyRefs": ["JRN-001", "JRN-004", "JRN-006"],
+      "note": "The independent evaluator must record the exact browser version, emulation method and platform. A simulated condition is not the same as a real one."
+    },
+    {
+      "id": "CAP-007",
+      "capability": "Evaluate journey completion and accessibility observations separately",
+      "status": "requires-manual-evaluation",
+      "evidence": "Journey manifests define success conditions and known refs but Open Scans has no imported result model for this repository.",
+      "journeyRefs": ["JRN-001", "JRN-002", "JRN-003"],
+      "note": "Functional completion, accessibility observations and evidence completeness must remain separate outcomes."
+    },
+    {
+      "id": "CAP-008",
+      "capability": "Import historical independent results",
+      "status": "requires-upstream",
+      "evidence": "No Open Scans run has been imported. The results pages deliberately show no fabricated history.",
+      "journeyRefs": [],
+      "note": "The consumer needs a dated, versioned result artefact with denominators and matching methodology."
+    },
+    {
+      "id": "CAP-009",
+      "capability": "Run AI-assisted evaluation tasks",
+      "status": "requires-manual-evaluation",
+      "evidence": "manifests/ai-tasks.json publishes task descriptions without answers in the default task text.",
+      "journeyRefs": ["JRN-001", "JRN-004", "JRN-005"],
+      "note": "This repository does not run an AI evaluation framework. Public answer keys are discoverable, so this is not a blind benchmark."
+    },
+    {
+      "id": "CAP-010",
+      "capability": "Compare engine versions across runs",
+      "status": "supported-with-configuration",
+      "evidence": "The baseline scenario pins a browser family and viewport; actual versions must be recorded by the evaluator.",
+      "journeyRefs": [],
+      "note": "Omit unavailable version fields from human-readable reports rather than printing a placeholder."
+    }
+  ],
+  "upstreamRequirements": [
+    {
+      "id": "UP-001",
+      "summary": "A machine-readable journey execution contract",
+      "detail": "Open Scans would need a documented way to apply journey steps, reset state and capture per-step observations before journey coverage can be automated.",
+      "requiresApproval": true
+    },
+    {
+      "id": "UP-002",
+      "summary": "A scenario execution contract",
+      "detail": "The evaluator needs to record the emulation method and browser version, and to distinguish an unsupported scenario from an untested one.",
+      "requiresApproval": true
+    },
+    {
+      "id": "UP-003",
+      "summary": "A published result artefact",
+      "detail": "A dated result artefact with eligible-defect denominators, matching methodology and evidence links is required before detection rates can be calculated.",
+      "requiresApproval": true
+    }
+  ]
+}

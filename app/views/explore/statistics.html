@@ -1,0 +1,90 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Wildlife statistics — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Wildlife statistics</h1>
+
+  <p class="goose-lede">Monthly recorded sightings from the synthetic wildlife dataset. Use the static filter links to change the view; every view has a stable, shareable URL.</p>
+
+  <div class="goose-notice">
+    <p><strong>Synthetic research data.</strong> Counts are generated from a fixed seed and are not evidence about real goose populations. A missing count is not a zero.</p>
+  </div>
+
+  <section class="goose-wide" aria-labelledby="filter-heading">
+    <h2 id="filter-heading">Filter this view</h2>
+
+    <p>Current view: <strong>{{ view.label }}</strong></p>
+
+    <div class="goose-filter-groups">
+      <div>
+        <h3>Year</h3>
+        <ul class="goose-link-list">
+          {% for link in view.yearLinks %}
+            <li>
+              {% if link.current %}
+                <a href="{{ link.href }}" aria-current="page">{{ link.label }}</a> <span class="goose-tag">Current</span>
+              {% else %}
+                <a href="{{ link.href }}">{{ link.label }}</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3>Species</h3>
+        <ul class="goose-link-list">
+          {% for link in view.speciesLinks %}
+            <li>
+              {% if link.current %}
+                <a href="{{ link.href }}" aria-current="page">{{ link.label }}</a> <span class="goose-tag">Current</span>
+              {% else %}
+                <a href="{{ link.href }}">{{ link.label }}</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    {% if not view.isDefault %}
+      <p><a href="{{ view.resetHref }}">Reset to all years and all species</a></p>
+    {% endif %}
+  </section>
+
+  <section class="goose-wide" aria-labelledby="chart-heading">
+    <h2 id="chart-heading">{{ view.chartHeading }}</h2>
+
+    {% if view.empty %}
+      <div class="goose-notice goose-notice--warning">
+        <p><strong>No observations match this view.</strong> This is a real empty result in the synthetic data, not a loading state. Choose another year or species, or reset the filters.</p>
+      </div>
+    {% else %}
+      <p>{{ view.summary }}</p>
+      {{ view.chartSvg | safe }}
+    {% endif %}
+
+    <h2 id="table-heading">Underlying data</h2>
+    <p>The table contains the same values as the chart. It is available without JavaScript and without interpreting colour.</p>
+    {{ view.tableHtml | safe }}
+
+    <h3>Download</h3>
+    <p><a href="{{ siteUrl('explore/data/observations.csv') }}">Download the complete synthetic dataset as CSV</a> (all years, species and regions).</p>
+    <p><a href="{{ siteUrl('explore/data/observations.json') }}">Download the complete synthetic dataset as JSON</a>.</p>
+  </section>
+
+  <section class="goose-wide" aria-labelledby="region-heading">
+    <h2 id="region-heading">Regional totals for this view</h2>
+    <p>The bar chart and the table show the same regional totals. Long region names are shown in full in the table. The same totals are available on the <a href="{{ siteUrl('explore/map/') }}">schematic map page</a>.</p>
+    {% if view.regionChartSvg %}
+      {{ view.regionChartSvg | safe }}
+    {% endif %}
+    {{ view.regionTable | safe }}
+  </section>
+
+  <h2>Missing, zero and uncertain values</h2>
+
+  <p>{{ view.qualityNote }}</p>
+
+  <p>Read the <a href="{{ siteUrl('reference/dataset/') }}">dataset provenance and field definitions</a>.</p>
+{% endblock %}

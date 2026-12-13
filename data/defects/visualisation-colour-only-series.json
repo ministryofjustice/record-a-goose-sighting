@@ -1,0 +1,82 @@
+{
+  "id": "visualisation-colour-only-series",
+  "title": "Chart series are distinguishable only by colour",
+  "description": "The chart uses one solid line style and one circular marker for both species. The legend labels the colours, but a reader who cannot distinguish those colours has no non-colour cue for matching a line to a species. The comparison chart on the same page adds line patterns, marker shapes and direct labels.",
+  "service": "explore",
+  "fixtureId": null,
+  "aliases": [],
+  "component": "Colour-only series chart (chart A)",
+  "category": "data-visualisation",
+  "classification": "candidate-wcag-failure",
+  "url": "explore/experiments/colour-only/",
+  "fragment": null,
+  "locators": [
+    { "type": "css", "value": "#chart-a" }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "comparison-control",
+      "css": "#chart-b",
+      "note": "Chart B uses line patterns, marker shapes and direct labels as well as colour."
+    }
+  ],
+  "preconditions": [
+    "The page is viewed without a colour-vision simulation, or with a print stylesheet or forced-colours mode applied."
+  ],
+  "interactionSteps": [],
+  "environment": null,
+  "expectedBehaviour": "Series identity is available without relying on colour perception, for example through line patterns, marker shapes, direct labels or a table that maps values to series.",
+  "actualBehaviour": "Both series use the same solid line and circular marker. Only the stroke colour distinguishes them; the chart has no direct labels.",
+  "userImpact": "A reader with a colour-vision difference, a monochrome display or a forced-colours palette cannot reliably tell which line belongs to which species.",
+  "affectedCapabilities": ["colour-scheme", "low-vision", "cognitive"],
+  "wcag": [
+    {
+      "criterion": "1.4.1",
+      "status": "candidate",
+      "note": "Colour is used to convey series identity. The page includes a data table, so the classification depends on whether the chart is needed for the comparison task. No independent review is recorded."
+    }
+  ],
+  "actRules": [],
+  "detection": {
+    "expectedMethods": ["assisted-visual-review", "computed-style-analysis", "environment-emulation"],
+    "observed": [],
+    "note": "A page-level scan does not decide whether a chart relies on colour alone. The experiment requires a visual or simulated colour-vision review and comparison with chart B."
+  },
+  "manualTests": [
+    "Apply a greyscale filter or a forced-colours mode and try to match each line to a species.",
+    "Print the page in greyscale and repeat the task.",
+    "Compare chart A with chart B and record which non-colour cues are present."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "Chart A uses the same stroke-dasharray and marker for both series; chart B uses distinct patterns, markers and direct labels."
+    ],
+    "tests": [
+      "tests/visualisation-experiments.spec.js: chart A has no non-colour series cue and chart B does"
+    ],
+    "artifacts": [],
+    "commands": ["npx playwright test tests/visualisation-experiments.spec.js"]
+  },
+  "controlFixtureId": null,
+  "introducedIn": "visualisation-service@2026-12-13",
+  "lastVerified": null,
+  "notApplicable": ["fixtureId", "actRules", "controlFixtureId"],
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.1: Use of Color",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+      "note": "Colour must not be the only visual means of conveying information."
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A test asserts the absence of non-colour cues in chart A and their presence in chart B. That is automated reproduction, not a visual review or a WCAG confirmation."
+  }
+}

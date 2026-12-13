@@ -9,7 +9,7 @@
 This is the answer key. It is not part of a blind evaluation, and an entry here is a declared
 defect with a stated expected outcome, not proof that a person has experienced the barrier.
 
-The registry describes **75 defects** across 6 services.
+The registry describes **79 defects** across 7 services.
 
 An expected outcome is a hypothesis until the review dimensions show an independent review.
 
@@ -17,7 +17,8 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 
 | Dimension | Count |
 | :--- | ---: |
-| Defects | 75 |
+| Defects | 79 |
+| Service: explore | 4 |
 | Service: goose | 21 |
 | Service: hedgehog | 1 |
 | Service: kestrel | 9 |
@@ -26,9 +27,9 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 | Service: wombat | 1 |
 | Classification: act-rule-failure | 20 |
 | Classification: best-practice | 11 |
-| Classification: candidate-wcag-failure | 27 |
+| Classification: candidate-wcag-failure | 30 |
 | Classification: exploratory | 1 |
-| Classification: usability-concern | 5 |
+| Classification: usability-concern | 6 |
 | Classification: wcag-failure | 11 |
 
 See [DEFECT-COVERAGE.md](DEFECT-COVERAGE.md) for WCAG, ACT, capability, detection and
@@ -43,7 +44,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `docs/original-goose-issues.json` | goose-inventory | `d161c9d46e2f74fa9cc469638eeee46a785cf5b73a83b5c696128d81af54f001` |
 | `services/lab/fixtures.json` | act-fixture-manifest | `0066f64fedf2b6bf4f57af7689436256d7388099d8c7fc85ac6835c667b386a0` |
 | `data/defect-annotations.json` | annotation | `7e4606251a6a74cc1fe50cba90068e8ca84abf8959ca1a864c40e6099203fb72` |
-| `data/defect-patterns.json` | pattern | `e99d622000723d0157ab367b70aa8484299635f8a33b50ce5873938edf648f54` |
+| `data/defect-patterns.json` | pattern | `a62b38bf542c3102dd0cf35a960e61eeb5540e3924a00c333d1551f98e4a12d4` |
 | `data/defects/busy-state-not-cleared.json` | defect-record | `ef87796caf4003d743cb591a779a8fa1675dae4d071e54452c90812102980752` |
 | `data/defects/combobox-active-descendant-stale.json` | defect-record | `c3dc231b7f0882558e6deb7d944cfc7609077d3120bd3117cd9c171846ab3159` |
 | `data/defects/dark-theme-hint-contrast-in-shadow-root.json` | defect-record | `6ea3ddc78e5a678f22ce9d33a4d486c3d60124e479b5d326e5fbdbc1d4de95eb` |
@@ -79,7 +80,122 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/text-size-preset-truncates-theme-label.json` | defect-record | `dee90b944359e64cb66da05d98e75e96b234ab1b6e814999a28e848aadb89095` |
 | `data/defects/theme-ignores-system-colour-scheme.json` | defect-record | `5252f0bd43ea90b5926075bf1caf2419ad130489286e25fe1317c1c3f27771fe` |
 | `data/defects/visual-heading-not-semantic.json` | defect-record | `77e14b011e0e106af81687f3353679713f1ed86d218812a2d1cb822db2a1ebfb` |
+| `data/defects/visualisation-axis-misleading.json` | defect-record | `aa09081fc49f4ab2572a0231c5607614d5758797a28235f706716156095a3df1` |
+| `data/defects/visualisation-chart-name-missing.json` | defect-record | `edfc7dcfa81b7b83f2b8b84078628c5d6bb20b2cbbec75702a4207fbab7bde4e` |
+| `data/defects/visualisation-colour-only-series.json` | defect-record | `06c61f3afa7a838d782fde523da0bbf8dde119b16a8364f2196337a2f820c870` |
+| `data/defects/visualisation-hover-only-values.json` | defect-record | `942ec9284c3a18f90031e5f285200963c97decffc7fcccb69489315b7955d627` |
 | `data/schemas/known-defects.schema.json` | schema | `e662cd64b3db27b0d19fb61622b213732a7128aeb120b418372b188f65d15daf` |
+
+## Service: explore (4)
+
+### `visualisation-axis-misleading` Chart axis does not start at zero and has no break note
+
+- **Page:** [explore/experiments/misleading-axis/](https://mgifford.github.io/record-a-goose-sighting/explore/experiments/misleading-axis/)
+- **Fingerprint:** `A11Y-OCC-B50C68505DB4` (`b50c68505db43e4540ddb00f09901aa4ab6a06d1ecbc8fbe181155053e99e9b3`)
+- **Pattern fingerprint:** `A11Y-PAT-65F9624FEA58` (`65f9624fea58e2928d23cb0b57eb9a87d1c7f7646bfb7289bf41ef078c9d9ef8`)
+- **Component:** Truncated-axis monthly sightings chart (chart A)
+- **Category:** data-visualisation
+- **Classification:** usability-concern
+- **WCAG:** none
+- **ACT rules:** none
+- **Locators:** css `#chart-a`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A chart intended for comparison either starts at zero or clearly states that the axis is truncated, so that the visual impression agrees with the underlying values.
+- **Actual behaviour:** The vertical axis starts above zero with no axis-break indicator or note. The visual slope overstates the change relative to the table.
+- **User impact:** A reader who interprets the chart without checking the table may draw an exaggerated conclusion about the change in sightings.
+- **Affected capabilities:** cognitive; low-vision
+- **Detection:** assisted-visual-review; browser-geometry-inspection. This is classified as a usability and data-integrity concern, not a WCAG failure. A misleading axis is not automatically a WCAG violation, and a table does not by itself make the chart honest.
+- **Manual test:** Compare the visual change in chart A with the values in its table.; State the y-axis minimum and whether the page discloses it.; Repeat with chart B and record the difference.
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The axis minimum and the absence of a note are asserted. The classification as a usability and data-integrity concern is deliberate and is not a WCAG claim.
+- **Comparison control:** `#chart-b` (Chart B starts at zero and includes an axis note.)
+- **Evidence:** Chart A's axis minimum is above zero and no axis note is present; chart B starts at zero and includes a note.; tests/visualisation-experiments.spec.js: chart A has no zero baseline note and chart B does
+- **Sources:** [WCAG 2.2 Understanding 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
+- **Provenance:** curated from `data/defects/visualisation-axis-misleading.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `visualisation-chart-name-missing` Chart exposes no accessible name or description
+
+- **Page:** [explore/experiments/missing-name/](https://mgifford.github.io/record-a-goose-sighting/explore/experiments/missing-name/)
+- **Fingerprint:** `A11Y-OCC-380381B01D9D` (`380381b01d9d10d115ad17946ad4ee5698bcac85309187a32b76a3bc197c821c`)
+- **Pattern fingerprint:** `A11Y-PAT-FFDDBCF8CCEA` (`ffddbcf8cceaa3dc6dc571f5448be409038a44b62402ceede908cf8b0d52cb64`)
+- **Component:** Unnamed monthly sightings chart (chart A)
+- **Category:** data-visualisation
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#chart-a svg`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A chart that conveys information exposes a non-empty accessible name and, where useful, a description that states its purpose and important trend.
+- **Actual behaviour:** The SVG has no title, description, aria-label or aria-labelledby. A screen reader encounters an unnamed graphic.
+- **User impact:** A screen-reader user cannot tell what the graphic represents without leaving it and inferring the purpose from surrounding text.
+- **Affected capabilities:** screen-reader; cognitive
+- **Detection:** accessibility-tree-inspection; static-markup-analysis. Automated rules can detect an SVG with role img and no name. The experiment requires comparing the two charts rather than relying on a page-level count.
+- **Manual test:** Open the accessibility tree and inspect each chart's name and description.; Navigate the page with a screen reader and record what is announced when each chart is reached.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A Playwright test inspects the accessible name of each chart. The screen-reader procedure remains not run.
+- **Comparison control:** `#chart-b svg` (Chart B exposes a title and description through aria-labelledby.)
+- **Evidence:** Chart A has no accessible name; chart B exposes a non-empty title and description.; tests/visualisation-experiments.spec.js: only chart B exposes a chart name and description
+- **Sources:** [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)
+- **Provenance:** curated from `data/defects/visualisation-chart-name-missing.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `visualisation-colour-only-series` Chart series are distinguishable only by colour
+
+- **Page:** [explore/experiments/colour-only/](https://mgifford.github.io/record-a-goose-sighting/explore/experiments/colour-only/)
+- **Fingerprint:** `A11Y-OCC-3B3C8D50D238` (`3b3c8d50d238d83ad644193be26ca59f940d9d48e64dd22765a050bbbeebc24e`)
+- **Pattern fingerprint:** `A11Y-PAT-BD83369F7D1D` (`bd83369f7d1d5acf38302c0383002beccec18f0d5925b2c79becbf8c98dfe5c2`)
+- **Component:** Colour-only series chart (chart A)
+- **Category:** data-visualisation
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#chart-a`
+- **Preconditions:** The page is viewed without a colour-vision simulation, or with a print stylesheet or forced-colours mode applied.
+- **Interaction:** none
+- **Expected behaviour:** Series identity is available without relying on colour perception, for example through line patterns, marker shapes, direct labels or a table that maps values to series.
+- **Actual behaviour:** Both series use the same solid line and circular marker. Only the stroke colour distinguishes them; the chart has no direct labels.
+- **User impact:** A reader with a colour-vision difference, a monochrome display or a forced-colours palette cannot reliably tell which line belongs to which species.
+- **Affected capabilities:** colour-scheme; low-vision; cognitive
+- **Detection:** assisted-visual-review; computed-style-analysis; environment-emulation. A page-level scan does not decide whether a chart relies on colour alone. The experiment requires a visual or simulated colour-vision review and comparison with chart B.
+- **Manual test:** Apply a greyscale filter or a forced-colours mode and try to match each line to a species.; Print the page in greyscale and repeat the task.; Compare chart A with chart B and record which non-colour cues are present.
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A test asserts the absence of non-colour cues in chart A and their presence in chart B. That is automated reproduction, not a visual review or a WCAG confirmation.
+- **Comparison control:** `#chart-b` (Chart B uses line patterns, marker shapes and direct labels as well as colour.)
+- **Evidence:** Chart A uses the same stroke-dasharray and marker for both series; chart B uses distinct patterns, markers and direct labels.; tests/visualisation-experiments.spec.js: chart A has no non-colour series cue and chart B does
+- **Sources:** [WCAG 2.2 Understanding 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
+- **Provenance:** curated from `data/defects/visualisation-colour-only-series.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `visualisation-hover-only-values` Individual chart values are available only on pointer hover
+
+- **Page:** [explore/experiments/hover-only/](https://mgifford.github.io/record-a-goose-sighting/explore/experiments/hover-only/)
+- **Fingerprint:** `A11Y-OCC-D2D2AB768157` (`d2d2ab76815723be2ad3e29b27a9df4ca7c86b3871d3d8f2db22654aa2615b05`)
+- **Pattern fingerprint:** `A11Y-PAT-869D43DD8677` (`869d43dd867795605d4fce22b6ea3ceb9a5db96d08cf895a7cdc22a5fe854c47`)
+- **Component:** Hover-only monthly sightings chart (chart A)
+- **Category:** data-visualisation
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.1.1 (candidate); 1.4.13 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#chart-a`
+- **Preconditions:** Interaction by keyboard or touch, or a pointer that cannot hover.
+- **Interaction:** none
+- **Expected behaviour:** Values that are needed for the task are available to keyboard, touch and assistive-technology users, not only to a hovering pointer.
+- **Actual behaviour:** The only per-point values are native SVG title tooltips shown on pointer hover. The points are not in the tab order and the chart has no table.
+- **User impact:** A keyboard or touch user cannot obtain the individual values needed to interpret the chart.
+- **Affected capabilities:** keyboard-only; pointer-precision; screen-reader
+- **Detection:** automated-keyboard-interaction; automated-pointer-interaction; accessibility-tree-inspection. A static scan does not reveal that the values depend on hover. The experiment requires comparing keyboard and pointer interaction.
+- **Manual test:** Tab through chart A and try to reveal each point value.; Use a touch device or emulated touch and try to reveal a value.; Repeat with chart B and record which methods expose the same values.
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The keyboard reachability difference is asserted automatically. The experience of a real touch or screen-reader user is not recorded.
+- **Comparison control:** `#chart-b` (Chart B provides visible value labels and an equivalent data table.)
+- **Evidence:** Chart A has no focusable points and no table; chart B has visible labels and a table.; tests/visualisation-experiments.spec.js: chart A values are not keyboard reachable
+- **Sources:** [WCAG 2.2 Understanding 2.1.1: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html); [WCAG 2.2 Understanding 1.4.13: Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)
+- **Provenance:** curated from `data/defects/visualisation-hover-only-values.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
 
 ## Service: goose (21)
 

@@ -29,8 +29,16 @@ function sourcePageExists (root, defect) {
     return fs.existsSync(path.join(root, 'app/views', relative))
   }
 
-  if (pathname.endsWith('.html')) return fs.existsSync(path.join(root, 'services', pathname))
-  return fs.existsSync(path.join(root, 'services', pathname, 'index.html'))
+  if (pathname.endsWith('.html')) {
+    return fs.existsSync(path.join(root, 'services', pathname)) ||
+      fs.existsSync(path.join(root, 'app/views', pathname))
+  }
+
+  const normalised = pathname.endsWith('/') ? pathname : `${pathname}/`
+
+  return fs.existsSync(path.join(root, 'services', normalised, 'index.html')) ||
+    fs.existsSync(path.join(root, 'app/views', normalised, 'index.html')) ||
+    fs.existsSync(path.join(root, 'app/views', `${normalised.replace(/\/$/, '')}.html`))
 }
 
 function isEmptyValue (value) {

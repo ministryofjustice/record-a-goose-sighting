@@ -1,0 +1,38 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Learn about accessibility testing — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Learn about accessibility testing</h1>
+
+  <p class="goose-lede">Automated tools are useful, but they do not establish conformance. This section explains what different methods can and cannot show.</p>
+
+  <ul class="goose-entry-list">
+    <li>
+      <h2><a href="{{ siteUrl('learn/testing-limitations/') }}">Testing limitations</a></h2>
+      <p>False positives, false negatives, inapplicable results and the difference between a rule outcome and a conformance claim.</p>
+    </li>
+    <li>
+      <h2><a href="{{ siteUrl('learn/manual-testing/') }}">Manual testing</a></h2>
+      <p>Keyboard, focus, reflow, text spacing, forced colours and whole-journey checks.</p>
+    </li>
+    <li>
+      <h2><a href="{{ siteUrl('learn/assistive-technology/') }}">Assistive technology testing</a></h2>
+      <p>Screen readers, speech input, switch access and magnification, with an explicit evidence boundary.</p>
+    </li>
+    <li>
+      <h2><a href="{{ siteUrl('learn/ai-assisted-evaluation/') }}">AI-assisted evaluation</a></h2>
+      <p>Unassisted, guided, tool-assisted and reference-assisted modes, and the limits of public benchmarks.</p>
+    </li>
+    <li>
+      <h2><a href="{{ siteUrl('learn/training-exercises/') }}">Training exercises</a></h2>
+      <p>Short exercises with a debrief that separates evidence from assumption.</p>
+    </li>
+  </ul>
+
+  <h2>Start with the boundary</h2>
+
+  <p>An accessibility defect is not the same as a usability problem, and neither is the same as incorrect data. A finding is not confirmed until the expected result, the observed result and the method are recorded. Where the evidence is incomplete, keep the conclusion uncertain.</p>
+
+  <p>Read the <a href="{{ siteUrl('reference/methodology/') }}">research methodology</a> for how this playground separates reference expectations, observations and adjudication.</p>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Browse wildlife observations — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Browse wildlife observations</h1>
+
+  <p class="goose-lede">Every observation in the synthetic dataset, including zero counts, missing counts, uncertain records and the large outlier.</p>
+
+  <div class="goose-notice">
+    <p>There are {{ sightings.count }} observations. The table is static and can be read without JavaScript. Download the <a href="{{ siteUrl('explore/data/observations.csv') }}">CSV</a> or <a href="{{ siteUrl('explore/data/observations.json') }}">JSON</a> for analysis.</p>
+  </div>
+
+  <div class="goose-wide">
+    {{ sightings.table | safe }}
+  </div>
+
+  <h2>Interpreting the table</h2>
+
+  <dl class="goose-definition-list">
+    <dt>Missing count</dt>
+    <dd>The observation exists, but no count was recorded. It is displayed as “Not recorded” and is never treated as zero.</dd>
+    <dt>Zero count</dt>
+    <dd>A survey recorded no geese. This is a real zero, not missing data.</dd>
+    <dt>Verification status</dt>
+    <dd><strong>Confirmed</strong>, <strong>pending</strong> or <strong>uncertain</strong>. These are synthetic labels, not a quality judgement about a real record.</dd>
+    <dt>Outlier</dt>
+    <dd>The dataset contains one deliberately large count to support scale and label testing.</dd>
+  </dl>
+
+  <p><a href="{{ siteUrl('explore/statistics/') }}">View aggregated statistics</a> or <a href="{{ siteUrl('explore/map/') }}">explore the map alternative</a>.</p>
+{% endblock %}

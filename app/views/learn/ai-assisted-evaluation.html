@@ -1,0 +1,81 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}AI-assisted accessibility evaluation — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>AI-assisted accessibility evaluation</h1>
+
+  <p class="goose-lede">Design the task and the evidence before comparing models. Four evaluation modes should never be conflated.</p>
+
+  <div class="goose-notice goose-notice--warning">
+    <p><strong>This is not a blind benchmark.</strong> The repository, defect registry and answer pages are public and may be present in training data or available through retrieval. A model's familiarity with this site is not evidence of general accessibility competence.</p>
+  </div>
+
+  <h2>Evaluation modes</h2>
+
+  <div class="goose-table-wrapper" tabindex="0" role="region" aria-label="AI evaluation modes">
+    <table class="goose-table">
+      <caption>Four distinct AI-assisted evaluation modes</caption>
+      <thead>
+        <tr>
+          <th scope="col">Mode</th>
+          <th scope="col">Purpose</th>
+          <th scope="col">What must be recorded</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Unassisted</th>
+          <td>Evaluate a model without project-specific guidance.</td>
+          <td>Model, version, date, task text, tools available, reference exposure.</td>
+        </tr>
+        <tr>
+          <th scope="row">Guided</th>
+          <td>Evaluate with ACCESSIBILITY.md or an accessibility skill.</td>
+          <td>The exact guidance supplied and its version or commit.</td>
+        </tr>
+        <tr>
+          <th scope="row">Tool-assisted</th>
+          <td>Evaluate with a browser, accessibility tree or deterministic test tools.</td>
+          <td>Browser, tool, version, interaction steps and raw output.</td>
+        </tr>
+        <tr>
+          <th scope="row">Reference-assisted</th>
+          <td>Evaluate interpretation against known research evidence.</td>
+          <td>Which reference records were exposed and when.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>The guided mode can use the <a href="https://github.com/mgifford/accessibility-skills">Accessibility Skills</a> collection or this repository's <a href="https://github.com/mgifford/record-a-goose-sighting/blob/master/ACCESSIBILITY.md">ACCESSIBILITY.md</a>. Record which guidance was supplied and its version or commit. Do not treat a guided result as an unassisted result.</p>
+
+  <h2>Published task descriptions</h2>
+
+  <p>The <a href="{{ siteUrl('manifests/ai-tasks.json') }}">AI task manifest</a> publishes machine-readable tasks. The default task text does not contain answers. Each task states its guidance, tools and reference access so that results from different modes are not combined.</p>
+
+  <h2>Capture claimed and verified findings separately</h2>
+
+  <dl class="goose-definition-list">
+    <dt>Claimed finding</dt>
+    <dd>What the model or evaluator asserted. It is not yet evidence.</dd>
+    <dt>Verified finding</dt>
+    <dd>A claim supported by reproducible evidence and matched to a reference expectation or a reviewed new finding.</dd>
+    <dt>Unsupported claim</dt>
+    <dd>A claim with no matching evidence. It may still prompt an investigation; it is not a confirmed defect.</dd>
+    <dt>Reference exposure</dt>
+    <dd>Whether the evaluator could see known answers. A reference-assisted result cannot be compared directly with an unassisted result.</dd>
+  </dl>
+
+  <h2>Limitations to state in every report</h2>
+
+  <ul class="goose-link-list">
+    <li>Public benchmark content may be overfitted or memorised.</li>
+    <li>A model identifier and version must be recorded; “latest model” is not a version.</li>
+    <li>Tool access changes the task. A model with a browser is not evaluated under the same conditions as one without.</li>
+    <li>A model's explanation is not a human adjudication.</li>
+    <li>Automated testing does not establish conformance, and an AI system does not either.</li>
+  </ul>
+
+  <p>See the <a href="{{ siteUrl('learn/training-exercises/') }}">training exercises</a> for tasks that separate observation from interpretation.</p>
+{% endblock %}

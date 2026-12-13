@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "site-navigation/1",
+  "description": "Authoritative primary navigation for the accessible shared site shell. Paths are deployment-relative and are resolved against SITE_BASE at build time. Laboratory and service pages rendered outside Nunjucks are checked against this list by tests rather than maintained as a second definition.",
+  "primary": [
+    { "label": "Home", "path": "/" },
+    { "label": "Explore", "path": "/explore/" },
+    { "label": "User journeys", "path": "/journeys/" },
+    { "label": "Laboratory", "path": "/lab/" },
+    { "label": "Learn", "path": "/learn/" },
+    { "label": "Test results", "path": "/results/" },
+    { "label": "Reference", "path": "/reference/" }
+  ],
+  "utility": [
+    { "label": "Search", "path": "/search/" },
+    { "label": "Accessibility settings", "path": "/settings/" }
+  ],
+  "footer": [
+    { "label": "How this playground is tested", "path": "/reference/methodology/" },
+    { "label": "Known defects", "path": "/defects/" },
+    { "label": "Conforming controls", "path": "/controls/" },
+    { "label": "Fixture catalogue", "path": "/lab/catalogue/" },
+    { "label": "Synthetic wildlife data", "path": "/reference/dataset/" }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "visualisation-name-comparison-control",
+  "title": "Named chart with a description",
+  "kind": "conforming-control",
+  "service": "explore",
+  "url": "explore/experiments/missing-name/",
+  "component": "Comparison chart B in the chart naming experiment",
+  "description": "Chart B exposes a non-empty accessible name and a description. The table is also present, so the comparison isolates the chart's own accessible identity.",
+  "locators": [
+    { "type": "css", "value": "#chart-b svg" }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.1.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The chart is an image with a title and description referenced by aria-labelledby."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The accessible name is checked in the browser."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "Chart B's SVG has a non-empty accessible name and description."
+    ],
+    "tests": [
+      "tests/visualisation-experiments.spec.js: comparison chart B exposes a name"
+    ],
+    "artifacts": [],
+    "commands": ["npx playwright test tests/visualisation-experiments.spec.js"]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+    }
+  ],
+  "introducedIn": "visualisation-service@2026-12-13",
+  "lastVerified": null,
+  "notApplicable": [],
+  "interactionSteps": [],
+  "environment": null
+}

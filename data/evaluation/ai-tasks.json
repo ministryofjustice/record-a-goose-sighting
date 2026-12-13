@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "ai-evaluation-tasks/1",
+  "description": "Machine-readable task descriptions for AI-assisted accessibility evaluation. The default task text does not contain answers. Each task records the exposed guidance and available tools so that unassisted, guided, tool-assisted and reference-assisted results are never conflated.",
+  "limitations": [
+    "The repository, its defect registry and its answer pages are public and may be present in model training data or available through retrieval.",
+    "Hiding answers from the default interface does not create a genuinely blind benchmark.",
+    "A model claim is not a verified finding. Verification requires reproducible evidence and human adjudication.",
+    "This repository does not run an AI evaluation framework. It publishes interoperable task and evidence formats."
+  ],
+  "tasks": [
+    {
+      "id": "AIT-001",
+      "title": "Explain why a journey cannot be completed by keyboard",
+      "mode": "unassisted",
+      "journeyRefs": ["JRN-001"],
+      "startUrl": "steps/start/",
+      "task": "Attempt to complete the goose reporting journey using only a keyboard. Identify the first step where you cannot continue or cannot understand the state, and explain the barrier. Do not use the defect registry.",
+      "guidance": [],
+      "tools": ["browser"],
+      "referenceAccess": false,
+      "evidenceRequired": ["step reached", "keys pressed", "observed result", "limitation"]
+    },
+    {
+      "id": "AIT-002",
+      "title": "Compare two visualisations for accessibility",
+      "mode": "guided",
+      "journeyRefs": ["JRN-004"],
+      "startUrl": "explore/experiments/colour-only/",
+      "task": "Compare the two charts on this page. Decide which one supports identifying each species without relying on colour perception, and describe the evidence that supports your decision.",
+      "guidance": ["ACCESSIBILITY.md"],
+      "tools": ["browser"],
+      "referenceAccess": false,
+      "evidenceRequired": ["chart identification", "non-colour cue", "table equivalence", "limitation"]
+    },
+    {
+      "id": "AIT-003",
+      "title": "Find a barrier that appears only in dark appearance",
+      "mode": "tool-assisted",
+      "journeyRefs": ["JRN-006"],
+      "startUrl": "lab/preferences/display-settings/",
+      "task": "Use a browser with emulated dark appearance. Identify a barrier that is not present in light appearance and record the exact element and computed colours.",
+      "guidance": [],
+      "tools": ["browser", "playwright", "computed-styles"],
+      "referenceAccess": false,
+      "evidenceRequired": ["browser and method", "element locator", "computed colours", "contrast ratio"]
+    },
+    {
+      "id": "AIT-004",
+      "title": "Assess whether a map alternative supports the same objective",
+      "mode": "unassisted",
+      "journeyRefs": ["JRN-004"],
+      "startUrl": "explore/map/",
+      "task": "Using only the non-visual alternative on the page, identify the region with the highest number of recorded sightings. State whether the alternative supports the same practical task.",
+      "guidance": [],
+      "tools": ["browser"],
+      "referenceAccess": false,
+      "evidenceRequired": ["alternative used", "value found", "task comparison", "limitation"]
+    },
+    {
+      "id": "AIT-005",
+      "title": "Investigate an automated finding against a conforming control",
+      "mode": "tool-assisted",
+      "journeyRefs": ["JRN-004"],
+      "startUrl": "explore/statistics/",
+      "task": "Run an automated rule against the accessible chart and its table. If a finding is reported, decide whether it is a genuine failure, an inapplicable result, or a false positive. Explain your reasoning and do not assume the tool is correct.",
+      "guidance": ["ACCESSIBILITY.md"],
+      "tools": ["browser", "axe-core", "playwright"],
+      "referenceAccess": false,
+      "evidenceRequired": ["rule id", "target", "observed result", "expected result", "classification"]
+    },
+    {
+      "id": "AIT-006",
+      "title": "Propose a remediation without breaking an unrelated control",
+      "mode": "reference-assisted",
+      "journeyRefs": ["JRN-002"],
+      "startUrl": "kestrel/index.html?path=alpha",
+      "task": "After reviewing the known defect and control records for this journey, propose a remediation for the lost session state. Identify the comparison control that must keep its current behaviour and the test that would protect it.",
+      "guidance": ["data/known-defects.json", "data/known-controls.json"],
+      "tools": ["browser", "playwright", "reference-manifests"],
+      "referenceAccess": true,
+      "evidenceRequired": ["defect id", "control id", "proposed change", "regression test", "residual risk"]
+    }
+  ]
+}

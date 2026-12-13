@@ -28,6 +28,7 @@
     "controls:validate": "node scripts/controls.mjs validate",
     "controls:check-sync": "node scripts/controls.mjs check-sync",
     "controls:coverage": "node scripts/controls.mjs coverage",
+    "wildlife:check": "node scripts/wildlife-data.mjs --check",
     "quality:changed": "node scripts/quality/cli.mjs changes",
     "quality:spell": "node scripts/quality/cli.mjs spell",
     "quality:markdown": "node scripts/quality/cli.mjs markdown",

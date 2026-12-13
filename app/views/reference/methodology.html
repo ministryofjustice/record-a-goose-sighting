@@ -1,0 +1,81 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Research methodology — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Research methodology</h1>
+
+  <p class="goose-lede">How the playground separates an accessible research platform from the deliberately inaccessible experiences it contains.</p>
+
+  <h2>One registry, one identity</h2>
+
+  <p>Every declared defect is generated from authoritative source records into one registry. The registry carries a stable defect identifier, a pattern identity, an occurrence fingerprint, element locators, expected and actual behaviour, affected capabilities, relevant WCAG criteria and ACT rules, evidence and review status.</p>
+
+  <p>The defect catalogue, CSV, Markdown answer key and published manifest are generated from that registry. They are never maintained by hand. Conforming controls are kept in a separate registry and are never counted as defects.</p>
+
+  <h2>Page classifications</h2>
+
+  <div class="goose-table-wrapper" tabindex="0" role="region" aria-label="Page classification rules">
+    <table class="goose-table">
+      <caption>What each classification requires</caption>
+      <thead>
+        <tr>
+          <th scope="col">Classification</th>
+          <th scope="col">Requirement</th>
+          <th scope="col">What is not allowed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Infrastructure</th>
+          <td>WCAG 2.2 AA, with AAA improvements where practical. Navigation, search and research interfaces remain usable in supported conditions.</td>
+          <td>Undeclared barriers. An experimental defect leaking into a shared control.</td>
+        </tr>
+        <tr>
+          <th scope="row">Mixed environment</th>
+          <td>An accessible shell with declared experimental barriers. Every barrier has a registry record and a reproduction condition.</td>
+          <td>Using “intentional” as a blanket exemption for accidental problems.</td>
+        </tr>
+        <tr>
+          <th scope="row">Isolated fixture</th>
+          <td>Controlled markup whose test applicability depends on minimal surrounding content.</td>
+          <td>Adding navigation or decorative markup that changes whether a rule applies.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Conditional barriers</h2>
+
+  <p>A conditional barrier is activated deterministically by an application state, a user preference, an interaction or a browser condition. It is not activated by randomness. It is documented in the reference registry with its activation conditions and a safe reset.</p>
+
+  <h2>Evidence separation</h2>
+
+  <dl class="goose-definition-list">
+    <dt>Reference expectation</dt>
+    <dd>A declared defect or control with reproduction conditions.</dd>
+    <dt>Observed engine result</dt>
+    <dd>A dated result from a named engine and version, in a recorded browser and state.</dd>
+    <dt>Observed AI result</dt>
+    <dd>A model's claim, with the guidance, tools and reference exposure recorded.</dd>
+    <dt>Observed manual result</dt>
+    <dd>What a person observed with a named method and, where relevant, a named assistive technology.</dd>
+    <dt>Adjudication</dt>
+    <dd>A reviewed classification of a finding, separate from all of the above.</dd>
+  </dl>
+
+  <h2>False positives and false negatives</h2>
+
+  <p>A false positive is an observed incorrect finding against a reviewed expectation. A false negative is an observed failure to detect an eligible, known defect within a defined scope. Neither is an intrinsic property of a fixture. An unmatched finding is unexpected until it is adjudicated.</p>
+
+  <h2>What remains unchanged</h2>
+
+  <ul class="goose-link-list">
+    <li>The original exercise markup and its intentional barriers.</li>
+    <li>Existing defect and control identifiers, aliases and fingerprints.</li>
+    <li>The fixture manifest and its existing ACT contract.</li>
+    <li>The separation between this repository and Open Scans execution.</li>
+  </ul>
+
+  <p>Contribution guidance is in the <a href="https://github.com/mgifford/record-a-goose-sighting/blob/master/AGENTS.md">repository AGENTS.md</a> and the <a href="https://github.com/mgifford/record-a-goose-sighting/blob/master/docs/ACCESSIBILITY-TESTING-BOUNDARIES.md">accessibility testing boundaries</a>.</p>
+{% endblock %}

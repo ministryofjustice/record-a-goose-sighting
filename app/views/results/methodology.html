@@ -1,0 +1,60 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Result methodology — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Result methodology</h1>
+
+  <p class="goose-lede">How reference expectations, observed results and adjudication are kept apart.</p>
+
+  <h2>Reference expectation</h2>
+
+  <p>A reference expectation is a declared defect or conforming control with a stable identifier and reproduction conditions. It is curated or generated from authoritative records. It is not an observed result.</p>
+
+  <h2>Observed result</h2>
+
+  <p>An observed result is what one engine, browser, assistant or person reported on a date, under a recorded configuration. It belongs to the evaluator. This repository displays observed results only when a consumer provides them as evidence.</p>
+
+  <h2>Adjudication</h2>
+
+  <p>Adjudication is a reviewed decision about a finding. It may classify a finding as a confirmed defect, an inapplicable result, a false positive, a best-practice concern, a context-dependent barrier or an unresolved case. Adjudication is not a property of a fixture.</p>
+
+  <h2>Matching a finding to a reference</h2>
+
+  <ol class="goose-link-list">
+    <li>Resolve the page, element locator and application state.</li>
+    <li>Apply the declared interaction and environment steps.</li>
+    <li>Match by page, locator, rule and state, not by title text.</li>
+    <li>Record the actual message and evidence, not only a rule identifier.</li>
+    <li>Treat an unmatched finding as unexpected. It may be a new defect, a registry omission or a false positive.</li>
+  </ol>
+
+  <h2>Denominators</h2>
+
+  <p>The denominator for detection includes only eligible defects that were actually evaluated under applicable conditions. The following are excluded:</p>
+
+  <ul class="goose-link-list">
+    <li>unsupported tests;</li>
+    <li>untested conditions;</li>
+    <li>inconclusive results;</li>
+    <li>failed scans;</li>
+    <li>defects outside the declared evaluation scope.</li>
+  </ul>
+
+  <p>An unsupported test is not a false negative. A failed scan is not evidence that no defect exists.</p>
+
+  <h2>Comparability</h2>
+
+  <p>Two results are comparable only when the targets, conditions, matching rules and denominators agree. Record engine and browser versions when available. Omit unavailable version fields from human-readable reports; do not print a placeholder such as “version unknown”.</p>
+
+  <h2>What this repository does not claim</h2>
+
+  <ul class="goose-link-list">
+    <li>It does not rank engines.</li>
+    <li>It does not treat a public benchmark as evidence of general AI competence.</li>
+    <li>It does not treat a clean scan as proof of conformance.</li>
+    <li>It does not convert an unreviewed hypothesis into a confirmed WCAG failure.</li>
+  </ul>
+
+  <p>See the <a href="{{ siteUrl('results/') }}">results boundary</a> and the <a href="{{ siteUrl('learn/testing-limitations/') }}">testing limitations</a>.</p>
+{% endblock %}

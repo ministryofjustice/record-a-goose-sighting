@@ -1,0 +1,522 @@
+{
+  "schemaVersion": "scenarios/1",
+  "description": "Reproducible evaluation conditions. A scenario records conditions, the journeys and pages in scope, and declared reference expectations. It does not record observed engine results; those belong to Open Scans. Conditions that cannot be reproduced are not claimed.",
+  "scenarios": [
+    {
+      "id": "SCN-BASELINE-CHROMIUM-001",
+      "title": "Weekly baseline in Chromium at a desktop viewport",
+      "purpose": "Stable longitudinal baseline for the core journeys and accessible visualisation infrastructure.",
+      "baseline": true,
+      "rotation": false,
+      "journeyRefs": [
+        "JRN-001",
+        "JRN-002",
+        "JRN-003",
+        "JRN-004",
+        "JRN-005",
+        "JRN-006"
+      ],
+      "targets": [
+        "steps/start/",
+        "kestrel/index.html?path=alpha",
+        "hedgehog/",
+        "explore/statistics/",
+        "search/",
+        "settings/"
+      ],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "pointer-and-keyboard"
+      },
+      "expectedDefectRefs": [],
+      "expectedControlRefs": [
+        "visualisation-accessible-baseline"
+      ],
+      "reviewStatus": "pending",
+      "note": "Reference expectations are resolved from the defect and control registries. The baseline does not claim that a clean scan proves conformance."
+    },
+    {
+      "id": "SCN-DARK-001",
+      "title": "Dark appearance on preference and data services",
+      "purpose": "Check explicit and system dark appearance without conflating it with high contrast.",
+      "baseline": false,
+      "rotation": true,
+      "journeyRefs": [
+        "JRN-001",
+        "JRN-004",
+        "JRN-006"
+      ],
+      "targets": [
+        "lab/preferences/display-settings/",
+        "lab/preferences/web-component/"
+      ],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "dark",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "pointer-and-keyboard"
+      },
+      "expectedDefectRefs": [
+        "dark-theme-link-contrast-fails",
+        "dark-theme-hint-contrast-in-shadow-root",
+        "theme-ignores-system-colour-scheme",
+        "system-scheme-resolved-once-in-shadow-root",
+        "text-size-preset-truncates-theme-label"
+      ],
+      "expectedControlRefs": [],
+      "reviewStatus": "pending",
+      "note": "Dark appearance is not a contrast mode. Forced colours is evaluated separately."
+    },
+    {
+      "id": "SCN-FORCED-COLOURS-001",
+      "title": "Forced colours on the wildlife statistics service",
+      "purpose": "Check that chart, table, navigation and filter information survives a user-selected colour palette.",
+      "baseline": false,
+      "rotation": true,
+      "journeyRefs": [
+        "JRN-004",
+        "JRN-005"
+      ],
+      "targets": [
+        "lab/preferences/forced-colors/",
+        "explore/statistics/",
+        "search/"
+      ],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "active",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "pointer-and-keyboard"
+      },
+      "expectedDefectRefs": [],
+      "expectedControlRefs": [
+        "visualisation-accessible-baseline"
+      ],
+      "reviewStatus": "pending",
+      "note": "Browser emulation is not equivalent to every Windows high-contrast configuration."
+    },
+    {
+      "id": "SCN-REDUCED-MOTION-001",
+      "title": "Reduced motion on motion experiments",
+      "purpose": "Check whether motion respects the operating-system preference.",
+      "baseline": false,
+      "rotation": true,
+      "journeyRefs": [
+        "JRN-001"
+      ],
+      "targets": [
+        "lab/preferences/reduced-motion/",
+        "lab/preferences/motion/"
+      ],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "reduce",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "pointer-and-keyboard"
+      },
+      "expectedDefectRefs": [
+        "reduced-motion-carousel-keeps-advancing"
+      ],
+      "expectedControlRefs": [],
+      "reviewStatus": "pending",
+      "note": "The page under test is an intentional experiment; the shared shell must remain usable."
+    },
+    {
+      "id": "SCN-TEXT-SPACING-001",
+      "title": "WCAG text spacing overrides at a desktop viewport",
+      "purpose": "Check reflow of the accessible visualisation service under the WCAG 2.2 text spacing overrides.",
+      "baseline": false,
+      "rotation": true,
+      "journeyRefs": [
+        "JRN-004"
+      ],
+      "targets": [
+        "lab/preferences/text-spacing/",
+        "explore/statistics/"
+      ],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "pointer-and-keyboard",
+        "textSpacing": "wcag-1.4.12"
+      },
+      "expectedDefectRefs": [],
+      "expectedControlRefs": [
+        "visualisation-accessible-baseline"
+      ],
+      "reviewStatus": "pending",
+      "note": "Text spacing is applied to the page, not to a browser preference."
+    },
+    {
+      "id": "SCN-NARROW-001",
+      "title": "Narrow viewport at 320 CSS pixels",
+      "purpose": "Check reflow, table presentation and navigation at the minimum supported width.",
+      "baseline": false,
+      "rotation": true,
+      "journeyRefs": [
+        "JRN-001",
+        "JRN-003",
+        "JRN-004"
+      ],
+      "targets": [
+        "lab/subtle/responsive-table/"
+      ],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "orientation": "portrait",
+        "javascript": true,
+        "input": "touch-and-keyboard"
+      },
+      "expectedDefectRefs": [
+        "responsive-table-column-headers-hidden"
+      ],
+      "expectedControlRefs": [
+        "visualisation-accessible-baseline"
+      ],
+      "reviewStatus": "pending",
+      "note": "A responsive layout is not automatically accessible; table semantics must survive the change."
+    },
+    {
+      "id": "SCN-JS-DISABLED-001",
+      "title": "JavaScript disabled on infrastructure and service entry points",
+      "purpose": "Check that search, filtering, journey instructions and the accessible visualisation baseline remain usable without scripting.",
+      "baseline": false,
+      "rotation": true,
+      "journeyRefs": [
+        "JRN-001",
+        "JRN-004",
+        "JRN-005"
+      ],
+      "targets": [],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": false,
+        "input": "pointer-and-keyboard"
+      },
+      "expectedDefectRefs": [],
+      "expectedControlRefs": [
+        "visualisation-accessible-baseline"
+      ],
+      "reviewStatus": "pending",
+      "note": "The framework services require JavaScript. This scenario does not claim that they work without it."
+    },
+    {
+      "id": "SCN-KEYBOARD-GOOSE-001",
+      "title": "Keyboard-only completion of the goose reporting journey",
+      "purpose": "Record where the reporting journey cannot be completed or understood without a pointing device.",
+      "baseline": false,
+      "rotation": false,
+      "journeyRefs": [
+        "JRN-001"
+      ],
+      "targets": [],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "keyboard-only"
+      },
+      "expectedDefectRefs": [
+        "geese-tabindex",
+        "goose-type-ghost-goose",
+        "start-focus-style",
+        "start-dom-visual-order"
+      ],
+      "expectedControlRefs": [],
+      "reviewStatus": "pending",
+      "note": "Functional completion and accessibility observations are reported separately."
+    },
+    {
+      "id": "SCN-INTERRUPTED-KESTREL-001",
+      "title": "Interrupted booking journey on the alpha path",
+      "purpose": "Check state retention and progress information when a journey is revisited.",
+      "baseline": false,
+      "rotation": true,
+      "journeyRefs": [
+        "JRN-002"
+      ],
+      "targets": [],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "pointer-and-keyboard",
+        "session": "interrupted-and-resumed"
+      },
+      "expectedDefectRefs": [
+        "journey-state-lost-on-back",
+        "journey-progress-hidden-from-assistive-technology",
+        "journey-conditional-question-unannounced"
+      ],
+      "expectedControlRefs": [
+        "kestrel-inactive-receipt"
+      ],
+      "reviewStatus": "pending",
+      "note": "The beta path is the comparison; a difference between paths is a controlled experiment, not a scan result."
+    },
+    {
+      "id": "SCN-LANDSCAPE-001",
+      "title": "Landscape orientation on a small viewport",
+      "purpose": "Check that content and controls remain available when a mobile device is rotated.",
+      "baseline": false,
+      "rotation": true,
+      "journeyRefs": [
+        "JRN-004"
+      ],
+      "targets": [],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "touch-and-keyboard"
+      },
+      "expectedDefectRefs": [],
+      "expectedControlRefs": [
+        "visualisation-accessible-baseline"
+      ],
+      "reviewStatus": "pending",
+      "note": "Orientation is not locked by the shared shell."
+    },
+    {
+      "id": "SCN-PRINT-001",
+      "title": "Print rendering of the wildlife statistics service",
+      "purpose": "Check that the chart summary, table and data links survive printing.",
+      "baseline": false,
+      "rotation": true,
+      "journeyRefs": [
+        "JRN-004"
+      ],
+      "targets": [],
+      "conditions": {
+        "browser": "chromium",
+        "media": "print",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "none"
+      },
+      "expectedDefectRefs": [],
+      "expectedControlRefs": [
+        "visualisation-accessible-baseline"
+      ],
+      "reviewStatus": "pending",
+      "note": "Print support is best-effort and is not a conformance claim."
+    },
+    {
+      "id": "SCN-VISUALISATION-COLOUR-001",
+      "title": "Series identification without colour perception",
+      "purpose": "Compare a colour-only series chart with a chart that adds direct labels and line patterns.",
+      "baseline": false,
+      "rotation": true,
+      "journeyRefs": [
+        "JRN-004"
+      ],
+      "targets": [
+        "explore/experiments/colour-only/"
+      ],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "pointer-and-keyboard"
+      },
+      "expectedDefectRefs": [
+        "visualisation-colour-only-series"
+      ],
+      "expectedControlRefs": [
+        "visualisation-colour-comparison-control"
+      ],
+      "reviewStatus": "pending",
+      "note": "The comparison control is on the same page; it must not be counted as a defect."
+    },
+    {
+      "id": "SCN-VISUALISATION-NAME-001",
+      "title": "Chart identification in the accessibility tree",
+      "purpose": "Compare a chart with no accessible name with one that exposes a title and description.",
+      "baseline": false,
+      "rotation": true,
+      "journeyRefs": [
+        "JRN-004"
+      ],
+      "targets": [
+        "explore/experiments/missing-name/"
+      ],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "pointer-and-keyboard"
+      },
+      "expectedDefectRefs": [
+        "visualisation-chart-name-missing"
+      ],
+      "expectedControlRefs": [
+        "visualisation-name-comparison-control"
+      ],
+      "reviewStatus": "pending",
+      "note": "The page-level scan alone does not establish which chart is named."
+    },
+    {
+      "id": "SCN-VISUALISATION-HOVER-001",
+      "title": "Chart values available only on hover",
+      "purpose": "Compare hover-only point values with values available to keyboard and assistive-technology users.",
+      "baseline": false,
+      "rotation": true,
+      "journeyRefs": [
+        "JRN-004"
+      ],
+      "targets": [
+        "explore/experiments/hover-only/"
+      ],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "keyboard-and-touch"
+      },
+      "expectedDefectRefs": [
+        "visualisation-hover-only-values"
+      ],
+      "expectedControlRefs": [
+        "visualisation-hover-comparison-control"
+      ],
+      "reviewStatus": "pending",
+      "note": "A pointer-only value is a barrier for keyboard and touch users even when a table exists elsewhere."
+    },
+    {
+      "id": "SCN-VISUALISATION-AXIS-001",
+      "title": "Axis scale interpretation task",
+      "purpose": "Compare a chart whose axis does not start at zero with a chart that labels the scale change.",
+      "baseline": false,
+      "rotation": true,
+      "journeyRefs": [
+        "JRN-004"
+      ],
+      "targets": [
+        "explore/experiments/misleading-axis/"
+      ],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "pointer-and-keyboard"
+      },
+      "expectedDefectRefs": [
+        "visualisation-axis-misleading"
+      ],
+      "expectedControlRefs": [
+        "visualisation-axis-comparison-control"
+      ],
+      "reviewStatus": "pending",
+      "note": "This is a data-integrity and interpretation concern, not automatically a WCAG failure."
+    }
+  ]
+}

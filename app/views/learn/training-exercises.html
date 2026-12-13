@@ -1,0 +1,42 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Training exercises — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Training exercises</h1>
+
+  <p class="goose-lede">Five short exercises for individuals or workshops. Each one asks for evidence, not a score.</p>
+
+  <h2>1. Keyboard completion</h2>
+
+  <p>Complete the <a href="{{ siteUrl('steps/start/') }}">goose reporting journey</a> with no pointing device. Record the first step where you cannot continue or cannot understand the state. Do not consult the answer key until you have written down the observed result.</p>
+
+  <h2>2. Chart and table equivalence</h2>
+
+  <p>On the <a href="{{ siteUrl('explore/statistics/') }}">wildlife statistics page</a>, identify the month with the highest total using only the summary, then using only the table, then using only the chart. Compare whether each representation supports the same task.</p>
+
+  <h2>3. Map without the map</h2>
+
+  <p>On the <a href="{{ siteUrl('explore/map/') }}">wildlife sightings map</a>, find the region with the highest number of recorded sightings using only the regional table and the observation list. State whether the alternative is complete enough for the task.</p>
+
+  <h2>4. False positive adjudication</h2>
+
+  <p>Run an automated rule against a <a href="{{ siteUrl('controls/') }}">conforming control</a>. If a finding is reported, decide whether it is a genuine failure, an inapplicable result, a false positive or still uncertain. Record the rule identifier, the target, the observed result and the evidence.</p>
+
+  <h2>5. Compare two conditions</h2>
+
+  <p>Open a page in light appearance and in forced colours. Record one difference that affects information or operation, and one difference that does not. Explain why the first matters and the second does not.</p>
+
+  <h2>Debrief</h2>
+
+  <p>For each exercise, compare the group's observations with the reference evidence. Distinguish:</p>
+
+  <ul class="goose-link-list">
+    <li>a finding that is reproducible;</li>
+    <li>a finding that depends on a condition the group did not test;</li>
+    <li>a preference that is not a barrier;</li>
+    <li>a claim that cannot be supported by the evidence collected.</li>
+  </ul>
+
+  <p>Use the <a href="{{ siteUrl('reference/methodology/') }}">methodology</a> and <a href="{{ siteUrl('learn/testing-limitations/') }}">testing limitations</a> pages for the classification rules.</p>
+{% endblock %}

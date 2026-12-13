@@ -1,0 +1,63 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Wildlife sightings map — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Wildlife sightings map</h1>
+
+  <p class="goose-lede">A schematic map of five fictional regions, with a regional summary, a list of observations and a searchable location alternative.</p>
+
+  <div class="goose-notice">
+    <p><strong>No external map service is used.</strong> The map is local SVG. It does not download tiles, request geolocation or require dragging, pinching or hovering.</p>
+  </div>
+
+  <section class="goose-wide" aria-labelledby="map-heading">
+    <h2 id="map-heading">{{ mapView.heading }}</h2>
+    <p>{{ mapView.summary }}</p>
+    {{ mapView.mapSvg | safe }}
+  </section>
+
+  <section aria-labelledby="region-filter-heading">
+    <h2 id="region-filter-heading">Choose a region</h2>
+    <ul class="goose-link-list">
+      {% for link in mapView.regionLinks %}
+        <li>
+          {% if link.current %}
+            <a href="{{ link.href }}" aria-current="page">{{ link.label }}</a> <span class="goose-tag">Current</span>
+          {% else %}
+            <a href="{{ link.href }}">{{ link.label }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="goose-wide" aria-labelledby="totals-heading">
+    <h2 id="totals-heading">Regional totals and the equivalent alternative</h2>
+    <p>This table supports the same task as the map. To find the region with the highest number of recorded sightings, read the first data row; the values are not encoded only in colour or position.</p>
+    {{ mapView.regionTable | safe }}
+  </section>
+
+  <section aria-labelledby="species-heading">
+    <h2 id="species-heading">Species in this view</h2>
+    {{ mapView.speciesTable | safe }}
+  </section>
+
+  <section class="goose-wide" aria-labelledby="records-heading">
+    <h2 id="records-heading">Observations in this view</h2>
+    {% if mapView.empty %}
+      <div class="goose-notice goose-notice--warning">
+        <p>No observations are recorded for this region. This is an empty result, not a loading state.</p>
+      </div>
+    {% else %}
+      <p>{{ mapView.recordSummary }}</p>
+      {{ mapView.recordsTable | safe }}
+    {% endif %}
+  </section>
+
+  <h2>Finding a place without the map</h2>
+
+  <p>The regional table, the observation list and the native browser find command provide the same practical information. There is no drag-only interaction, no hover-only marker detail and no keyboard trap.</p>
+
+  <p><a href="{{ siteUrl('explore/map/') }}">Return to the default map view</a>.</p>
+{% endblock %}

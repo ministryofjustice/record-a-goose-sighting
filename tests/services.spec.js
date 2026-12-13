@@ -29,9 +29,11 @@ function violationIds (violations) {
 }
 
 test.describe('laboratory catalogue', () => {
-  test('is the new entry point and leaves the Goose homepage untouched', async ({ page }) => {
+  test('keeps the laboratory and the original exercise reachable from the redesigned homepage', async ({ page }) => {
     await page.goto('')
-    await expect(page).toHaveTitle('Instructions - Record a goose sighting')
+    await expect(page).toHaveTitle('Record a Goose Sighting — accessibility research playground')
+    await expect(page.getByRole('heading', { level: 1, name: 'One website. Many different experiences.' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Report a goose sighting' })).toBeVisible()
 
     await page.goto('lab/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Animal reporting laboratory')
@@ -460,9 +462,9 @@ test.describe('laboratory output', () => {
   test('the lab interface keeps a logical focus order', async ({ page, browserName }) => {
     await page.goto('lab/')
 
-    const stops = (await focusOrder(page, 8, browserName)).map((stop) => stop.text)
+    const stops = (await focusOrder(page, 20, browserName)).map((stop) => stop.text)
 
-    expect(stops[0]).toBe('Record a goose sighting')
+    expect(stops[0]).toBe('Skip to main content')
     expect(stops).toContain('Report a hedgehog')
     expect(stops).toContain('Report a wombat')
     expect(stops).toContain('Report a paca')

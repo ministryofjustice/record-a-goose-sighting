@@ -1,0 +1,83 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Search — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Search</h1>
+
+  <p class="goose-lede">Search the website for services, journeys, species and topics. Switch scope to look up defect, control, scenario, fixture and ACT identifiers.</p>
+
+  <div class="goose-notice">
+    <p>The default scope does <strong>not</strong> expose known answers. The reference scope does, and it is explicit.</p>
+  </div>
+
+  <form class="goose-search-form" id="site-search-form" role="search" data-index-url="{{ siteUrl('search-index.json') }}" action="{{ siteUrl('search/') }}" method="get">
+    <div class="goose-field">
+      <label class="goose-label" for="site-search-input">Search terms or identifier</label>
+      <p class="goose-hint" id="site-search-hint">For example: wildlife statistics, JRN-001, or visualisation-colour-only-series.</p>
+      <input class="goose-input" id="site-search-input" name="q" type="search" autocomplete="off" aria-describedby="site-search-hint">
+    </div>
+
+    <fieldset class="goose-fieldset">
+      <legend>Search scope</legend>
+
+      <div class="goose-search-scopes">
+        <label class="goose-radio" for="scope-site">
+          <input id="scope-site" name="scope" type="radio" value="site" checked>
+          <span>
+            <strong>Explore the website</strong>
+            <span class="goose-hint">Services, journeys, species, regions and guidance pages.</span>
+          </span>
+        </label>
+
+        <label class="goose-radio" for="scope-reference">
+          <input id="scope-reference" name="scope" type="radio" value="reference">
+          <span>
+            <strong>Search research references and known answers</strong>
+            <span class="goose-hint">Defect and control identifiers, fingerprints, scenarios, fixtures and ACT rules.</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <button class="goose-button" type="submit">Search</button>
+  </form>
+
+  <p class="goose-search-status" id="site-search-status" role="status" aria-live="polite">Enter a word or identifier to search.</p>
+
+  <p class="goose-meta">Results: <span id="site-search-count">0</span></p>
+
+  <ul class="goose-search-results" id="site-search-results" aria-busy="false"></ul>
+
+  <noscript>
+    <div class="goose-notice goose-notice--warning">
+      <p><strong>JavaScript is disabled.</strong> Interactive result filtering is unavailable, but the static site index below lists every published page.</p>
+    </div>
+  </noscript>
+
+  <details>
+    <summary>Browse the static site index</summary>
+    {% for group in siteIndex %}
+      <section aria-labelledby="index-{{ loop.index }}">
+        <h2 id="index-{{ loop.index }}">{{ group.section }}</h2>
+        <ul class="goose-link-list">
+          {% for item in group.items %}
+            <li>
+              <a href="{{ item.href }}">{{ item.title }}</a>
+              {% if item.summary %}<span class="goose-meta"> — {{ item.summary }}</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+
+    <h2>Reference catalogues</h2>
+    <ul class="goose-link-list">
+      <li><a href="{{ siteUrl('defects/') }}">Known defect catalogue</a></li>
+      <li><a href="{{ siteUrl('controls/') }}">Conforming control catalogue</a></li>
+      <li><a href="{{ siteUrl('journeys/reference/') }}">Journey research reference</a></li>
+      <li><a href="{{ siteUrl('reference/scenarios/') }}">Scenario reference</a></li>
+      <li><a href="{{ siteUrl('lab/catalogue/') }}">Laboratory fixture catalogue</a></li>
+    </ul>
+  </details>
+{% endblock %}

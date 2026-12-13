@@ -1,0 +1,106 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}{{ journey.title }} — task instructions — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>{{ journey.title }}</h1>
+
+  <p class="goose-lede">{{ journey.objective }}</p>
+
+  <div class="goose-notice">
+    <p><strong>Fictional task.</strong> Use fictional information only. No submission is sent to a server.</p>
+    <p>This page does not reveal known defects. The <a href="{{ siteUrl('journeys/reference/') }}">research reference</a> contains identifiers and known barriers.</p>
+  </div>
+
+  <h2>Before you start</h2>
+
+  <dl class="goose-definition-list">
+    <dt>Starting point</dt>
+    <dd><a href="{{ journey.entryHref }}">{{ journey.entryPointLabel }}</a></dd>
+    <dt>Journey identifier</dt>
+    <dd><code class="goose-code">{{ journey.id }}</code></dd>
+    <dt>Technologies</dt>
+    <dd>{{ journey.technologiesLabel }}</dd>
+    <dt>Page classification</dt>
+    <dd>{{ journey.pageClassificationLabel }}</dd>
+  </dl>
+
+  {% if journey.prerequisites.length %}
+    <h2>Prerequisites</h2>
+    <ul class="goose-link-list">
+      {% for item in journey.prerequisites %}
+        <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <h2>Task instructions</h2>
+
+  <ol class="goose-link-list">
+    {% for instruction in journey.taskInstructions %}
+      <li>{{ instruction }}</li>
+    {% endfor %}
+  </ol>
+
+  {% if journey.requiredInformation.length %}
+    <h2>Required fictional information</h2>
+    <ul class="goose-link-list">
+      {% for item in journey.requiredInformation %}
+        <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if journey.variants.length %}
+    <h2>Framework variants</h2>
+    <p>The same objective is implemented in more than one rendering model. Complete at least two variants before comparing them.</p>
+    <ul class="goose-link-list">
+      {% for variant in journey.variants %}
+        <li><a href="{{ variant.href }}">{{ variant.framework }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <h2>Steps and expected states</h2>
+
+  <ol class="goose-step-list">
+    {% for step in journey.steps %}
+      <li>
+        <h3>{{ step.instruction }}</h3>
+        <p><strong>Expected state:</strong> {{ step.expectedState }}</p>
+        <p class="goose-meta">Step identifier: <code class="goose-code">{{ step.id }}</code> · <a href="{{ step.href }}">Open this step</a></p>
+      </li>
+    {% endfor %}
+  </ol>
+
+  <h2>Success conditions</h2>
+
+  <ul class="goose-link-list">
+    {% for condition in journey.successConditions %}
+      <li>{{ condition }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Reset the journey</h2>
+
+  <p>{{ journey.resetStrategy }}</p>
+
+  <h2>Safety and research warnings</h2>
+
+  <ul class="goose-link-list">
+    {% for item in journey.safety %}
+      <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+
+  {% if journey.hints.length %}
+    <h2>Optional hints</h2>
+    <ul class="goose-link-list">
+      {% for hint in journey.hints %}
+        <li>{{ hint }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <p><a href="{{ siteUrl('journeys/') }}">Back to the journey catalogue</a></p>
+{% endblock %}

@@ -1,68 +1,111 @@
+{% extends "layout_site.html" %}
 
-{% extends "layout_unbranded.html" %}
-
-{% block pageTitle %}
-  Instructions - Record a goose sighting
-  {% endblock %}
+{% block pageTitle %}Record a Goose Sighting — accessibility research playground{% endblock %}
 
 {% block content %}
-  <nav class="app-lab-nav" aria-label="Accessibility laboratory services">
-    <p class="govuk-body-s app-lab-nav__lead">This exercise is part of an accessibility laboratory. The same reporting journey is rebuilt in different rendering models so the failures can be compared and tested.</p>
-    <ul class="govuk-list app-lab-nav__list">
-      <li><a class="govuk-link" href="{{ siteUrl('lab/catalogue/') }}">Laboratory catalogue</a></li>
-      <li><a class="govuk-link" href="{{ siteUrl('resources/') }}">Accessibility learning resources</a></li>
-      <li><a class="govuk-link" href="{{ siteUrl('hedgehog/') }}">Report a hedgehog (React)</a></li>
-      <li><a class="govuk-link" href="{{ siteUrl('wombat/') }}">Report a wombat (Vue)</a></li>
-      <li><a class="govuk-link" href="{{ siteUrl('paca/') }}">Report a paca (Web Components)</a></li>
+  <h1>One website. Many different experiences.</h1>
+
+  <p class="goose-lede">Explore fictional wildlife services and discover how digital accessibility changes with technology, browser settings, user preferences and interaction methods.</p>
+
+  <div class="goose-notice goose-notice--warning">
+    <p><strong>Research environment:</strong> this website contains intentional accessibility barriers. It is not an operational government wildlife reporting service, and no sighting is sent to a server.</p>
+    <p>Use fictional information only. Some experiments are deliberately disruptive; each one provides a reset or return path.</p>
+  </div>
+
+  <h2>Choose a way in</h2>
+
+  <ul class="goose-entry-list">
+    <li>
+      <h3><a href="{{ siteUrl('steps/start/') }}">Report a goose sighting</a></h3>
+      <p>The original six-page exercise, preserved with its known accessibility defects.</p>
+      <p class="goose-meta">Mixed environment · Nunjucks and GOV.UK Frontend</p>
+    </li>
+    <li>
+      <h3><a href="{{ siteUrl('explore/') }}">Explore wildlife data</a></h3>
+      <p>Species information, synthetic statistics, charts, tables and a schematic map with a textual alternative.</p>
+      <p class="goose-meta">Accessible infrastructure and controlled experiments</p>
+    </li>
+    <li>
+      <h3><a href="{{ siteUrl('journeys/') }}">Browse user journeys</a></h3>
+      <p>Task instructions, starting points, reset strategies and the research reference for every registered journey.</p>
+      <p class="goose-meta">Journeys · Steps · States</p>
+    </li>
+    <li>
+      <h3><a href="{{ siteUrl('lab/') }}">Visit the accessibility laboratory</a></h3>
+      <p>Isolated ACT fixtures, framework variants, preference experiments and comparison controls.</p>
+      <p class="goose-meta">React, Vue, Web Components and HTML</p>
+    </li>
+    <li>
+      <h3><a href="{{ siteUrl('results/') }}">Review independent testing</a></h3>
+      <p>What independent evaluation covers, what is missing, and why no results are invented when evidence is absent.</p>
+      <p class="goose-meta">Open Scans boundary</p>
+    </li>
+    <li>
+      <h3><a href="{{ siteUrl('learn/') }}">Learn about accessibility testing</a></h3>
+      <p>Testing limitations, manual methods, assistive technology, AI-assisted evaluation and training exercises.</p>
+      <p class="goose-meta">Guidance and practice</p>
+    </li>
+  </ul>
+
+  <h2>The original exercise</h2>
+
+  <div class="goose-summary-box">
+    <h2>Find the accessibility issues</h2>
+    <p>“Record a goose sighting” is a made-up government service, filled with accessibility issues. Your task is to find them all.</p>
+    <p>To help find the issues, install <a href="https://accessibilityinsights.io/docs/web/overview/">Accessibility Insights for Web</a> in Microsoft Edge or Google Chrome. Start with <strong>Fast Pass</strong>, then use <strong>Tab stops</strong> and the manual checks to find what automated checks cannot. You will also need to try to complete the exercise using just your keyboard. Read the tips on <a href="{{ siteUrl('steps/worksheet/') }}">what to look for and how to record your findings</a>.</p>
+    <p>There are six pages in total: start, do you like geese, what type of goose, when did you see it, check your answers, and confirmation.</p>
+    <p>Accessibility issues start on the next page. Good luck.</p>
+    <p><a class="goose-button goose-button--start govuk-button govuk-button--start" href="{{ siteUrl('steps/start/') }}" role="button">Continue</a></p>
+  </div>
+
+  <nav class="goose-notice" aria-label="Accessibility laboratory services">
+    <h2>Compare the same journey in other technologies</h2>
+    <p>This exercise is part of an accessibility laboratory. The same reporting journey is rebuilt in different rendering models so the failures can be compared and tested.</p>
+    <ul class="goose-link-list">
+      <li><a href="{{ siteUrl('lab/catalogue/') }}">Laboratory catalogue</a></li>
+      <li><a href="{{ siteUrl('resources/') }}">Accessibility learning resources</a></li>
+      <li><a href="{{ siteUrl('hedgehog/') }}">Report a hedgehog (React)</a></li>
+      <li><a href="{{ siteUrl('wombat/') }}">Report a wombat (Vue)</a></li>
+      <li><a href="{{ siteUrl('paca/') }}">Report a paca (Web Components)</a></li>
     </ul>
   </nav>
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
+  <p>Want more keyboard practice? Try the <a href="{{ siteUrl('steps/keyboard-practice/') }}">focus practice page</a>, which contains failures that Fast Pass does not report.</p>
 
-      <h1 class="govuk-heading-xl">
-        'Record a goose sighting' accessibility exercise instructions
-      </h1>
+  <h2>What this playground is for</h2>
 
-      <p>'Record a goose sighting' is a made-up government service, filled with accessibility issues. Your task is to find them all!</p>
+  <p>The project supports investigation of which accessibility barriers exist, under which conditions they become apparent, which testing methods detect them, which barriers are missed, and where human judgement remains necessary.</p>
 
-      <p>To help find the issues, install <a href="https://accessibilityinsights.io/docs/web/overview/">Accessibility Insights for Web</a> in Microsoft Edge or Google Chrome. Start with <strong>Fast Pass</strong>, then use <strong>Tab stops</strong> and the manual checks to find what automated checks cannot. You'll also need to try to complete the exercise using just your keyboard. Read the tips on <a class="govuk-link" href="{{ siteUrl('steps/worksheet/') }}">what to look for and how to record your findings.</a></p>
+  <p>It separates four things that are often collapsed together:</p>
 
-      <p>There are 6 pages in total:</p>
+  <dl class="goose-definition-list">
+    <dt>Reference expectation</dt>
+    <dd>A declared defect or conforming control with a stable identifier and reproduction conditions.</dd>
+    <dt>Observed result</dt>
+    <dd>What one engine, browser, assistant or person actually reported in one dated run.</dd>
+    <dt>Journey completion</dt>
+    <dd>Whether a user objective could be reached, independently of whether the experience was accessible.</dd>
+    <dt>Adjudication</dt>
+    <dd>A reviewed decision that a finding is a failure, an inapplicable result, a false positive, or still uncertain.</dd>
+  </dl>
 
-      <ul class="govuk-list govuk-list--bullet">
-        <li>Start page</li>
-        <li>Do you like geese?</li>
-        <li>What type of goose did you see?</li>
-        <li>When did you see the goose?</li>
-        <li>Check your answers</li>
-        <li>Confirmation page</li>
-      </ul>
+  <p>Read the <a href="{{ siteUrl('reference/methodology/') }}">methodology</a>, browse the <a href="{{ siteUrl('defects/') }}">known defect catalogue</a> and compare it with the <a href="{{ siteUrl('controls/') }}">conforming controls</a>.</p>
 
-      <p>Accessibility issues start on the next page. Good luck!</p>
+  <h2>Other accessibility exercises and test collections</h2>
 
-      <a href="{{ siteUrl('steps/start/') }}" role="button" class="govuk-button govuk-button--start govuk-!-margin-top-2 govuk-!-margin-bottom-8">Continue</a>
+  <p>These independently maintained projects also publish intentional accessibility errors for people, scripts and bots to investigate. They are not part of this exercise, and inclusion is not an endorsement, partnership or ranking.</p>
 
-      <p>Want more keyboard practice? Try the <a class="govuk-link" href="{{ siteUrl('steps/keyboard-practice/') }}">focus practice page</a>, which contains failures that Fast Pass does not report.</p>
+  <ul class="goose-link-list">
+    <li><a href="https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71">Selfthinker's collection of intentionally inaccessible websites</a></li>
+    <li><a href="https://www.w3.org/WAI/demos/bad/Overview.html">W3C Before and After Demonstration</a></li>
+    <li><a href="https://projects.accesscomputing.uw.edu/au/">Accessible University</a></li>
+    <li><a href="https://www.atomica11y.com/demos/basic-inaccessible-webpage/">Atomic Accessibility basic inaccessible webpage</a></li>
+    <li><a href="https://ghost-sighting.lorithomson.co.uk/">Record a Ghost Sighting</a></li>
+  </ul>
 
-      <h2 class="govuk-heading-m">Other accessibility exercises and test collections</h2>
+  <p><a href="{{ siteUrl('resources/') }}">Browse the full accessibility learning resources catalogue</a> for more exercises, tool audits and formal rules.</p>
 
-      <p>These independently maintained projects also publish intentional accessibility errors for people, scripts and bots to investigate. They are not part of this exercise, and inclusion is not an endorsement, partnership or ranking.</p>
+  <p>If you would like to know more about the background, read the blog post about this, <a href="https://accessibility.blog.gov.uk/2020/01/14/training-people-to-do-accessibility-reviews/">“Training people to do accessibility reviews”</a>.</p>
 
-      <ul class="govuk-list govuk-list--bullet">
-        <li><a class="govuk-link" href="https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71">Selfthinker's collection of intentionally inaccessible websites</a></li>
-        <li><a class="govuk-link" href="https://www.w3.org/WAI/demos/bad/Overview.html">W3C Before and After Demonstration</a></li>
-        <li><a class="govuk-link" href="https://projects.accesscomputing.uw.edu/au/">Accessible University</a></li>
-        <li><a class="govuk-link" href="https://www.atomica11y.com/demos/basic-inaccessible-webpage/">Atomic Accessibility basic inaccessible webpage</a></li>
-        <li><a class="govuk-link" href="https://ghost-sighting.lorithomson.co.uk/">Record a Ghost Sighting</a></li>
-      </ul>
-
-      <p><a class="govuk-link" href="{{ siteUrl('resources/') }}">Browse the full accessibility learning resources catalogue</a> for more exercises, tool audits and formal rules.</p>
-
-      <p>If you'd like to know more about the background, visit the blog post about this, <a href="https://accessibility.blog.gov.uk/2020/01/14/training-people-to-do-accessibility-reviews/">'Training people to do accessibility reviews'.</a></p>
-
-      <p>If you'd like to go straight to the answers, <a href="{{ siteUrl('steps/answers/') }}">view the answers page</a> - no cheating though!</p>
-
-    </div>
-  </div>
+  <p>If you would like to go straight to the answers, <a href="{{ siteUrl('steps/answers/') }}">view the answers page</a>. No cheating.</p>
 {% endblock %}

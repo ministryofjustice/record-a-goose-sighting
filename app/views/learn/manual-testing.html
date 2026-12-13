@@ -1,0 +1,56 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Manual accessibility testing — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Manual accessibility testing</h1>
+
+  <p class="goose-lede">Manual testing is not a single activity. Use a method that matches the question you are asking.</p>
+
+  <div class="goose-notice">
+    <p>The project authors have not performed every procedure on this page. These are instructions, not claims that a person completed them. Record only observations that were actually made.</p>
+  </div>
+
+  <h2>Keyboard and focus</h2>
+
+  <ol class="goose-link-list">
+    <li>Put the pointer away. Reload the page and press Tab repeatedly.</li>
+    <li>Check that every interactive control receives visible focus and that the order follows the reading order.</li>
+    <li>Activate controls with Enter or Space as appropriate. Check that focus returns somewhere predictable after a dialog closes or content is removed.</li>
+    <li>Look for a keyboard trap: a place where Tab cannot move forward and Shift+Tab cannot move back.</li>
+  </ol>
+
+  <h2>Zoom, reflow and text spacing</h2>
+
+  <ol class="goose-link-list">
+    <li>Zoom the browser to 200% and check that content reflows without two-dimensional scrolling, except for content that genuinely needs it.</li>
+    <li>Apply the WCAG text spacing overrides and check that labels, table headers and chart text are not clipped.</li>
+    <li>Set a 320 CSS pixel viewport and check that navigation and tables remain operable.</li>
+  </ol>
+
+  <h2>Forced colours and dark appearance</h2>
+
+  <ol class="goose-link-list">
+    <li>Enable a forced-colours mode and check that boundaries, focus, selected states and chart series remain distinguishable.</li>
+    <li>Switch the operating system between light and dark appearance and check that the page responds without a reload where it claims to.</li>
+    <li>Do not treat dark appearance as high contrast. They are different user preferences.</li>
+  </ol>
+
+  <h2>Forms and error recovery</h2>
+
+  <ol class="goose-link-list">
+    <li>Submit an empty or invalid form and check that the error summary is announced, linked to the fields and focused.</li>
+    <li>Check that every field has a visible label, instructions are associated and required state is not conveyed only by an asterisk.</li>
+    <li>Correct the errors and check that the data already entered is retained.</li>
+  </ol>
+
+  <h2>Journey-level checks</h2>
+
+  <ol class="goose-link-list">
+    <li>Complete the task as a user would, not page by page in isolation.</li>
+    <li>Go back, reload, interrupt the session and resume. Check what is retained and what is announced.</li>
+    <li>Record functional completion separately from accessibility observations.</li>
+  </ol>
+
+  <p>Use the <a href="{{ siteUrl('journeys/') }}">journey catalogue</a> for task instructions and the <a href="{{ siteUrl('reference/scenarios/') }}">scenario catalogue</a> for reproducible conditions.</p>
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends "govuk/template.njk" %}
+
+{% block headIcons %}
+  <link rel="shortcut icon" href="{{ asset_path }}images/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ asset_path }}images/apple-touch-icon.png">
+{% endblock %}
+
+{% block head %}
+  <meta name="robots" content="noindex">
+  <meta name="goose-base" content="{{ baseUrl }}">
+  <meta name="goose-page-classification" content="{{ pageClassification | default('infrastructure') }}">
+  <link href="{{ siteUrl('public/stylesheets/site.css') }}" media="all" rel="stylesheet" type="text/css">
+  <script>
+    (function () {
+      try {
+        var value = window.localStorage.getItem('goose-appearance');
+        if (value === 'light' || value === 'dark') {
+          document.documentElement.setAttribute('data-appearance', value);
+        }
+      } catch (error) {}
+    })()
+  </script>
+{% endblock %}
+
+{% block skipLink %}
+  <a class="goose-skip-link" href="#main-content">Skip to main content</a>
+{% endblock %}
+
+{% block header %}
+  <header class="goose-header">
+    <div class="goose-container goose-header__inner">
+      <div class="goose-header__top">
+        <a class="goose-header__brand" href="{{ siteUrl('') }}">
+          Record a Goose Sighting
+          <span>Accessibility research playground</span>
+        </a>
+
+        <nav aria-label="Site tools">
+          <ul class="goose-tools">
+            {% for item in navigation.utility %}
+              <li><a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </div>
+
+      <nav class="goose-nav" aria-label="Primary">
+        <ul>
+          {% for item in navigation.primary %}
+            <li><a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <p class="goose-phase"><strong>Research</strong> Fictional wildlife services with declared accessibility barriers. Not a government service.</p>
+    </div>
+  </header>
+{% endblock %}
+
+{% block main %}
+  <div class="goose-container">
+    {% block beforeContent %}
+      {% if breadcrumbs and breadcrumbs.length %}
+        <nav class="goose-breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            {% for crumb in breadcrumbs %}
+              <li>
+                {% if crumb.href %}
+                  <a href="{{ crumb.href }}">{{ crumb.label }}</a>
+                {% else %}
+                  <span aria-current="page">{{ crumb.label }}</span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+        </nav>
+      {% endif %}
+    {% endblock %}
+
+    <main class="goose-main" id="main-content" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+{% endblock %}
+
+{% block footer %}
+  <footer class="goose-footer">
+    <div class="goose-container">
+      <h2>About this research environment</h2>
+      <ul>
+        {% for item in navigation.footer %}
+          <li><a href="{{ item.href }}">{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+      <p>Record a Goose Sighting is an MIT-licensed accessibility research and training project. It deliberately contains accessibility barriers. A clean automated scan is not evidence of conformance, and a known defect is not a description of a production service.</p>
+      <p>Forked from the original UK Ministry of Justice exercise. No government logos, crowns or restricted brand assets are used.</p>
+      <p><a href="https://github.com/mgifford/record-a-goose-sighting">Source code and contribution guidance on GitHub</a></p>
+    </div>
+  </footer>
+{% endblock %}
+
+{% block bodyEnd %}
+  <script src="{{ siteUrl('public/javascripts/site.js') }}" defer></script>
+  {% for script in pageScripts %}
+    <script src="{{ siteUrl(script) }}" defer></script>
+  {% endfor %}
+{% endblock %}

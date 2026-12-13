@@ -1,0 +1,37 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Assistive technology testing — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Assistive technology testing</h1>
+
+  <p class="goose-lede">Automated accessibility trees and screenshots are not assistive technology evaluations.</p>
+
+  <div class="goose-notice goose-notice--warning">
+    <p><strong>No assistive technology result is claimed on this page.</strong> The project records unexecuted procedures as not run. A procedure becomes verified only when a person performs it and records the evidence.</p>
+  </div>
+
+  <h2>Screen readers</h2>
+
+  <p>Test at least one desktop screen reader in browse mode and forms mode. Check the page title, heading outline, landmarks, form labels, error summary, status messages, table headers and the announcement after a dynamic update.</p>
+
+  <p>Record the exact announcement where possible, the browser and screen reader versions, and the interaction that produced it. Do not infer an announcement from the accessibility tree.</p>
+
+  <h2>Speech input</h2>
+
+  <p>Check that every visible label appears in the accessible name, so that a speech command such as “click Continue” works. Check that the visible text and the accessible name do not contradict each other.</p>
+
+  <h2>Switch access</h2>
+
+  <p>Check that every custom control can be reached and activated with a single switch equivalent, that the focus order is predictable, and that no control depends on a drag gesture or simultaneous key press.</p>
+
+  <h2>Screen magnification</h2>
+
+  <p>Check that content reflows at high zoom, that focus remains visible, and that the user does not need to scroll in two directions to read a line of text. Check that sticky headers or overlays do not cover the focused control.</p>
+
+  <h2>What this playground records</h2>
+
+  <p>The defect registry can store an assistive technology procedure with a status of <code class="goose-code">not-run</code>, <code class="goose-code">unavailable</code> or <code class="goose-code">verified</code>. A verified status requires evidence. See the <a href="{{ siteUrl('defects/') }}">known defect catalogue</a> for the current state of each record.</p>
+
+  <p>The repository's assistive technology procedures and evidence rules are documented in the <a href="https://github.com/mgifford/record-a-goose-sighting/blob/master/docs/AT-TESTING.md">AT testing guidance on GitHub</a>.</p>
+{% endblock %}

@@ -1,0 +1,421 @@
+{
+  "schemaVersion": "journeys/1",
+  "description": "Authoritative catalogue of user objectives in the playground. A journey is a user goal, not a page list. Steps may span routes, application states, technologies and browser conditions. Defect and control references resolve against the generated registries; they are not copied into this file.",
+  "reviewStatus": "pending",
+  "journeys": [
+    {
+      "id": "JRN-001",
+      "slug": "report-a-goose-sighting",
+      "title": "Report a goose sighting",
+      "status": "active",
+      "objective": "Successfully submit a fictional goose sighting and receive a confirmation.",
+      "entryPoint": "steps/start/",
+      "pageClassification": "mixed-environment",
+      "technologies": ["nunjucks", "html", "govuk-frontend", "sessionstorage"],
+      "prerequisites": [
+        "JavaScript is optional for data entry; the confirmation page still displays without it.",
+        "Use fictional information only."
+      ],
+      "taskInstructions": [
+        "Start at the exercise start page and continue through all six pages.",
+        "Answer each question using fictional information and submit the check-your-answers page.",
+        "Note every point where you cannot continue, cannot understand the state, or must use a workaround."
+      ],
+      "requiredInformation": [
+        "A preference for geese (yes or no).",
+        "A goose species, for example Canada goose.",
+        "A fictional observation date."
+      ],
+      "steps": [
+        {
+          "id": "JRN-001-S01",
+          "instruction": "Start the reporting service from the exercise start page.",
+          "expectedState": "The first question is available and the purpose of the service is clear.",
+          "route": "steps/start/",
+          "defectRefs": ["start-two-h1", "start-focus-style", "start-ambiguous-link", "start-new-tab", "start-dom-visual-order", "start-image-filename-alt"],
+          "controlRefs": []
+        },
+        {
+          "id": "JRN-001-S02",
+          "instruction": "Answer whether you like geese.",
+          "expectedState": "The question group is identifiable and the Continue control is reachable by keyboard.",
+          "route": "steps/geese-liked/",
+          "defectRefs": ["geese-empty-title", "geese-missing-legend", "geese-tabindex", "geese-low-contrast"],
+          "controlRefs": []
+        },
+        {
+          "id": "JRN-001-S03",
+          "instruction": "Identify the goose species.",
+          "expectedState": "The expected input format is available without relying on visual-only cues.",
+          "route": "steps/goose-type/",
+          "defectRefs": ["goose-type-boop-title", "goose-type-ghost-goose", "goose-type-placeholder"],
+          "controlRefs": []
+        },
+        {
+          "id": "JRN-001-S04",
+          "instruction": "Enter the date you saw the goose.",
+          "expectedState": "The date fields are labelled and the entered values are retained.",
+          "route": "steps/date-saw-goose/",
+          "defectRefs": [],
+          "controlRefs": []
+        },
+        {
+          "id": "JRN-001-S05",
+          "instruction": "Review the answers and use a Change link if correction is needed.",
+          "expectedState": "Every answer is associated with a Change control whose accessible name identifies the answer it changes.",
+          "route": "steps/check-your-answers/",
+          "defectRefs": ["check-hidden-change-text", "check-heading-order"],
+          "controlRefs": []
+        },
+        {
+          "id": "JRN-001-S06",
+          "instruction": "Submit the sighting and read the confirmation.",
+          "expectedState": "The confirmation is announced and any animation can be paused or stopped.",
+          "route": "steps/end/",
+          "defectRefs": ["end-uppercase-heading", "end-justified-text", "end-gif-alt", "end-animation-control"],
+          "controlRefs": []
+        }
+      ],
+      "successConditions": [
+        "A confirmation page is presented.",
+        "The journey can be completed without a pointing device, or the exact blocking step is recorded.",
+        "Previously entered values remain available when returning to a step where the implementation intends to retain them."
+      ],
+      "scenarioRefs": ["SCN-BASELINE-CHROMIUM-001", "SCN-KEYBOARD-GOOSE-001", "SCN-DARK-001", "SCN-NARROW-001"],
+      "resetStrategy": "Clear site data for this origin, or open a new private browsing window. The exercise stores answers in sessionStorage under the goose-session key.",
+      "safety": [
+        "The exercise contains intentional barriers. Do not treat a completed submission as evidence that the experience is accessible."
+      ],
+      "hints": [
+        "Try the journey twice: once with Fast Pass and once with only a keyboard.",
+        "Record the step where focus or context changes unexpectedly."
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "JRN-002",
+      "slug": "book-a-wildlife-observation-session",
+      "title": "Book a wildlife observation session",
+      "status": "active",
+      "objective": "Choose a session, provide details and reach a confirmed booking.",
+      "entryPoint": "kestrel/index.html?path=alpha",
+      "pageClassification": "mixed-environment",
+      "technologies": ["html", "javascript", "sessionstorage"],
+      "prerequisites": [
+        "The alpha path contains declared barriers; the beta path is a comparison path with a status announcement and restored state."
+      ],
+      "taskInstructions": [
+        "Choose a session and continue to the details page.",
+        "Provide fictional contact details and answer the access requirements question.",
+        "Continue to the confirmation page.",
+        "Then go Back to the details page and Back again to the session step, and check whether the chosen session is retained."
+      ],
+      "requiredInformation": [
+        "A fictional name and email address.",
+        "A session choice.",
+        "An access requirement choice."
+      ],
+      "steps": [
+        {
+          "id": "JRN-002-S01",
+          "instruction": "Choose a session.",
+          "expectedState": "The step position and the availability of each session are available without relying on colour alone.",
+          "route": "kestrel/index.html?path=alpha",
+          "defectRefs": ["journey-progress-hidden-from-assistive-technology", "kestrel-session-availability-colour-only"],
+          "controlRefs": []
+        },
+        {
+          "id": "JRN-002-S02",
+          "instruction": "Enter your details and answer the access requirements question.",
+          "expectedState": "A newly revealed question is announced and focus moves into it when appropriate.",
+          "route": "kestrel/details.html?path=alpha",
+          "defectRefs": ["journey-conditional-question-unannounced"],
+          "controlRefs": []
+        },
+        {
+          "id": "JRN-002-S03",
+          "instruction": "Confirm the booking.",
+          "expectedState": "A confirmation and a reference are presented.",
+          "route": "kestrel/confirmation.html?path=alpha",
+          "defectRefs": [],
+          "controlRefs": ["kestrel-inactive-receipt"]
+        },
+        {
+          "id": "JRN-002-S04",
+          "instruction": "Return to the first step and check that the session choice is retained.",
+          "expectedState": "Returning to an earlier step preserves information already entered.",
+          "route": "kestrel/index.html?path=alpha",
+          "defectRefs": ["journey-state-lost-on-back"],
+          "controlRefs": []
+        }
+      ],
+      "successConditions": [
+        "A confirmation page with a booking reference is presented.",
+        "The receipt control remains genuinely inactive until the visit has taken place.",
+        "The difference between the alpha and beta paths is recorded rather than averaged away."
+      ],
+      "scenarioRefs": ["SCN-BASELINE-CHROMIUM-001", "SCN-INTERRUPTED-KESTREL-001", "SCN-DARK-001"],
+      "resetStrategy": "Clear the kestrel-booking sessionStorage entry or use a new private browsing window.",
+      "safety": [
+        "No booking is transmitted. The service is fictional."
+      ],
+      "hints": [
+        "Compare the alpha and beta paths after using the browser Back button."
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "JRN-003",
+      "slug": "report-a-sighting-in-a-component-framework",
+      "title": "Report a sighting in a component framework",
+      "status": "active",
+      "objective": "Complete the same six-step sighting journey in a React, Vue or Web Components implementation and compare the accessibility behaviour.",
+      "entryPoint": "hedgehog/",
+      "pageClassification": "mixed-environment",
+      "technologies": ["react", "vue", "web-components", "shadow-dom", "javascript"],
+      "prerequisites": [
+        "Each variant is a separate entry point with the same user objective.",
+        "A framework difference is not evidence of a better or worse framework without a recorded observation."
+      ],
+      "taskInstructions": [
+        "Choose one variant and complete the six-step journey.",
+        "Repeat the journey in another variant and compare focus, announcement and state retention.",
+        "Do not assume that an automated result from one variant applies to another."
+      ],
+      "requiredInformation": [
+        "A fictional preference answer, species and observation date."
+      ],
+      "variants": [
+        { "framework": "react", "entryPoint": "hedgehog/" },
+        { "framework": "vue", "entryPoint": "wombat/" },
+        { "framework": "web-components", "entryPoint": "paca/" }
+      ],
+      "steps": [
+        {
+          "id": "JRN-003-S01",
+          "instruction": "Open a framework variant and start the journey.",
+          "expectedState": "The first step is announced and a visible heading identifies the service.",
+          "route": "hedgehog/",
+          "defectRefs": ["react-button-initial", "vue-button-initial", "paca-invalid-open", "paca-invalid-closed"],
+          "controlRefs": []
+        },
+        {
+          "id": "JRN-003-S02",
+          "instruction": "Answer the preference question and continue.",
+          "expectedState": "Validation feedback is associated with the question group.",
+          "route": "hedgehog/?step=liked",
+          "defectRefs": [],
+          "controlRefs": []
+        },
+        {
+          "id": "JRN-003-S03",
+          "instruction": "Enter a species and a date.",
+          "expectedState": "Values are retained across steps and the date is validated.",
+          "route": "hedgehog/?step=type",
+          "defectRefs": [],
+          "controlRefs": []
+        },
+        {
+          "id": "JRN-003-S04",
+          "instruction": "Check the answers and submit.",
+          "expectedState": "The confirmation step is announced and the document title updates.",
+          "route": "hedgehog/?step=check",
+          "defectRefs": [],
+          "controlRefs": []
+        }
+      ],
+      "successConditions": [
+        "The confirmation step is reached.",
+        "Differences between variants are recorded as observations, not generalised framework claims."
+      ],
+      "scenarioRefs": ["SCN-BASELINE-CHROMIUM-001", "SCN-DARK-001", "SCN-NARROW-001"],
+      "resetStrategy": "Clear the variant sessionStorage key (hedgehog-sighting-parity:v1, wombat-sighting-parity:v1 or the paca equivalent) or use a new private browsing window.",
+      "safety": [
+        "The paca closed-shadow variant is exploratory: an engine that cannot enter the shadow root has not evaluated the target."
+      ],
+      "hints": [
+        "Compare the initial and updated states exposed by each variant."
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "JRN-004",
+      "slug": "explore-wildlife-statistics",
+      "title": "Explore wildlife statistics",
+      "status": "active",
+      "objective": "Interpret a population trend, compare species and obtain the underlying data in an accessible form.",
+      "entryPoint": "explore/statistics/",
+      "pageClassification": "infrastructure",
+      "technologies": ["nunjucks", "html", "svg", "css"],
+      "prerequisites": [
+        "All observations are synthetic research data, not real wildlife records."
+      ],
+      "taskInstructions": [
+        "Open the wildlife statistics page.",
+        "Identify the month with the highest total number of sightings.",
+        "Filter to one species and one year using the static filter links.",
+        "Find the same values in the data table and download the full dataset."
+      ],
+      "requiredInformation": [],
+      "steps": [
+        {
+          "id": "JRN-004-S01",
+          "instruction": "Open the wildlife statistics page.",
+          "expectedState": "The page title, summary and chart purpose are available before the chart.",
+          "route": "explore/statistics/",
+          "defectRefs": [],
+          "controlRefs": ["visualisation-accessible-baseline"]
+        },
+        {
+          "id": "JRN-004-S02",
+          "instruction": "Choose a species using the filter links.",
+          "expectedState": "The selected filter is stated in text and the URL changes to a stable, shareable route.",
+          "route": "explore/statistics/species/canada-goose/",
+          "defectRefs": [],
+          "controlRefs": ["visualisation-accessible-baseline"]
+        },
+        {
+          "id": "JRN-004-S03",
+          "instruction": "Choose a year and compare the chart with the table.",
+          "expectedState": "The chart summary and the table contain the same totals for the selected view.",
+          "route": "explore/statistics/2025/",
+          "defectRefs": [],
+          "controlRefs": ["visualisation-accessible-baseline"]
+        },
+        {
+          "id": "JRN-004-S04",
+          "instruction": "Download the underlying data.",
+          "expectedState": "A clearly labelled link downloads the complete synthetic dataset.",
+          "route": "explore/statistics/",
+          "defectRefs": [],
+          "controlRefs": ["visualisation-accessible-baseline"]
+        }
+      ],
+      "successConditions": [
+        "The highest month is identified from the text summary or the table.",
+        "The filtered view is shareable by URL.",
+        "The same totals are available without interpreting colour."
+      ],
+      "scenarioRefs": ["SCN-BASELINE-CHROMIUM-001", "SCN-FORCED-COLOURS-001", "SCN-TEXT-SPACING-001", "SCN-NARROW-001", "SCN-JS-DISABLED-001"],
+      "resetStrategy": "Navigate to explore/statistics/ to return to the unfiltered view.",
+      "safety": [
+        "The synthetic dataset is not evidence about real goose populations."
+      ],
+      "hints": [
+        "The chart is one representation. The summary and table are part of the accessible baseline."
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "JRN-005",
+      "slug": "find-a-service",
+      "title": "Find a service or reference",
+      "status": "active",
+      "objective": "Find a service, journey, species, defect, control, scenario or fixture identifier using site search.",
+      "entryPoint": "search/",
+      "pageClassification": "infrastructure",
+      "technologies": ["nunjucks", "html", "javascript", "json"],
+      "prerequisites": [
+        "The default scope searches the website. Reference identifiers require the explicit reference scope."
+      ],
+      "taskInstructions": [
+        "Search for a wildlife statistics service.",
+        "Switch to the reference scope and search for a defect identifier.",
+        "Open a result and confirm that the destination matches the result title."
+      ],
+      "requiredInformation": [],
+      "steps": [
+        {
+          "id": "JRN-005-S01",
+          "instruction": "Search the website scope for wildlife statistics.",
+          "expectedState": "A result count is announced and relevant pages are listed as links.",
+          "route": "search/",
+          "defectRefs": [],
+          "controlRefs": []
+        },
+        {
+          "id": "JRN-005-S02",
+          "instruction": "Switch to the reference scope and search for a defect or control identifier.",
+          "expectedState": "The scope change is explicit and identifier results link to the reference catalogues.",
+          "route": "search/?scope=reference",
+          "defectRefs": [],
+          "controlRefs": []
+        }
+      ],
+      "successConditions": [
+        "A result can be opened by keyboard.",
+        "The result count is meaningful and announced.",
+        "The website scope does not expose defect answers by default."
+      ],
+      "scenarioRefs": ["SCN-BASELINE-CHROMIUM-001", "SCN-JS-DISABLED-001", "SCN-FORCED-COLOURS-001"],
+      "resetStrategy": "Clear the search field or navigate to search/.",
+      "safety": [
+        "The reference scope contains known answers and is not a blind evaluation task."
+      ],
+      "hints": [
+        "Exact identifier lookup is only available in the reference scope."
+      ],
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "JRN-006",
+      "slug": "change-accessibility-preferences",
+      "title": "Change accessibility preferences",
+      "status": "active",
+      "objective": "Choose an explicit appearance preference, confirm that it persists, and return to the system preference.",
+      "entryPoint": "settings/",
+      "pageClassification": "infrastructure",
+      "technologies": ["nunjucks", "html", "javascript", "localstorage"],
+      "prerequisites": [
+        "Explicit preferences require JavaScript. Without JavaScript the system appearance is used."
+      ],
+      "taskInstructions": [
+        "Open the accessibility settings page.",
+        "Choose Dark appearance and confirm that the page updates.",
+        "Reload the page and confirm that the choice persists.",
+        "Return to System appearance and confirm that the choice is cleared."
+      ],
+      "requiredInformation": [],
+      "steps": [
+        {
+          "id": "JRN-006-S01",
+          "instruction": "Open the accessibility settings page.",
+          "expectedState": "The current preference is stated in text and the controls are grouped with a legend.",
+          "route": "settings/",
+          "defectRefs": [],
+          "controlRefs": []
+        },
+        {
+          "id": "JRN-006-S02",
+          "instruction": "Choose Dark appearance.",
+          "expectedState": "The change is applied immediately and a status message confirms it.",
+          "route": "settings/",
+          "defectRefs": [],
+          "controlRefs": []
+        },
+        {
+          "id": "JRN-006-S03",
+          "instruction": "Reload and return to System appearance.",
+          "expectedState": "The explicit choice persists until it is cleared, then the system preference applies again.",
+          "route": "settings/",
+          "defectRefs": [],
+          "controlRefs": []
+        }
+      ],
+      "successConditions": [
+        "The selected preference is visible and announced.",
+        "A reload does not silently discard an explicit choice.",
+        "System appearance can be restored without clearing site data."
+      ],
+      "scenarioRefs": ["SCN-BASELINE-CHROMIUM-001", "SCN-DARK-001", "SCN-FORCED-COLOURS-001"],
+      "resetStrategy": "Choose System appearance, or clear the goose-appearance localStorage key.",
+      "safety": [
+        "Dark appearance is not high contrast. Forced colours is a separate platform condition."
+      ],
+      "hints": [
+        "Test the settings page with JavaScript disabled to see the system-only fallback."
+      ],
+      "reviewStatus": "pending"
+    }
+  ]
+}

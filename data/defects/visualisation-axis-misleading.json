@@ -1,0 +1,74 @@
+{
+  "id": "visualisation-axis-misleading",
+  "title": "Chart axis does not start at zero and has no break note",
+  "description": "Chart A starts its vertical axis above zero and omits any note that the scale has been truncated. A small change between two months therefore appears much larger than the values in the table support. Chart B starts at zero and states its scale.",
+  "service": "explore",
+  "fixtureId": null,
+  "aliases": [],
+  "component": "Truncated-axis monthly sightings chart (chart A)",
+  "category": "data-visualisation",
+  "classification": "usability-concern",
+  "url": "explore/experiments/misleading-axis/",
+  "fragment": null,
+  "locators": [
+    { "type": "css", "value": "#chart-a" }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "comparison-control",
+      "css": "#chart-b",
+      "note": "Chart B starts at zero and includes an axis note."
+    }
+  ],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "expectedBehaviour": "A chart intended for comparison either starts at zero or clearly states that the axis is truncated, so that the visual impression agrees with the underlying values.",
+  "actualBehaviour": "The vertical axis starts above zero with no axis-break indicator or note. The visual slope overstates the change relative to the table.",
+  "userImpact": "A reader who interprets the chart without checking the table may draw an exaggerated conclusion about the change in sightings.",
+  "affectedCapabilities": ["cognitive", "low-vision"],
+  "wcag": [],
+  "actRules": [],
+  "detection": {
+    "expectedMethods": ["assisted-visual-review", "browser-geometry-inspection"],
+    "observed": [],
+    "note": "This is classified as a usability and data-integrity concern, not a WCAG failure. A misleading axis is not automatically a WCAG violation, and a table does not by itself make the chart honest."
+  },
+  "manualTests": [
+    "Compare the visual change in chart A with the values in its table.",
+    "State the y-axis minimum and whether the page discloses it.",
+    "Repeat with chart B and record the difference."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "Chart A's axis minimum is above zero and no axis note is present; chart B starts at zero and includes a note."
+    ],
+    "tests": [
+      "tests/visualisation-experiments.spec.js: chart A has no zero baseline note and chart B does"
+    ],
+    "artifacts": [],
+    "commands": ["npx playwright test tests/visualisation-experiments.spec.js"]
+  },
+  "controlFixtureId": null,
+  "introducedIn": "visualisation-service@2026-12-13",
+  "lastVerified": null,
+  "notApplicable": ["fixtureId", "actRules", "controlFixtureId"],
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.1: Use of Color",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+      "note": "This source does not establish a WCAG failure for an axis scale. It is listed only to make the boundary explicit."
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The axis minimum and the absence of a note are asserted. The classification as a usability and data-integrity concern is deliberate and is not a WCAG claim."
+  }
+}

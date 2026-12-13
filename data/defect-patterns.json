@@ -301,6 +301,22 @@
     "resources-misleading-illustration-alt": {
       "namespace": "project",
       "id": "image-alt-misleading"
+    },
+    "visualisation-colour-only-series": {
+      "namespace": "project",
+      "id": "chart-colour-only-series"
+    },
+    "visualisation-chart-name-missing": {
+      "namespace": "project",
+      "id": "chart-name-missing"
+    },
+    "visualisation-hover-only-values": {
+      "namespace": "project",
+      "id": "chart-hover-only-values"
+    },
+    "visualisation-axis-misleading": {
+      "namespace": "project",
+      "id": "chart-axis-misleading"
     }
   }
 }

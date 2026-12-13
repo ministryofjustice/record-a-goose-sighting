@@ -1,0 +1,90 @@
+{
+  "id": "visualisation-hover-only-values",
+  "title": "Individual chart values are available only on pointer hover",
+  "description": "Chart A exposes each point value through a native SVG title that appears on pointer hover. The points are not focusable, the chart has no visible value labels and there is no table. Chart B labels the values and provides an equivalent table.",
+  "service": "explore",
+  "fixtureId": null,
+  "aliases": [],
+  "component": "Hover-only monthly sightings chart (chart A)",
+  "category": "data-visualisation",
+  "classification": "candidate-wcag-failure",
+  "url": "explore/experiments/hover-only/",
+  "fragment": null,
+  "locators": [
+    { "type": "css", "value": "#chart-a" }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "comparison-control",
+      "css": "#chart-b",
+      "note": "Chart B provides visible value labels and an equivalent data table."
+    }
+  ],
+  "preconditions": [
+    "Interaction by keyboard or touch, or a pointer that cannot hover."
+  ],
+  "interactionSteps": [],
+  "environment": null,
+  "expectedBehaviour": "Values that are needed for the task are available to keyboard, touch and assistive-technology users, not only to a hovering pointer.",
+  "actualBehaviour": "The only per-point values are native SVG title tooltips shown on pointer hover. The points are not in the tab order and the chart has no table.",
+  "userImpact": "A keyboard or touch user cannot obtain the individual values needed to interpret the chart.",
+  "affectedCapabilities": ["keyboard-only", "pointer-precision", "screen-reader"],
+  "wcag": [
+    {
+      "criterion": "2.1.1",
+      "status": "candidate",
+      "note": "The information needed for the task is available only through a pointer-hover interaction. No independent review is recorded."
+    },
+    {
+      "criterion": "1.4.13",
+      "status": "candidate",
+      "note": "The hover content cannot be triggered by keyboard focus and is not dismissible or persistent. The native title behaviour is browser-controlled, so the classification needs review."
+    }
+  ],
+  "actRules": [],
+  "detection": {
+    "expectedMethods": ["automated-keyboard-interaction", "automated-pointer-interaction", "accessibility-tree-inspection"],
+    "observed": [],
+    "note": "A static scan does not reveal that the values depend on hover. The experiment requires comparing keyboard and pointer interaction."
+  },
+  "manualTests": [
+    "Tab through chart A and try to reveal each point value.",
+    "Use a touch device or emulated touch and try to reveal a value.",
+    "Repeat with chart B and record which methods expose the same values."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "Chart A has no focusable points and no table; chart B has visible labels and a table."
+    ],
+    "tests": [
+      "tests/visualisation-experiments.spec.js: chart A values are not keyboard reachable"
+    ],
+    "artifacts": [],
+    "commands": ["npx playwright test tests/visualisation-experiments.spec.js"]
+  },
+  "controlFixtureId": null,
+  "introducedIn": "visualisation-service@2026-12-13",
+  "lastVerified": null,
+  "notApplicable": ["fixtureId", "actRules", "controlFixtureId"],
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.1.1: Keyboard",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.4.13: Content on Hover or Focus",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The keyboard reachability difference is asserted automatically. The experience of a real touch or screen-reader user is not recorded."
+  }
+}

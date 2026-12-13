@@ -25,7 +25,7 @@
       "path": "data/defect-patterns.json",
       "kind": "pattern",
       "description": "Stable pattern identities used to compute a11y/pattern/v1 and a11y/occurrence/v1 fingerprints.",
-      "sha256": "e99d622000723d0157ab367b70aa8484299635f8a33b50ce5873938edf648f54"
+      "sha256": "a62b38bf542c3102dd0cf35a960e61eeb5540e3924a00c333d1551f98e4a12d4"
     },
     {
       "path": "data/defects/busy-state-not-cleared.json",
@@ -238,6 +238,30 @@
       "sha256": "77e14b011e0e106af81687f3353679713f1ed86d218812a2d1cb822db2a1ebfb"
     },
     {
+      "path": "data/defects/visualisation-axis-misleading.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "aa09081fc49f4ab2572a0231c5607614d5758797a28235f706716156095a3df1"
+    },
+    {
+      "path": "data/defects/visualisation-chart-name-missing.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "edfc7dcfa81b7b83f2b8b84078628c5d6bb20b2cbbec75702a4207fbab7bde4e"
+    },
+    {
+      "path": "data/defects/visualisation-colour-only-series.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "06c61f3afa7a838d782fde523da0bbf8dde119b16a8364f2196337a2f820c870"
+    },
+    {
+      "path": "data/defects/visualisation-hover-only-values.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "942ec9284c3a18f90031e5f285200963c97decffc7fcccb69489315b7955d627"
+    },
+    {
       "path": "data/schemas/known-defects.schema.json",
       "kind": "schema",
       "description": "JSON Schema for this registry.",
@@ -245,8 +269,9 @@
     }
   ],
   "counts": {
-    "defects": 75,
+    "defects": 79,
     "byService": {
+      "explore": 4,
       "goose": 21,
       "hedgehog": 1,
       "kestrel": 9,
@@ -260,6 +285,7 @@
       "aria-validity": 4,
       "colour": 2,
       "content": 4,
+      "data-visualisation": 4,
       "dynamic-content": 3,
       "focus-management": 2,
       "focus-order": 1,
@@ -282,23 +308,24 @@
     "byClassification": {
       "act-rule-failure": 20,
       "best-practice": 11,
-      "candidate-wcag-failure": 27,
+      "candidate-wcag-failure": 30,
       "exploratory": 1,
-      "usability-concern": 5,
+      "usability-concern": 6,
       "wcag-failure": 11
     },
     "byReviewLifecycle": {
-      "reproduced-automatically": 75
+      "reproduced-automatically": 79
     },
     "wcagCriteria": {
-      "1.1.1": 3,
+      "1.1.1": 4,
       "1.3.1": 7,
-      "1.4.1": 1,
+      "1.4.1": 2,
       "1.4.10": 1,
+      "1.4.13": 1,
       "1.4.3": 3,
       "1.4.4": 1,
       "1.4.8": 1,
-      "2.1.1": 3,
+      "2.1.1": 4,
       "2.2.2": 2,
       "2.3.3": 1,
       "2.4.2": 3,
@@ -322,6 +349,567 @@
     }
   },
   "defects": [
+    {
+      "id": "visualisation-axis-misleading",
+      "title": "Chart axis does not start at zero and has no break note",
+      "description": "Chart A starts its vertical axis above zero and omits any note that the scale has been truncated. A small change between two months therefore appears much larger than the values in the table support. Chart B starts at zero and states its scale.",
+      "service": "explore",
+      "fixtureId": null,
+      "aliases": [],
+      "component": "Truncated-axis monthly sightings chart (chart A)",
+      "category": "data-visualisation",
+      "classification": "usability-concern",
+      "url": "explore/experiments/misleading-axis/",
+      "fragment": null,
+      "locators": [
+        {
+          "type": "css",
+          "value": "#chart-a"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "comparison-control",
+          "css": "#chart-b",
+          "note": "Chart B starts at zero and includes an axis note."
+        }
+      ],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "expectedBehaviour": "A chart intended for comparison either starts at zero or clearly states that the axis is truncated, so that the visual impression agrees with the underlying values.",
+      "actualBehaviour": "The vertical axis starts above zero with no axis-break indicator or note. The visual slope overstates the change relative to the table.",
+      "userImpact": "A reader who interprets the chart without checking the table may draw an exaggerated conclusion about the change in sightings.",
+      "affectedCapabilities": [
+        "cognitive",
+        "low-vision"
+      ],
+      "wcag": [],
+      "actRules": [],
+      "detection": {
+        "expectedMethods": [
+          "assisted-visual-review",
+          "browser-geometry-inspection"
+        ],
+        "observed": [],
+        "note": "This is classified as a usability and data-integrity concern, not a WCAG failure. A misleading axis is not automatically a WCAG violation, and a table does not by itself make the chart honest."
+      },
+      "manualTests": [
+        "Compare the visual change in chart A with the values in its table.",
+        "State the y-axis minimum and whether the page discloses it.",
+        "Repeat with chart B and record the difference."
+      ],
+      "assistiveTechnologyTests": [],
+      "evidence": {
+        "assertions": [
+          "Chart A's axis minimum is above zero and no axis note is present; chart B starts at zero and includes a note."
+        ],
+        "tests": [
+          "tests/visualisation-experiments.spec.js: chart A has no zero baseline note and chart B does"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/visualisation-experiments.spec.js"
+        ]
+      },
+      "controlFixtureId": null,
+      "introducedIn": "visualisation-service@2026-12-13",
+      "lastVerified": null,
+      "notApplicable": [
+        "fixtureId",
+        "actRules",
+        "controlFixtureId"
+      ],
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.4.1: Use of Color",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+          "note": "This source does not establish a WCAG failure for an axis scale. It is listed only to make the boundary explicit."
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The axis minimum and the absence of a note are asserted. The classification as a usability and data-integrity concern is deliberate and is not a WCAG claim."
+      },
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/visualisation-axis-misleading.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "b50c68505db43e4540ddb00f09901aa4ab6a06d1ecbc8fbe181155053e99e9b3",
+        "displayId": "A11Y-OCC-B50C68505DB4",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "65f9624fea58e2928d23cb0b57eb9a87d1c7f7646bfb7289bf41ef078c9d9ef8",
+          "displayId": "A11Y-PAT-65F9624FEA58",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "chart-axis-misleading"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#chart-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/explore/experiments/misleading-axis/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "id": "visualisation-chart-name-missing",
+      "title": "Chart exposes no accessible name or description",
+      "description": "Chart A is an SVG image with no title, description or accessible name. Chart B on the same page exposes a title and a description. Both charts are followed by an equivalent data table, so the difference is the chart's own accessible identity, not the availability of the values.",
+      "service": "explore",
+      "fixtureId": null,
+      "aliases": [],
+      "component": "Unnamed monthly sightings chart (chart A)",
+      "category": "data-visualisation",
+      "classification": "candidate-wcag-failure",
+      "url": "explore/experiments/missing-name/",
+      "fragment": null,
+      "locators": [
+        {
+          "type": "css",
+          "value": "#chart-a svg"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "comparison-control",
+          "css": "#chart-b svg",
+          "note": "Chart B exposes a title and description through aria-labelledby."
+        }
+      ],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "expectedBehaviour": "A chart that conveys information exposes a non-empty accessible name and, where useful, a description that states its purpose and important trend.",
+      "actualBehaviour": "The SVG has no title, description, aria-label or aria-labelledby. A screen reader encounters an unnamed graphic.",
+      "userImpact": "A screen-reader user cannot tell what the graphic represents without leaving it and inferring the purpose from surrounding text.",
+      "affectedCapabilities": [
+        "screen-reader",
+        "cognitive"
+      ],
+      "wcag": [
+        {
+          "criterion": "1.1.1",
+          "status": "candidate",
+          "note": "The chart is non-text content that conveys information and has no text alternative on the graphic itself. The page-level table may satisfy the equivalent-information requirement; no independent review is recorded."
+        }
+      ],
+      "actRules": [],
+      "detection": {
+        "expectedMethods": [
+          "accessibility-tree-inspection",
+          "static-markup-analysis"
+        ],
+        "observed": [],
+        "note": "Automated rules can detect an SVG with role img and no name. The experiment requires comparing the two charts rather than relying on a page-level count."
+      },
+      "manualTests": [
+        "Open the accessibility tree and inspect each chart's name and description.",
+        "Navigate the page with a screen reader and record what is announced when each chart is reached."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "Navigate to each chart and record the announced role and name.",
+          "status": "not-run",
+          "note": "The procedure has not been performed. Do not infer the announcement from the DOM."
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "Chart A has no accessible name; chart B exposes a non-empty title and description."
+        ],
+        "tests": [
+          "tests/visualisation-experiments.spec.js: only chart B exposes a chart name and description"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/visualisation-experiments.spec.js"
+        ]
+      },
+      "controlFixtureId": null,
+      "introducedIn": "visualisation-service@2026-12-13",
+      "lastVerified": null,
+      "notApplicable": [
+        "fixtureId",
+        "actRules",
+        "controlFixtureId"
+      ],
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test inspects the accessible name of each chart. The screen-reader procedure remains not run."
+      },
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/visualisation-chart-name-missing.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "380381b01d9d10d115ad17946ad4ee5698bcac85309187a32b76a3bc197c821c",
+        "displayId": "A11Y-OCC-380381B01D9D",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "ffddbcf8cceaa3dc6dc571f5448be409038a44b62402ceede908cf8b0d52cb64",
+          "displayId": "A11Y-PAT-FFDDBCF8CCEA",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "chart-name-missing"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#chart-a svg"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/explore/experiments/missing-name/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "id": "visualisation-colour-only-series",
+      "title": "Chart series are distinguishable only by colour",
+      "description": "The chart uses one solid line style and one circular marker for both species. The legend labels the colours, but a reader who cannot distinguish those colours has no non-colour cue for matching a line to a species. The comparison chart on the same page adds line patterns, marker shapes and direct labels.",
+      "service": "explore",
+      "fixtureId": null,
+      "aliases": [],
+      "component": "Colour-only series chart (chart A)",
+      "category": "data-visualisation",
+      "classification": "candidate-wcag-failure",
+      "url": "explore/experiments/colour-only/",
+      "fragment": null,
+      "locators": [
+        {
+          "type": "css",
+          "value": "#chart-a"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "comparison-control",
+          "css": "#chart-b",
+          "note": "Chart B uses line patterns, marker shapes and direct labels as well as colour."
+        }
+      ],
+      "preconditions": [
+        "The page is viewed without a colour-vision simulation, or with a print stylesheet or forced-colours mode applied."
+      ],
+      "interactionSteps": [],
+      "environment": null,
+      "expectedBehaviour": "Series identity is available without relying on colour perception, for example through line patterns, marker shapes, direct labels or a table that maps values to series.",
+      "actualBehaviour": "Both series use the same solid line and circular marker. Only the stroke colour distinguishes them; the chart has no direct labels.",
+      "userImpact": "A reader with a colour-vision difference, a monochrome display or a forced-colours palette cannot reliably tell which line belongs to which species.",
+      "affectedCapabilities": [
+        "colour-scheme",
+        "low-vision",
+        "cognitive"
+      ],
+      "wcag": [
+        {
+          "criterion": "1.4.1",
+          "status": "candidate",
+          "note": "Colour is used to convey series identity. The page includes a data table, so the classification depends on whether the chart is needed for the comparison task. No independent review is recorded."
+        }
+      ],
+      "actRules": [],
+      "detection": {
+        "expectedMethods": [
+          "assisted-visual-review",
+          "computed-style-analysis",
+          "environment-emulation"
+        ],
+        "observed": [],
+        "note": "A page-level scan does not decide whether a chart relies on colour alone. The experiment requires a visual or simulated colour-vision review and comparison with chart B."
+      },
+      "manualTests": [
+        "Apply a greyscale filter or a forced-colours mode and try to match each line to a species.",
+        "Print the page in greyscale and repeat the task.",
+        "Compare chart A with chart B and record which non-colour cues are present."
+      ],
+      "assistiveTechnologyTests": [],
+      "evidence": {
+        "assertions": [
+          "Chart A uses the same stroke-dasharray and marker for both series; chart B uses distinct patterns, markers and direct labels."
+        ],
+        "tests": [
+          "tests/visualisation-experiments.spec.js: chart A has no non-colour series cue and chart B does"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/visualisation-experiments.spec.js"
+        ]
+      },
+      "controlFixtureId": null,
+      "introducedIn": "visualisation-service@2026-12-13",
+      "lastVerified": null,
+      "notApplicable": [
+        "fixtureId",
+        "actRules",
+        "controlFixtureId"
+      ],
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.4.1: Use of Color",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+          "note": "Colour must not be the only visual means of conveying information."
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A test asserts the absence of non-colour cues in chart A and their presence in chart B. That is automated reproduction, not a visual review or a WCAG confirmation."
+      },
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/visualisation-colour-only-series.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "3b3c8d50d238d83ad644193be26ca59f940d9d48e64dd22765a050bbbeebc24e",
+        "displayId": "A11Y-OCC-3B3C8D50D238",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "bd83369f7d1d5acf38302c0383002beccec18f0d5925b2c79becbf8c98dfe5c2",
+          "displayId": "A11Y-PAT-BD83369F7D1D",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "chart-colour-only-series"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#chart-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/explore/experiments/colour-only/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "id": "visualisation-hover-only-values",
+      "title": "Individual chart values are available only on pointer hover",
+      "description": "Chart A exposes each point value through a native SVG title that appears on pointer hover. The points are not focusable, the chart has no visible value labels and there is no table. Chart B labels the values and provides an equivalent table.",
+      "service": "explore",
+      "fixtureId": null,
+      "aliases": [],
+      "component": "Hover-only monthly sightings chart (chart A)",
+      "category": "data-visualisation",
+      "classification": "candidate-wcag-failure",
+      "url": "explore/experiments/hover-only/",
+      "fragment": null,
+      "locators": [
+        {
+          "type": "css",
+          "value": "#chart-a"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "comparison-control",
+          "css": "#chart-b",
+          "note": "Chart B provides visible value labels and an equivalent data table."
+        }
+      ],
+      "preconditions": [
+        "Interaction by keyboard or touch, or a pointer that cannot hover."
+      ],
+      "interactionSteps": [],
+      "environment": null,
+      "expectedBehaviour": "Values that are needed for the task are available to keyboard, touch and assistive-technology users, not only to a hovering pointer.",
+      "actualBehaviour": "The only per-point values are native SVG title tooltips shown on pointer hover. The points are not in the tab order and the chart has no table.",
+      "userImpact": "A keyboard or touch user cannot obtain the individual values needed to interpret the chart.",
+      "affectedCapabilities": [
+        "keyboard-only",
+        "pointer-precision",
+        "screen-reader"
+      ],
+      "wcag": [
+        {
+          "criterion": "2.1.1",
+          "status": "candidate",
+          "note": "The information needed for the task is available only through a pointer-hover interaction. No independent review is recorded."
+        },
+        {
+          "criterion": "1.4.13",
+          "status": "candidate",
+          "note": "The hover content cannot be triggered by keyboard focus and is not dismissible or persistent. The native title behaviour is browser-controlled, so the classification needs review."
+        }
+      ],
+      "actRules": [],
+      "detection": {
+        "expectedMethods": [
+          "automated-keyboard-interaction",
+          "automated-pointer-interaction",
+          "accessibility-tree-inspection"
+        ],
+        "observed": [],
+        "note": "A static scan does not reveal that the values depend on hover. The experiment requires comparing keyboard and pointer interaction."
+      },
+      "manualTests": [
+        "Tab through chart A and try to reveal each point value.",
+        "Use a touch device or emulated touch and try to reveal a value.",
+        "Repeat with chart B and record which methods expose the same values."
+      ],
+      "assistiveTechnologyTests": [],
+      "evidence": {
+        "assertions": [
+          "Chart A has no focusable points and no table; chart B has visible labels and a table."
+        ],
+        "tests": [
+          "tests/visualisation-experiments.spec.js: chart A values are not keyboard reachable"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/visualisation-experiments.spec.js"
+        ]
+      },
+      "controlFixtureId": null,
+      "introducedIn": "visualisation-service@2026-12-13",
+      "lastVerified": null,
+      "notApplicable": [
+        "fixtureId",
+        "actRules",
+        "controlFixtureId"
+      ],
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 2.1.1: Keyboard",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+        },
+        {
+          "title": "WCAG 2.2 Understanding 1.4.13: Content on Hover or Focus",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The keyboard reachability difference is asserted automatically. The experience of a real touch or screen-reader user is not recorded."
+      },
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/visualisation-hover-only-values.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "d2d2ab76815723be2ad3e29b27a9df4ca7c86b3871d3d8f2db22654aa2615b05",
+        "displayId": "A11Y-OCC-D2D2AB768157",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "869d43dd867795605d4fce22b6ea3ceb9a5db96d08cf895a7cdc22a5fe854c47",
+          "displayId": "A11Y-PAT-869D43DD8677",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "chart-hover-only-values"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#chart-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/explore/experiments/hover-only/"
+        },
+        "test_profile": null
+      }
+    },
     {
       "id": "check-heading-order",
       "aliases": [

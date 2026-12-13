@@ -1,0 +1,120 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Reference — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Reference</h1>
+
+  <p class="goose-lede">Stable identifiers, registries, manifests and methodology for researchers and tool maintainers.</p>
+
+  <div class="goose-notice">
+    <p>The reference section contains known answers. It is separated from the public task pages so that a visitor can choose when to see them, but it is not access-controlled.</p>
+  </div>
+
+  <h2>Registries and catalogues</h2>
+
+  <div class="goose-table-wrapper" tabindex="0" role="region" aria-label="Reference registries and catalogues">
+    <table class="goose-table">
+      <caption>Where each research asset lives</caption>
+      <thead>
+        <tr>
+          <th scope="col">Capability</th>
+          <th scope="col">Human-readable view</th>
+          <th scope="col">Machine-readable form</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Known defects</th>
+          <td><a href="{{ siteUrl('defects/') }}">Defect catalogue</a></td>
+          <td><a href="{{ siteUrl('defects/manifest.json') }}">Defect manifest</a>, <a href="{{ siteUrl('defects/known-defects.json') }}">registry JSON</a>, <a href="{{ siteUrl('defects/known-defects.csv') }}">CSV</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Conforming controls</th>
+          <td><a href="{{ siteUrl('controls/') }}">Control catalogue</a></td>
+          <td><a href="{{ siteUrl('controls/manifest.json') }}">Control manifest</a>, <a href="{{ siteUrl('controls/known-controls.json') }}">registry JSON</a></td>
+        </tr>
+        <tr>
+          <th scope="row">User journeys</th>
+          <td><a href="{{ siteUrl('journeys/') }}">Journey catalogue</a> and <a href="{{ siteUrl('journeys/reference/') }}">journey reference</a></td>
+          <td><a href="{{ siteUrl('journeys/manifest.json') }}">Journey manifest</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Scenarios</th>
+          <td><a href="{{ siteUrl('reference/scenarios/') }}">Scenario reference</a></td>
+          <td><a href="{{ siteUrl('scenarios/manifest.json') }}">Scenario manifest</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Fixtures</th>
+          <td><a href="{{ siteUrl('lab/catalogue/') }}">Laboratory catalogue</a></td>
+          <td><a href="{{ siteUrl('lab/fixtures.json') }}">Fixture manifest</a>, <a href="{{ siteUrl('lab/provenance.json') }}">provenance</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Research dataset</th>
+          <td><a href="{{ siteUrl('reference/dataset/') }}">Dataset provenance</a></td>
+          <td><a href="{{ siteUrl('explore/data/observations.json') }}">Observation JSON</a>, <a href="{{ siteUrl('explore/data/observations.csv') }}">CSV</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Evaluation</th>
+          <td><a href="{{ siteUrl('results/') }}">Results boundary</a></td>
+          <td><a href="{{ siteUrl('manifests/evaluation.json') }}">Evaluation manifest</a>, <a href="{{ siteUrl('manifests/ai-tasks.json') }}">AI task manifest</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Page classifications</h2>
+
+  <div class="goose-table-wrapper" tabindex="0" role="region" aria-label="Page classifications">
+    <table class="goose-table">
+      <caption>How published routes are classified</caption>
+      <thead>
+        <tr>
+          <th scope="col">Classification</th>
+          <th scope="col">Behaviour</th>
+          <th scope="col">Examples</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Infrastructure</th>
+          <td>Accessible navigation, documentation, search and research interfaces.</td>
+          <td>Home, Explore, Journeys, Learn, Results, Reference, Search, Settings, Wildlife statistics.</td>
+        </tr>
+        <tr>
+          <th scope="row">Mixed environment</th>
+          <td>An accessible shared shell containing declared experimental barriers.</td>
+          <td>Goose reporting journey, Kestrel booking, framework variants, visualisation experiments.</td>
+        </tr>
+        <tr>
+          <th scope="row">Isolated fixture</th>
+          <td>A controlled test environment where shared markup could invalidate the experiment.</td>
+          <td>ACT fixtures, correlation fixtures, frame fixtures, shadow-root fixtures.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Identifier families</h2>
+
+  <dl class="goose-definition-list">
+    <dt>Defect ID</dt>
+    <dd>Stable identity of a known defect or intentional barrier.</dd>
+    <dt>Pattern ID</dt>
+    <dd>The shared underlying accessibility problem used to compute fingerprints.</dd>
+    <dt>Occurrence fingerprint</dt>
+    <dd>The specific manifestation of a pattern at a location and state.</dd>
+    <dt>Control ID</dt>
+    <dd>A conforming or otherwise reviewed control, never counted as a defect.</dd>
+    <dt>Fixture ID</dt>
+    <dd>A controlled fixture case in the laboratory manifest.</dd>
+    <dt>Journey and step IDs</dt>
+    <dd>A user objective and one specific step toward it.</dd>
+    <dt>Scenario ID</dt>
+    <dd>Reproducible conditions, not an observed result.</dd>
+    <dt>Scan run ID</dt>
+    <dd>An independent observed evaluation, owned by the evaluator.</dd>
+  </dl>
+
+  <p><a href="{{ siteUrl('reference/methodology/') }}">Read the research methodology</a> or <a href="{{ siteUrl('reference/dataset/') }}">the dataset provenance</a>.</p>
+{% endblock %}

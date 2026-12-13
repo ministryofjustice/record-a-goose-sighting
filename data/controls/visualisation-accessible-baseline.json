@@ -1,0 +1,75 @@
+{
+  "id": "visualisation-accessible-baseline",
+  "title": "Accessible wildlife statistics baseline",
+  "kind": "conforming-control",
+  "service": "explore",
+  "url": "explore/statistics/",
+  "component": "Monthly sightings line chart and equivalent table",
+  "description": "The reviewed presentation baseline for the shared synthetic dataset. The chart has a title, a description, non-colour series cues, a text summary, an equivalent data table and a download link. The same data drives every filter view.",
+  "locators": [
+    { "type": "css", "value": "#statistics-chart" },
+    { "type": "css", "value": "#statistics-table" }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.1.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The chart exposes a non-empty title and description through aria-labelledby. A text summary and data table convey the same information."
+    },
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.3.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The data table has a caption, column headers and row headers, and presents the same monthly values as the chart."
+    },
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.4.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "Series are distinguished by line pattern, marker shape and direct labels as well as colour. The table does not depend on colour."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "Playwright checks the chart name, the table caption and headers, and the non-colour series cues. This is automated reproduction, not a manual or assistive-technology review."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "The chart exposes a title and description.",
+      "The table caption and headers are present.",
+      "Series have distinct dash patterns and marker shapes."
+    ],
+    "tests": [
+      "tests/visualisation-service.spec.js: the accessible baseline names the chart and provides an equivalent table"
+    ],
+    "artifacts": [],
+    "commands": ["npx playwright test tests/visualisation-service.spec.js"]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+    },
+    {
+      "title": "WAI Charts and Graphs guidance",
+      "url": "https://www.w3.org/WAI/tutorials/images/complex/"
+    }
+  ],
+  "introducedIn": "visualisation-service@2026-12-13",
+  "lastVerified": null,
+  "notApplicable": [],
+  "interactionSteps": [],
+  "environment": null
+}

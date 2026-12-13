@@ -1,0 +1,30 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Visualisation experiments — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Data visualisation experiments</h1>
+
+  <p class="goose-lede">Each page contains two visually similar chart variants. One has a single declared difference. The page does not say which variant is which; the reference catalogue does.</p>
+
+  <div class="goose-notice goose-notice--warning">
+    <p><strong>Controlled experimental pages.</strong> These pages contain declared accessibility, usability or data-integrity barriers. They are not part of the accessible statistics service, and their charts must not be treated as examples of good practice.</p>
+    <p>The answer key is in the <a href="{{ siteUrl('defects/') }}">known defect catalogue</a>, not on this page. Discoverability is not the same as a blind benchmark.</p>
+  </div>
+
+  <ul class="goose-link-list">
+    {% for experiment in experiments %}
+      <li>
+        <a href="{{ siteUrl('explore/experiments/' + experiment.slug + '/') }}">{{ experiment.title }}</a>
+        <p>{{ experiment.researchQuestion }}</p>
+        <p class="goose-meta">Related scenario: {{ experiment.scenarioId }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <h2>How the experiment is controlled</h2>
+
+  <p>Both variants use the same monthly values from the synthetic dataset. The accessible baseline is the <a href="{{ siteUrl('explore/statistics/') }}">wildlife statistics service</a>. A difference in a variant is not evidence that the whole page is inaccessible, and a passing variant does not prove conformance.</p>
+
+  <p>Read the <a href="{{ siteUrl('reference/scenarios/') }}">scenario catalogue</a> for activation conditions and the <a href="{{ siteUrl('reference/methodology/') }}">methodology</a> for adjudication rules.</p>
+{% endblock %}

@@ -4,9 +4,9 @@
 
 This is a companion to the [known defect catalogue](KNOWN-DEFECTS.md). It records patterns that are expected to conform, context-dependent candidates and false-positive candidates. **A conforming control is not a defect, and an empty observation list is not a pass.**
 
-- Curated controls: **6**
+- Curated controls: **11**
 - Derived ACT conforming examples: **16**
-- Comparison controls derived from defect records: **36**
+- Comparison controls derived from defect records: **40**
 
 ## Curated controls
 
@@ -147,6 +147,115 @@ Observations: none recorded. This is not an explicit pass and not a confirmed fa
 
 Evidence: `tests/resources.spec.js: keeps the native disclosure keyboard operable`
 
+### Accessible wildlife statistics baseline
+
+- ID: `visualisation-accessible-baseline`
+- Kind: conforming-control
+- Service: explore
+- Page: `explore/statistics/`
+- Component: Monthly sightings line chart and equivalent table
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+The reviewed presentation baseline for the shared synthetic dataset. The chart has a title, a description, non-colour series cues, a text summary, an equivalent data table and a download link. The same data drives every filter view.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.1.1 | A | passed | The chart exposes a non-empty title and description through aria-labelledby. A text summary and data table convey the same information. |
+| WCAG 2.2 1.3.1 | A | passed | The data table has a caption, column headers and row headers, and presents the same monthly values as the chart. |
+| WCAG 2.2 1.4.1 | A | passed | Series are distinguished by line pattern, marker shape and direct labels as well as colour. The table does not depend on colour. |
+
+Locators: `css: #statistics-chart`, `css: #statistics-table`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/visualisation-service.spec.js: the accessible baseline names the chart and provides an equivalent table`
+
+### Chart with a zero baseline and a stated scale
+
+- ID: `visualisation-axis-comparison-control`
+- Kind: conforming-control
+- Service: explore
+- Page: `explore/experiments/misleading-axis/`
+- Component: Comparison chart B in the axis scale experiment
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+Chart B starts its vertical axis at zero and includes a visible note stating the scale. The data table is also present.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.3.1 | A | passed | The table presents the values with headers, independent of the visual scale. |
+
+Locators: `css: #chart-b`, `css: #chart-b-table`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/visualisation-experiments.spec.js: comparison chart B states its zero baseline`
+
+### Series chart with non-colour distinctions
+
+- ID: `visualisation-colour-comparison-control`
+- Kind: conforming-control
+- Service: explore
+- Page: `explore/experiments/colour-only/`
+- Component: Comparison chart B in the colour experiment
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+Chart B uses the same monthly values as chart A but adds distinct line patterns, marker shapes and direct end labels. It is the comparison control for the colour-only series defect and is never counted as a defect.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.4.1 | A | passed | Each series has a distinct dash pattern, marker shape and direct label, so colour is not the only carrier of identity. |
+| WCAG 2.2 1.1.1 | A | passed | Chart B exposes a title and description and is followed by an equivalent table. |
+
+Locators: `css: #chart-b`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/visualisation-experiments.spec.js: comparison control keeps its non-colour cues`
+
+### Chart values available without hover
+
+- ID: `visualisation-hover-comparison-control`
+- Kind: conforming-control
+- Service: explore
+- Page: `explore/experiments/hover-only/`
+- Component: Comparison chart B in the hover-only experiment
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+Chart B labels the series and provides an equivalent table, so the values do not depend on a pointer-hover interaction.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.3.1 | A | passed | The table exposes the monthly values with row and column headers. |
+| WCAG 2.2 2.1.1 | A | passed | The values needed for the task are available through static text and the table, not only through hover. |
+
+Locators: `css: #chart-b`, `css: #chart-b-table`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/visualisation-experiments.spec.js: comparison chart B provides an equivalent table`
+
+### Named chart with a description
+
+- ID: `visualisation-name-comparison-control`
+- Kind: conforming-control
+- Service: explore
+- Page: `explore/experiments/missing-name/`
+- Component: Comparison chart B in the chart naming experiment
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+Chart B exposes a non-empty accessible name and a description. The table is also present, so the comparison isolates the chart's own accessible identity.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.1.1 | A | passed | The chart is an image with a title and description referenced by aria-labelledby. |
+
+Locators: `css: #chart-b svg`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/visualisation-experiments.spec.js: comparison chart B exposes a name`
+
 ## Derived ACT conforming examples
 
 These examples come from `services/lab/fixtures.json`. They are not duplicated here by hand; the build derives them from the fixture manifest.
@@ -211,6 +320,10 @@ These entries are derived from `controlFixtureId` and `relatedElements` in the d
 | `control-tabs-all-in-tab-order-1` | `tabs-all-in-tab-order` | #tab-b-pending |
 | `control-tabs-arrow-navigation-missing-1` | `tabs-arrow-navigation-missing` | #tab-b-latest |
 | `control-visual-heading-not-semantic-1` | `visual-heading-not-semantic` | #variant-b h3 |
+| `control-visualisation-axis-misleading-1` | `visualisation-axis-misleading` | #chart-b |
+| `control-visualisation-chart-name-missing-1` | `visualisation-chart-name-missing` | #chart-b svg |
+| `control-visualisation-colour-only-series-1` | `visualisation-colour-only-series` | #chart-b |
+| `control-visualisation-hover-only-values-1` | `visualisation-hover-only-values` | #chart-b |
 | `control-vue-button-initial-fixture` | `vue-button-initial` | Separate comparison fixture: vue-button-updated |
 
 ## Confirmed false positives

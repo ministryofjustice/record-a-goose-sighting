@@ -287,16 +287,26 @@ function render (items, coverageData, scenarioData) {
     .badge-inapplicable { background: #e8e8e8; }
     .badge-unknown { background: #fff7bf; }
     @media (max-width: 40rem) { .catalogue-meta { grid-template-columns: 1fr; } .catalogue-meta dt { margin-top: 0.5rem; } }
+    .skip-link { position: absolute; left: 0.5rem; top: -8rem; z-index: 10; padding: 0.5rem 0.75rem; background: #ffdd00; color: #0b0c0c; font-weight: 700; }
+    .skip-link:focus { top: 0.5rem; }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header>
     <nav aria-label="Site">
-      <a href="${url('')}">Record a goose sighting</a>
-      <a href="${url('lab/')}">Laboratory</a>
+      <a href="${url('')}">Home</a>
+      <a href="${url('explore/')}">Explore</a>
+      <a href="${url('journeys/')}">User journeys</a>
+      <a href="${url('lab/')}" aria-current="page">Laboratory</a>
+      <a href="${url('learn/')}">Learn</a>
+      <a href="${url('results/')}">Test results</a>
+      <a href="${url('reference/')}">Reference</a>
+      <a href="${url('search/')}">Search</a>
+      <a href="${url('settings/')}">Accessibility settings</a>
     </nav>
   </header>
-  <main>
+  <main id="main-content">
     <h1>Fixture catalogue</h1>
     <p class="notice">Browse the ${items.length} declared fixtures by ACT rule, expected outcome, framework, context, interaction and review status. Every entry is generated from <a href="${url('lab/fixtures.json')}">the manifest</a>; the catalogue does not predict scanner results.</p>
     <p><strong>${items.length}</strong> fixtures across <strong>${Object.keys(coverageData.byRule).length}</strong> ACT rules. Reviewed: <strong>${coverageData.totals.reviewed}</strong>; unreviewed: <strong>${coverageData.totals.unreviewed}</strong>; disputed: <strong>${coverageData.totals.disputed}</strong>.</p>

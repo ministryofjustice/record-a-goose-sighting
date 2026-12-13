@@ -1,0 +1,79 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Accessibility settings — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Accessibility settings</h1>
+
+  <p class="goose-lede">Choose an explicit appearance for this website, or let it follow your operating system.</p>
+
+  <div class="goose-notice">
+    <p>Your choice is stored in this browser only. It is not sent anywhere and it is not used for analytics. Without JavaScript, the website follows your operating-system appearance setting.</p>
+  </div>
+
+  <p>Current setting: <strong id="appearance-current">{{ appearanceCurrent }}</strong></p>
+
+  <form data-appearance-form>
+    <fieldset class="goose-fieldset">
+      <legend>Appearance</legend>
+
+      <label class="goose-radio" for="appearance-system">
+        <input id="appearance-system" name="appearance" type="radio" value="system"{% if appearancePreference == 'system' %} checked{% endif %}>
+        <span>
+          <strong>System appearance</strong>
+          <span class="goose-hint">Follow the light or dark setting in your operating system. This is the default.</span>
+        </span>
+      </label>
+
+      <label class="goose-radio" for="appearance-light">
+        <input id="appearance-light" name="appearance" type="radio" value="light"{% if appearancePreference == 'light' %} checked{% endif %}>
+        <span>
+          <strong>Light appearance</strong>
+          <span class="goose-hint">Use the light palette even when the operating system is dark.</span>
+        </span>
+      </label>
+
+      <label class="goose-radio" for="appearance-dark">
+        <input id="appearance-dark" name="appearance" type="radio" value="dark"{% if appearancePreference == 'dark' %} checked{% endif %}>
+        <span>
+          <strong>Dark appearance</strong>
+          <span class="goose-hint">Use the dark palette even when the operating system is light.</span>
+        </span>
+      </label>
+    </fieldset>
+  </form>
+
+  <noscript>
+    <div class="goose-notice goose-notice--warning">
+      <p><strong>JavaScript is disabled.</strong> The explicit appearance choice cannot be saved. The website will continue to follow your operating-system setting.</p>
+    </div>
+  </noscript>
+
+  <p class="goose-search-status" id="appearance-status" role="status" aria-live="polite"></p>
+
+  <h2>Other accessibility preferences</h2>
+
+  <p>These are controlled by your browser or operating system. The website does not override them.</p>
+
+  <dl class="goose-definition-list">
+    <dt>Forced colours and high contrast</dt>
+    <dd>Set in your operating system or browser. Forced colours is not the same as dark appearance, and dark appearance is not a high-contrast mode.</dd>
+    <dt>Reduced motion</dt>
+    <dd>Set in your operating system. The shared shell removes decorative motion rather than replacing it with a different animation.</dd>
+    <dt>Text size, zoom and text spacing</dt>
+    <dd>Use browser zoom, a larger default font size or a text-spacing extension. Layouts must reflow without clipping content.</dd>
+    <dt>Orientation</dt>
+    <dd>The shared shell does not lock orientation. Portrait and landscape both remain usable.</dd>
+    <dt>Colour scheme</dt>
+    <dd>The explicit choice here is applied with a `data-appearance` attribute and persisted locally.</dd>
+  </dl>
+
+  <h2>Related research pages</h2>
+
+  <ul class="goose-link-list">
+    <li><a href="{{ siteUrl('lab/preferences/display-settings/') }}">Display settings experiment</a> (contains declared barriers)</li>
+    <li><a href="{{ siteUrl('lab/preferences/forced-colors/') }}">Forced colours experiment</a></li>
+    <li><a href="{{ siteUrl('lab/preferences/reduced-motion/') }}">Reduced motion experiment</a></li>
+    <li><a href="{{ siteUrl('reference/scenarios/') }}">Scenario catalogue</a></li>
+  </ul>
+{% endblock %}

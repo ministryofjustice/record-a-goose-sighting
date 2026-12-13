@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/record-a-goose-sighting/schemas/journeys.schema.json",
+  "title": "Record a Goose Sighting journey catalogue",
+  "description": "Versioned, human-authored catalogue of user objectives. Defect and control references resolve against the generated registries and are validated by scripts/journeys.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "description", "reviewStatus", "journeys"],
+  "properties": {
+    "schemaVersion": { "const": "journeys/1" },
+    "description": { "type": "string", "minLength": 1 },
+    "reviewStatus": { "enum": ["pending", "reviewed", "disputed"] },
+    "journeys": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/journey" }
+    }
+  },
+  "$defs": {
+    "journey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "slug", "title", "status", "objective", "entryPoint",
+        "pageClassification", "technologies", "prerequisites",
+        "taskInstructions", "requiredInformation", "steps",
+        "successConditions", "scenarioRefs", "resetStrategy", "safety", "hints", "reviewStatus"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^JRN-[0-9]{3}$" },
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["active", "paused", "retired"] },
+        "objective": { "type": "string", "minLength": 1 },
+        "entryPoint": { "type": "string", "minLength": 1 },
+        "pageClassification": { "enum": ["infrastructure", "mixed-environment", "isolated-fixture"] },
+        "technologies": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "taskInstructions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "requiredInformation": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "variants": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/variant" }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/step" }
+        },
+        "successConditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "scenarioRefs": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^SCN-[A-Z0-9-]+$" }
+        },
+        "resetStrategy": { "type": "string", "minLength": 1 },
+        "safety": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "hints": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "reviewStatus": { "enum": ["pending", "reviewed", "disputed"] }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["framework", "entryPoint"],
+      "properties": {
+        "framework": { "type": "string", "minLength": 1 },
+        "entryPoint": { "type": "string", "minLength": 1 }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "instruction", "expectedState", "route", "defectRefs", "controlRefs"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^JRN-[0-9]{3}-S[0-9]{2}$" },
+        "instruction": { "type": "string", "minLength": 1 },
+        "expectedState": { "type": "string", "minLength": 1 },
+        "route": { "type": "string", "minLength": 1 },
+        "defectRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "controlRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

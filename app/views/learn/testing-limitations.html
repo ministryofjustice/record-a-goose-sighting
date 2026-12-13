@@ -1,0 +1,49 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Accessibility testing limitations — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Accessibility testing limitations</h1>
+
+  <p class="goose-lede">A test result describes one method, one target and one set of conditions. It does not describe every user experience.</p>
+
+  <h2>Automated testing does not establish conformance</h2>
+
+  <p>Automated rules can identify some missing names, invalid attributes and contrast failures. They cannot reliably decide whether a heading describes its section, whether link text makes sense in context, whether a chart description conveys the important trend, or whether a user can complete a multi-step task.</p>
+
+  <p>A clean scan means that the configured rules found nothing in the evaluated states. It does not mean that no barrier exists.</p>
+
+  <h2>Four outcomes are often confused</h2>
+
+  <dl class="goose-definition-list">
+    <dt>True positive</dt>
+    <dd>A genuine failure that the method detected.</dd>
+    <dt>False positive</dt>
+    <dd>An observed failure claim against a reviewed expectation that the target actually conforms. The claim must exist before the false positive does.</dd>
+    <dt>False negative</dt>
+    <dd>A known, eligible defect that an evaluation with a defined scope did not detect. An unsupported test is not a false negative.</dd>
+    <dt>Unexpected finding</dt>
+    <dd>A finding that does not match a known defect. It may be a new defect, a registry omission or a false positive. It needs adjudication.</dd>
+  </dl>
+
+  <h2>Conditions change the result</h2>
+
+  <p>A defect may appear only in dark appearance, forced colours, a narrow viewport, increased text size, a keyboard interaction, an error state or an interrupted session. An untested condition is not evidence that the condition is accessible.</p>
+
+  <p>Browser emulation is not equivalent to real assistive technology. An accessibility tree is not a screen reader announcement. A screenshot is not a keyboard test.</p>
+
+  <h2>Do not collapse outcomes</h2>
+
+  <p>For a journey, record these separately:</p>
+
+  <ul class="goose-link-list">
+    <li>functional completion;</li>
+    <li>accessibility observations;</li>
+    <li>known barriers encountered;</li>
+    <li>interaction methods evaluated;</li>
+    <li>application states reached;</li>
+    <li>evidence completeness.</li>
+  </ul>
+
+  <p>See the <a href="{{ siteUrl('reference/methodology/') }}">methodology</a> and the <a href="{{ siteUrl('results/') }}">test results boundary</a>.</p>
+{% endblock %}

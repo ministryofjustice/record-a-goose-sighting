@@ -1,0 +1,84 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Dataset provenance — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Synthetic wildlife dataset</h1>
+
+  <p class="goose-lede">A deterministic, versioned dataset for charts, maps, tables, filters and journeys. It is not a real wildlife survey.</p>
+
+  <div class="goose-notice goose-notice--warning">
+    <p><strong>All observations are fictional.</strong> No real personal information is included. Counts, locations and verification labels are synthetic and must not be cited as evidence about real goose populations.</p>
+  </div>
+
+  <h2>Provenance</h2>
+
+  <dl class="goose-definition-list">
+    <dt>Dataset version</dt>
+    <dd>{{ dataset.datasetVersion }}</dd>
+    <dt>Schema version</dt>
+    <dd><code class="goose-code">{{ dataset.schemaVersion }}</code></dd>
+    <dt>Fixed seed</dt>
+    <dd><code class="goose-code">{{ dataset.seed }}</code></dd>
+    <dt>Generator</dt>
+    <dd><code class="goose-code">{{ dataset.generatedBy }}</code></dd>
+    <dt>Licence</dt>
+    <dd>{{ dataset.licence }}</dd>
+    <dt>Observations</dt>
+    <dd>{{ dataset.counts.observations }} records across {{ dataset.counts.years }} years, {{ dataset.counts.species }} species and {{ dataset.counts.regions }} regions.</dd>
+    <dt>Missing counts</dt>
+    <dd>{{ dataset.counts.missing }} records have a null count. Null is not zero.</dd>
+    <dt>Zero counts</dt>
+    <dd>{{ dataset.counts.zero }} records deliberately contain a recorded zero.</dd>
+  </dl>
+
+  <h2>Reproducibility</h2>
+
+  <p>The dataset is generated from a fixed seed and committed. Every build consumes the committed file; no build regenerates different data. The generator supports a check mode that fails when the committed file differs from a fresh deterministic run.</p>
+
+  <p><code class="goose-code">node scripts/wildlife-data.mjs --check</code></p>
+
+  <h2>Fields</h2>
+
+  <div class="goose-table-wrapper" tabindex="0" role="region" aria-label="Dataset fields">
+    <table class="goose-table">
+      <caption>Observation fields and their meaning</caption>
+      <thead>
+        <tr>
+          <th scope="col">Field</th>
+          <th scope="col">Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><code class="goose-code">id</code></th><td>Stable synthetic record identifier.</td></tr>
+        <tr><th scope="row"><code class="goose-code">species</code></th><td>Common species name.</td></tr>
+        <tr><th scope="row"><code class="goose-code">date</code></th><td>Fictional observation date in ISO format.</td></tr>
+        <tr><th scope="row"><code class="goose-code">count</code></th><td>Integer count, zero, or null for a missing count.</td></tr>
+        <tr><th scope="row"><code class="goose-code">region</code></th><td>Fictional survey region, including at least one long label.</td></tr>
+        <tr><th scope="row"><code class="goose-code">habitat</code></th><td>Wetland, river, estuary, lake or grassland.</td></tr>
+        <tr><th scope="row"><code class="goose-code">location</code></th><td>Fictional latitude and longitude inside the region bounds.</td></tr>
+        <tr><th scope="row"><code class="goose-code">verificationStatus</code></th><td>Confirmed, pending or uncertain synthetic label.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Controlled edge cases</h2>
+
+  <ul class="goose-link-list">
+    <li>Seasonal patterns, with a spring peak and a summer low.</li>
+    <li>A deterministic empty combination: Greylag goose has no observations in 2024.</li>
+    <li>Missing counts represented as null, never as zero.</li>
+    <li>Zero counts, a large outlier and uncertain records.</li>
+    <li>Long region labels, multiple categories and numeric values that require formatting.</li>
+  </ul>
+
+  <h2>Download</h2>
+
+  <ul class="goose-link-list">
+    <li><a href="{{ siteUrl('explore/data/observations.csv') }}">CSV dataset</a></li>
+    <li><a href="{{ siteUrl('explore/data/observations.json') }}">JSON dataset</a></li>
+    <li><a href="{{ siteUrl('explore/sightings/') }}">Browse every observation as a table</a></li>
+  </ul>
+
+  <p>The dataset is MIT licensed as part of this repository. It contains no real personal information.</p>
+{% endblock %}

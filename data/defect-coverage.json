@@ -3,21 +3,22 @@
   "source": "data/known-defects.json",
   "note": "Coverage counts declared defects, not WCAG success criteria achieved. ACT rule coverage is not WCAG coverage, and a clean scan is not a conformance claim.",
   "totals": {
-    "defects": 75,
-    "services": 6,
-    "categories": 23,
-    "wcagCriteria": 21,
+    "defects": 79,
+    "services": 7,
+    "categories": 24,
+    "wcagCriteria": 22,
     "actRules": 5,
-    "capabilities": 9,
-    "detectionMethods": 14,
-    "withComparisonControl": 36,
-    "interactionDependent": 26,
+    "capabilities": 10,
+    "detectionMethods": 15,
+    "withComparisonControl": 40,
+    "interactionDependent": 28,
     "independentlyReviewed": 0,
-    "unreviewed": 75,
-    "assistiveTechnologyTests": 35,
-    "defectsWithAssistiveTechnologyTests": 34
+    "unreviewed": 79,
+    "assistiveTechnologyTests": 36,
+    "defectsWithAssistiveTechnologyTests": 35
   },
   "byService": {
+    "explore": 4,
     "goose": 21,
     "hedgehog": 1,
     "kestrel": 9,
@@ -31,6 +32,7 @@
     "aria-validity": 4,
     "colour": 2,
     "content": 4,
+    "data-visualisation": 4,
     "dynamic-content": 3,
     "focus-management": 2,
     "focus-order": 1,
@@ -53,50 +55,53 @@
   "byClassification": {
     "act-rule-failure": 20,
     "best-practice": 11,
-    "candidate-wcag-failure": 27,
+    "candidate-wcag-failure": 30,
     "exploratory": 1,
-    "usability-concern": 5,
+    "usability-concern": 6,
     "wcag-failure": 11
   },
   "byReviewLifecycle": {
-    "reproduced-automatically": 75
+    "reproduced-automatically": 79
   },
   "byCapability": {
-    "cognitive": 35,
-    "colour-scheme": 5,
-    "keyboard-only": 12,
-    "low-vision": 10,
+    "cognitive": 38,
+    "colour-scheme": 6,
+    "keyboard-only": 13,
+    "low-vision": 12,
+    "pointer-precision": 1,
     "reduced-motion": 2,
     "screen-magnification": 4,
-    "screen-reader": 59,
+    "screen-reader": 61,
     "switch-control": 17,
     "voice-control": 20
   },
   "byDetectionMethod": {
-    "accessibility-tree-inspection": 40,
+    "accessibility-tree-inspection": 42,
     "ai-image-evaluation": 1,
-    "assisted-visual-review": 11,
-    "automated-keyboard-interaction": 6,
-    "automated-pointer-interaction": 6,
-    "browser-geometry-inspection": 2,
-    "computed-style-analysis": 8,
+    "assisted-visual-review": 13,
+    "automated-keyboard-interaction": 7,
+    "automated-pointer-interaction": 7,
+    "browser-geometry-inspection": 3,
+    "computed-style-analysis": 9,
     "dom-inspection": 45,
-    "environment-emulation": 6,
+    "environment-emulation": 7,
     "heuristic-analysis": 7,
     "manual-keyboard-evaluation": 10,
     "mutation-observation": 2,
     "screen-reader-evaluation": 9,
+    "static-markup-analysis": 1,
     "voice-control-evaluation": 1
   },
   "byWcagCriterion": {
-    "1.1.1": 3,
+    "1.1.1": 4,
     "1.3.1": 7,
-    "1.4.1": 1,
+    "1.4.1": 2,
     "1.4.10": 1,
+    "1.4.13": 1,
     "1.4.3": 3,
     "1.4.4": 1,
     "1.4.8": 1,
-    "2.1.1": 3,
+    "2.1.1": 4,
     "2.2.2": 2,
     "2.3.3": 1,
     "2.4.2": 3,
@@ -113,7 +118,7 @@
   },
   "byWcagStatus": {
     "best-practice": 1,
-    "candidate": 30,
+    "candidate": 34,
     "claimed": 19,
     "informational": 3
   },
@@ -125,43 +130,43 @@
     "e086e5": 1
   },
   "byFramework": {
-    "html": 50,
+    "html": 54,
     "nunjucks": 21,
     "react": 1,
     "vue": 1,
     "web-components": 2
   },
   "byInteraction": {
-    "none": 49,
-    "required": 26
+    "none": 51,
+    "required": 28
   },
   "byControl": {
-    "has-comparison-control": 36,
+    "has-comparison-control": 40,
     "no-comparison-control": 39
   },
   "reviewDimensions": {
     "automatedReproduction": {
-      "verified": 75
+      "verified": 79
     },
     "manualReproduction": {
-      "not-run": 75
+      "not-run": 79
     },
     "assistiveTechnology": {
-      "not-run": 75
+      "not-run": 79
     },
     "independentReview": {
-      "not-run": 75
+      "not-run": 79
     }
   },
   "assistiveTechnology": {
-    "tests": 35,
-    "defects": 34,
+    "tests": 36,
+    "defects": 35,
     "byStatus": {
-      "not-run": 35
+      "not-run": 36
     },
     "byEnvironment": {
       "macOS / Safari / Voice Control": 1,
-      "macOS / Safari / VoiceOver": 30,
+      "macOS / Safari / VoiceOver": 31,
       "Windows / Chrome / NVDA": 3,
       "Windows / Firefox / NVDA": 1
     }

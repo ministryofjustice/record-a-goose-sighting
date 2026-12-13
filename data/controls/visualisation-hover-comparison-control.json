@@ -1,0 +1,62 @@
+{
+  "id": "visualisation-hover-comparison-control",
+  "title": "Chart values available without hover",
+  "kind": "conforming-control",
+  "service": "explore",
+  "url": "explore/experiments/hover-only/",
+  "component": "Comparison chart B in the hover-only experiment",
+  "description": "Chart B labels the series and provides an equivalent table, so the values do not depend on a pointer-hover interaction.",
+  "locators": [
+    { "type": "css", "value": "#chart-b" },
+    { "type": "css", "value": "#chart-b-table" }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.3.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The table exposes the monthly values with row and column headers."
+    },
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "2.1.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The values needed for the task are available through static text and the table, not only through hover."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The table and its headers are checked automatically."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "Chart B has a table with the same monthly values and does not rely on hover."
+    ],
+    "tests": [
+      "tests/visualisation-experiments.spec.js: comparison chart B provides an equivalent table"
+    ],
+    "artifacts": [],
+    "commands": ["npx playwright test tests/visualisation-experiments.spec.js"]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.1.1: Keyboard",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+    }
+  ],
+  "introducedIn": "visualisation-service@2026-12-13",
+  "lastVerified": null,
+  "notApplicable": [],
+  "interactionSteps": [],
+  "environment": null
+}

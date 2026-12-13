@@ -1,0 +1,44 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}Scenario reference — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>Scenario reference</h1>
+
+  <p class="goose-lede">Every reproducible condition, its scope, its declared expectations and its review status.</p>
+
+  <div class="goose-notice goose-notice--warning">
+    <p>This page contains expected defect and control identifiers. Reference expectations are not observed results.</p>
+  </div>
+
+  <p><a href="{{ siteUrl('scenarios/manifest.json') }}">Download the scenario manifest (JSON)</a>.</p>
+
+  {% for scenario in scenarioReference %}
+    <section aria-labelledby="{{ scenario.id }}-heading">
+      <h2 id="{{ scenario.id }}-heading">{{ scenario.id }} — {{ scenario.title }}</h2>
+
+      <dl class="goose-definition-list">
+        <dt>Purpose</dt>
+        <dd>{{ scenario.purpose }}</dd>
+        <dt>Classification</dt>
+        <dd>{{ scenario.rotationLabel }}</dd>
+        <dt>Conditions</dt>
+        <dd>{{ scenario.conditionsLabel }}</dd>
+        <dt>Journeys</dt>
+        <dd>{{ scenario.journeyLabel }}</dd>
+        <dt>Additional targets</dt>
+        <dd>{{ scenario.targetLabel }}</dd>
+        <dt>Expected defect references</dt>
+        <dd>{{ scenario.defectLabel }}</dd>
+        <dt>Expected control references</dt>
+        <dd>{{ scenario.controlLabel }}</dd>
+        <dt>Review status</dt>
+        <dd>{{ scenario.reviewStatus }}</dd>
+        <dt>Note</dt>
+        <dd>{{ scenario.note }}</dd>
+      </dl>
+    </section>
+  {% endfor %}
+
+  <p><a href="{{ siteUrl('results/scenarios/') }}">See the scenario coverage view</a>.</p>
+{% endblock %}

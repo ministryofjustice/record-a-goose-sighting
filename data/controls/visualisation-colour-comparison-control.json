@@ -1,0 +1,61 @@
+{
+  "id": "visualisation-colour-comparison-control",
+  "title": "Series chart with non-colour distinctions",
+  "kind": "conforming-control",
+  "service": "explore",
+  "url": "explore/experiments/colour-only/",
+  "component": "Comparison chart B in the colour experiment",
+  "description": "Chart B uses the same monthly values as chart A but adds distinct line patterns, marker shapes and direct end labels. It is the comparison control for the colour-only series defect and is never counted as a defect.",
+  "locators": [
+    { "type": "css", "value": "#chart-b" }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.4.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "Each series has a distinct dash pattern, marker shape and direct label, so colour is not the only carrier of identity."
+    },
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.1.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "Chart B exposes a title and description and is followed by an equivalent table."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The comparison control is asserted by the visualisation experiment test."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "Chart B uses a distinct stroke-dasharray and marker per series and includes direct labels."
+    ],
+    "tests": [
+      "tests/visualisation-experiments.spec.js: comparison control keeps its non-colour cues"
+    ],
+    "artifacts": [],
+    "commands": ["npx playwright test tests/visualisation-experiments.spec.js"]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.1: Use of Color",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+    }
+  ],
+  "introducedIn": "visualisation-service@2026-12-13",
+  "lastVerified": null,
+  "notApplicable": [],
+  "interactionSteps": [],
+  "environment": null
+}

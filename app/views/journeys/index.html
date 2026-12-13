@@ -1,0 +1,43 @@
+{% extends "layout_site.html" %}
+
+{% block pageTitle %}User journeys — Record a Goose Sighting{% endblock %}
+
+{% block content %}
+  <h1>User journeys</h1>
+
+  <p class="goose-lede">A journey is a user objective, not a list of URLs. Each registered journey records a starting point, task instructions, expected states, success conditions and a reset strategy.</p>
+
+  <div class="goose-notice">
+    <p>Public instructions do <strong>not</strong> list known defects. The <a href="{{ siteUrl('journeys/reference/') }}">research reference</a> does. Hiding answers from the default page does not create a genuinely blind benchmark, because the defect registry is public.</p>
+  </div>
+
+  {% for journey in journeyList %}
+    <section aria-labelledby="journey-{{ journey.id }}">
+      <h2 id="journey-{{ journey.id }}">{{ journey.id }} — {{ journey.title }}</h2>
+      <p>{{ journey.objective }}</p>
+
+      <dl class="goose-definition-list">
+        <dt>Status</dt>
+        <dd>{{ journey.status }}</dd>
+        <dt>Starting point</dt>
+        <dd><a href="{{ journey.entryHref }}">{{ journey.entryPointLabel }}</a></dd>
+        <dt>Page classification</dt>
+        <dd>{{ journey.pageClassificationLabel }}</dd>
+        <dt>Technologies</dt>
+        <dd>{{ journey.technologiesLabel }}</dd>
+        <dt>Steps</dt>
+        <dd>{{ journey.stepCount }}</dd>
+        <dt>Scenarios</dt>
+        <dd>{{ journey.scenarioLabel }}</dd>
+      </dl>
+
+      <p><a href="{{ siteUrl('journeys/' + journey.slug + '/') }}">Read the task instructions for {{ journey.title }}</a></p>
+    </section>
+  {% endfor %}
+
+  <h2>Journey testing guidance</h2>
+
+  <p>Complete the journey once for function and once for accessibility. Record functional completion, accessibility observations, known barriers encountered, interaction methods evaluated, application states reached and evidence completeness as separate outcomes. Do not collapse them into a single pass or fail score.</p>
+
+  <p>A journey can be completed while remaining inaccessible. A page-level scan cannot establish that a multi-step objective is achievable.</p>
+{% endblock %}

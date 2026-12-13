@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgifford.github.io/record-a-goose-sighting/schemas/scenarios.schema.json",
+  "title": "Record a Goose Sighting evaluation scenarios",
+  "description": "Versioned catalogue of reproducible conditions. Scenarios record reference expectations only; observed results belong to Open Scans.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "description", "scenarios"],
+  "properties": {
+    "schemaVersion": { "const": "scenarios/1" },
+    "description": { "type": "string", "minLength": 1 },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/scenario" }
+    }
+  },
+  "$defs": {
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "title", "purpose", "baseline", "rotation", "journeyRefs",
+        "targets", "conditions", "expectedDefectRefs", "expectedControlRefs",
+        "reviewStatus", "note"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^SCN-[A-Z0-9-]+$" },
+        "title": { "type": "string", "minLength": 1 },
+        "purpose": { "type": "string", "minLength": 1 },
+        "baseline": { "type": "boolean" },
+        "rotation": { "type": "boolean" },
+        "journeyRefs": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^JRN-[0-9]{3}$" }
+        },
+        "targets": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "conditions": { "$ref": "#/$defs/conditions" },
+        "expectedDefectRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "expectedControlRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "reviewStatus": { "enum": ["pending", "reviewed", "disputed"] },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["browser", "colorScheme"],
+      "properties": {
+        "browser": { "enum": ["chromium", "firefox", "webkit"] },
+        "colorScheme": { "enum": ["light", "dark", "no-preference"] },
+        "forcedColors": { "enum": ["none", "active"] },
+        "reducedMotion": { "enum": ["no-preference", "reduce"] },
+        "media": { "enum": ["screen", "print"] },
+        "viewport": { "$ref": "#/$defs/viewport" },
+        "orientation": { "enum": ["portrait", "landscape"] },
+        "javascript": { "type": "boolean" },
+        "input": { "type": "string", "minLength": 1 },
+        "session": { "type": "string", "minLength": 1 },
+        "textSpacing": { "type": "string", "minLength": 1 }
+      }
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 240, "maximum": 3840 },
+        "height": { "type": "integer", "minimum": 240, "maximum": 2160 }
+      }
+    }
+  }
+}
