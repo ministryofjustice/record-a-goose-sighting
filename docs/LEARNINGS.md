@@ -6,6 +6,44 @@ and fingerprint tranche (2026-12-09), and after the documentation-practice tranc
 (2026-12-11). It complements [BACKLOG.md](BACKLOG.md), which lists the remaining defect
 families, and [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting point.
 
+## After the research-playground tranche (2026-12-13)
+
+The playground now has a shared accessible shell, a journey catalogue, a scenario
+catalogue, a deterministic wildlife dataset, accessible charts and a map, four
+controlled visualisation experiments, two-scope static search, a read-only
+results boundary and a page-classification manifest.
+
+| Measure | Value |
+| :--- | ---: |
+| Declared defects | 79 |
+| Defect patterns | 79 |
+| Curated conforming controls | 11 |
+| Derived comparison controls | 40 |
+| Registered journeys / steps | 6 / 23 |
+| Registered scenarios | 15 |
+| Synthetic observations | 265 |
+| Visualisation types | 4 (line, bar, map, table) |
+| Assistive-technology procedures executed | 0 |
+| Independent Open Scans runs imported | 0 |
+
+Lessons:
+
+1. Keeping the exercise stylesheet and the shell stylesheet separate was the
+   cheapest way to add a shared identity without touching intentional defects.
+2. A static filter view is more robust than a JavaScript-only chart filter. It
+   works without scripting, it is shareable and it is easy to test.
+3. The same data must drive every variant. Generating charts from a separate
+   fixture copy would have made the comparisons meaningless.
+4. The first chart test caught a real bug: the line chart's minimum was forced to
+   zero, so the "misleading axis" variant did not differ from its control.
+5. Search needed a separate reference scope. Journey and step identifiers were
+   site content, but they also had to resolve in the reference scope; a single
+   scope would have exposed answers by default or hidden legitimate identifiers.
+6. The results section is stronger because it says what is missing. A fabricated
+   trend would have undermined the rest of the evidence model.
+7. Page classification had to become data. A prose exemption would have drifted
+   as soon as a new route was added.
+
 ## Where the benchmark stands
 
 | Measure | Value |

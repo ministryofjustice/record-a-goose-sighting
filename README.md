@@ -16,9 +16,31 @@ Everything can be explored directly in your browser, without installing anything
 - **[Accessibility testing laboratory](https://mgifford.github.io/record-a-goose-sighting/lab/)**: Explore controlled test cases involving HTML, React, Vue, Web Components, ARIA, dynamic content, and different DOM contexts.
 - **[Automated testing blind spots](https://mgifford.github.io/record-a-goose-sighting/blind-spots/)**: Investigate problems automated tools miss and those requiring human judgment.
 - **[Accessibility learning resources](https://mgifford.github.io/record-a-goose-sighting/resources/)**: Explore other educational projects, tool audits and formal accessibility rules.
+- **[Explore wildlife data](https://mgifford.github.io/record-a-goose-sighting/explore/)**: Species information, synthetic statistics, charts, tables and a schematic map with a textual alternative.
+- **[User journeys](https://mgifford.github.io/record-a-goose-sighting/journeys/)**: Task instructions, expected states, reset strategies and a separate research reference.
+- **[Learn about accessibility testing](https://mgifford.github.io/record-a-goose-sighting/learn/)**: Testing limitations, manual methods, assistive technology, AI-assisted evaluation and training exercises.
+- **[Test results](https://mgifford.github.io/record-a-goose-sighting/results/)**: The independent evaluation boundary, capability mapping and scenario coverage. No results are invented when evidence is absent.
+- **[Reference](https://mgifford.github.io/record-a-goose-sighting/reference/)**: Identifiers, registries, manifests, dataset provenance and methodology.
+- **[Search](https://mgifford.github.io/record-a-goose-sighting/search/)**: Search the website, or switch to the explicit reference scope for identifier lookup.
 - **[Testing worksheet](https://mgifford.github.io/record-a-goose-sighting/steps/worksheet/)**: Record your observations before consulting the [answer key](https://mgifford.github.io/record-a-goose-sighting/steps/answers/).
 
 The original exercise takes approximately 20 minutes. The laboratory supports more detailed experimentation and research.
+
+## Research structure
+
+The site is organised around seven primary sections: Home, Explore, User journeys, Laboratory, Learn, Test results and Reference. Search and accessibility settings are consistently positioned site tools. The structure, shared shell and page classifications are described in [INFORMATION-ARCHITECTURE.md](docs/INFORMATION-ARCHITECTURE.md).
+
+The shared shell targets WCAG 2.2 AA. The exercise, framework services and controlled visualisation experiments contain declared barriers and are classified separately. The explicit classification and exemption manifest is [page-classifications.json](data/site/page-classifications.json), published at `/manifests/page-classifications.json`.
+
+## User journeys and scenarios
+
+Six user journeys are registered in [journeys.json](data/journeys/journeys.json), with stable journey and step identifiers, expected states, reset strategies and references to known defects and controls. The build validates the references and publishes `/journeys/manifest.json`.
+
+Reproducible conditions are registered in [scenarios.json](data/scenarios/scenarios.json) and published at `/scenarios/manifest.json`. Scenarios record reference expectations only. Observed results remain the responsibility of Open Scans. See [JOURNEYS.md](docs/JOURNEYS.md) and [SCENARIOS.md](docs/SCENARIOS.md).
+
+## Synthetic wildlife data
+
+The Explore section is driven by one deterministic dataset generated from a fixed seed. It supports line and bar charts, an equivalent data table, a schematic map with a regional table and observation list, static filter views and downloads. All observations are fictional. See [WILDLIFE-DATASET.md](docs/WILDLIFE-DATASET.md) and [VISUALISATION.md](docs/VISUALISATION.md).
 
 ## Defect registry and answer key
 
@@ -39,7 +61,8 @@ review status.
   [`docs/DEFECT-COVERAGE.md`](docs/DEFECT-COVERAGE.md): generated human-readable forms.
 
 The registry is generated from authoritative source records; Markdown, the CSV, the catalogue
-and the manifest are never maintained by hand. `npm run defects:check-sync` fails when they
+and the manifest are never maintained by hand. Journeys and scenarios reference the generated
+identifiers rather than copying descriptions. `npm run defects:check-sync` fails when they
 drift, and
 `npm run defects:verify` resolves every declared locator in Chromium and reports unresolved,
 ambiguous or hidden targets. See
@@ -65,6 +88,8 @@ This project provides reproducible examples for investigating:
 - **Inapplicable tests:** Rules that do not apply to a particular element or page.
 - **Human judgment:** Issues involving meaning, context, usability, or interpretation that automation cannot reliably resolve.
 - **Testing complexity:** Dynamic content, component frameworks, shadow DOM, iframes, user preferences, and interaction states.
+- **Journey-level barriers:** Focus management, redundant entry, error recovery, state persistence, back navigation, status announcements and interruption. Complete each journey outcome separately from accessibility observations.
+- **Visualisation barriers:** Colour-only series, missing chart names, hover-only values and misleading axes, each with a reviewed baseline or comparison control where one exists.
 
 Not every reported issue is a WCAG failure, and not every clean automated scan indicates an accessible experience.
 
@@ -159,7 +184,7 @@ npm run quality:check
 The checks cover spelling, Markdown structure, links, and the quality scripts themselves. See
 [QUALITY-TOOLING.md](docs/QUALITY-TOOLING.md) for scope and limitations.
 
-AI-assisted contributions should start with [AGENTS.md](AGENTS.md) and the
+AI-assisted contributions should start with [AGENTS.md](AGENTS.md), [ACCESSIBILITY.md](ACCESSIBILITY.md) and the
 [development practice](docs/DEVELOPMENT-PRACTICE.md).
 
 See the [documentation](docs/README.md) for detailed development and testing guidance.
@@ -195,6 +220,14 @@ The [documentation index](docs/README.md) provides more detailed information, in
 - [ACT fixture guidance](docs/ACT-MANIFEST-GUIDE.md)
 - [Detection matrix](docs/DETECTION-MATRIX.md)
 - [Fixture coverage and limitations](docs/COVERAGE-MATRIX.md)
+- [Information architecture](docs/INFORMATION-ARCHITECTURE.md)
+- [User journey model](docs/JOURNEYS.md)
+- [Evaluation scenarios](docs/SCENARIOS.md)
+- [Visualisation architecture](docs/VISUALISATION.md)
+- [Synthetic wildlife dataset](docs/WILDLIFE-DATASET.md)
+- [Implementation inventory](docs/IMPLEMENTATION-INVENTORY.md)
+- [Adding an experiment](docs/ADDING-AN-EXPERIMENT.md)
+- [Performance and sustainability](docs/SUSTAINABILITY.md)
 - [Accessibility testing boundaries](docs/ACCESSIBILITY-TESTING-BOUNDARIES.md)
 - [Development practice](docs/DEVELOPMENT-PRACTICE.md)
 - [Documentation quality tooling](docs/QUALITY-TOOLING.md)

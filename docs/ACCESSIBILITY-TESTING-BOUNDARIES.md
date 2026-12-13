@@ -9,6 +9,12 @@ sources described in [ADR-0001](ADR-0001-unified-defect-registry.md).
 The central rule is simple: **an intentional defect is not a regression, and a
 clean scan is not proof that the surrounding interface is accessible.**
 
+Every published route is classified in
+[`data/site/page-classifications.json`](../data/site/page-classifications.json)
+and published at `/manifests/page-classifications.json`. The classification is
+explicit, including the reasons an isolated fixture may omit shared markup. It
+is not a page-wide exemption for accidental defects.
+
 ## Three categories
 
 | Category | What it contains | What to test | What counts as a failure |

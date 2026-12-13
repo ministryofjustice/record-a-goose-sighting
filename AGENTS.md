@@ -8,7 +8,7 @@ together.
 
 ## Read before changing anything
 
-1. [README.md](README.md) and the [documentation index](docs/README.md).
+1. [README.md](README.md), [ACCESSIBILITY.md](ACCESSIBILITY.md) and the [documentation index](docs/README.md).
 2. [ADR-0001](docs/ADR-0001-unified-defect-registry.md) before touching defect
    data, identifiers, fingerprints, or generated artefacts.
 3. [ACCESSIBILITY-TESTING-BOUNDARIES.md](docs/ACCESSIBILITY-TESTING-BOUNDARIES.md)
@@ -16,7 +16,10 @@ together.
 4. [DEVELOPMENT-PRACTICE.md](docs/DEVELOPMENT-PRACTICE.md) for the workflow and
    approval gates.
 5. [QUALITY-TOOLING.md](docs/QUALITY-TOOLING.md) for the documentation checks.
-6. The existing tests and implementation. Do not recreate a capability that is
+6. [INFORMATION-ARCHITECTURE.md](docs/INFORMATION-ARCHITECTURE.md),
+   [JOURNEYS.md](docs/JOURNEYS.md) and [SCENARIOS.md](docs/SCENARIOS.md) before
+   changing the shell, a page classification, a journey or a scenario.
+7. The existing tests and implementation. Do not recreate a capability that is
    already present.
 
 ## Documentation-driven development

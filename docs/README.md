@@ -18,7 +18,10 @@ document to contribute.
 | Compare testing engines or use the benchmark as a researcher | [RESEARCH.md](RESEARCH.md) → [OPEN-SCANS-INTEGRATION.md](OPEN-SCANS-INTEGRATION.md) → [LEARNINGS.md](LEARNINGS.md) |
 | Find the external resources page or add a resource | [RESOURCES.md](RESOURCES.md) → [data/resources.json](../data/resources.json) → [CONTRIBUTING-DEFECTS.md](CONTRIBUTING-DEFECTS.md) |
 | Maintain the registry, schemas, or published data | [ADR-0001](ADR-0001-unified-defect-registry.md) → [DEFECT-DATA.md](DEFECT-DATA.md) → [ACCESSIBILITY-TESTING-BOUNDARIES.md](ACCESSIBILITY-TESTING-BOUNDARIES.md) |
-| Work as an AI agent in this repository | [AGENTS.md](../AGENTS.md) → [DEVELOPMENT-PRACTICE.md](DEVELOPMENT-PRACTICE.md) → [QUALITY-TOOLING.md](QUALITY-TOOLING.md) |
+| Understand the research playground structure | [INFORMATION-ARCHITECTURE.md](INFORMATION-ARCHITECTURE.md) → [IMPLEMENTATION-INVENTORY.md](IMPLEMENTATION-INVENTORY.md) |
+| Add or evaluate a user journey | [JOURNEYS.md](JOURNEYS.md) → [SCENARIOS.md](SCENARIOS.md) → [ADDING-AN-EXPERIMENT.md](ADDING-AN-EXPERIMENT.md) |
+| Work on the wildlife data service | [WILDLIFE-DATASET.md](WILDLIFE-DATASET.md) → [VISUALISATION.md](VISUALISATION.md) |
+| Work as an AI agent in this repository | [AGENTS.md](../AGENTS.md) → [ACCESSIBILITY.md](../ACCESSIBILITY.md) → [DEVELOPMENT-PRACTICE.md](DEVELOPMENT-PRACTICE.md) → [QUALITY-TOOLING.md](QUALITY-TOOLING.md) |
 
 ## Tutorials and orientation
 
@@ -43,6 +46,8 @@ document to contribute.
 | [DEVELOPMENT-PRACTICE.md](DEVELOPMENT-PRACTICE.md) | Documentation-driven workflow, change categories, and approval gates |
 | [QUALITY-TOOLING.md](QUALITY-TOOLING.md) | Spelling, Markdown, link, and change-aware quality commands |
 | [CONTROLS.md](CONTROLS.md) | Conforming controls, false-positive candidates and the control registry |
+| [ADDING-AN-EXPERIMENT.md](ADDING-AN-EXPERIMENT.md) | The contributor checklist for a new experiment or controlled barrier |
+| [SCENARIOS.md](SCENARIOS.md) | How reproducible conditions are registered and published |
 | [FALSE-POSITIVES.md](FALSE-POSITIVES.md) | False positives, false negatives and false assurance |
 | [RESOURCES.md](RESOURCES.md) | External resource catalogue, verification and reuse rules |
 | [services/lab/reviews/README.md](../services/lab/reviews/README.md) | Review status, evidence requirements, and governance |
@@ -53,6 +58,12 @@ document to contribute.
 | :--- | :--- |
 | [ADR-0001-unified-defect-registry.md](ADR-0001-unified-defect-registry.md) | Why the registry is generated, which files are authoritative, and how identifiers work |
 | [ADR-0002-documentation-quality-tooling.md](ADR-0002-documentation-quality-tooling.md) | Decisions behind the documentation checks and change-aware CI |
+| [INFORMATION-ARCHITECTURE.md](INFORMATION-ARCHITECTURE.md) | Primary sections, shared shell, navigation and page classifications |
+| [JOURNEYS.md](JOURNEYS.md) | The journey model, identifiers, public instructions and evaluation boundary |
+| [VISUALISATION.md](VISUALISATION.md) | Accessible visualisation baselines, experiments and technology choices |
+| [WILDLIFE-DATASET.md](WILDLIFE-DATASET.md) | Dataset provenance, fields, determinism and edge cases |
+| [IMPLEMENTATION-INVENTORY.md](IMPLEMENTATION-INVENTORY.md) | What existed, what changed, actual counts and what remains unchanged |
+| [SUSTAINABILITY.md](SUSTAINABILITY.md) | Measured output, dependency restraint and trade-offs |
 | [ACT-ALIGNMENT.md](ACT-ALIGNMENT.md) | How the new patterns relate to approved and proposed ACT rules |
 | [KNOWN-CONTROLS.md](KNOWN-CONTROLS.md) | Generated answer key for conforming controls and comparison controls |
 | [ACCESSIBILITY-TESTING-BOUNDARIES.md](ACCESSIBILITY-TESTING-BOUNDARIES.md) | Intentional defects, surrounding UI, unverified findings, and evidence requirements |
@@ -86,3 +97,9 @@ key is at `/steps/answers/`; the external resource catalogue is at `/resources/`
 the filterable defect catalogue is at `/defects/`; the conforming-control
 catalogue is at `/controls/`. The laboratory index is at `/lab/` and its
 generated fixture catalogue is at `/lab/catalogue/`.
+
+The research playground adds `/explore/`, `/journeys/`, `/learn/`, `/results/`,
+`/reference/`, `/search/` and `/settings/`. Machine-readable manifests are at
+`/journeys/manifest.json`, `/scenarios/manifest.json`,
+`/manifests/evaluation.json`, `/manifests/ai-tasks.json`,
+`/manifests/page-classifications.json` and `/search-index.json`.

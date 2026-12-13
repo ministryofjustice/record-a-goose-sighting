@@ -35,6 +35,12 @@ become a prerequisite for building or using this project.
 - `/controls/manifest.json` — `known-controls-published/1`, the conforming-control and false-positive handover
 - `/controls/index.html` — generated control catalogue
 - `/controls/known-controls.json` and `/controls/known-controls.schema.json` — direct downloads
+- `/journeys/manifest.json` — `journeys-published/1`, including objectives, steps, reset strategies and reference identifiers
+- `/scenarios/manifest.json` — `scenarios-published/1`, including conditions, targets and reference expectations
+- `/manifests/evaluation.json` — `evaluation-manifest/1`, with `observedResults: null` when no independent run has been imported
+- `/manifests/open-scans-capability.json` — the capability mapping and upstream requirements
+- `/manifests/ai-tasks.json` — AI evaluation task descriptions without answers in the default task text
+- `/manifests/page-classifications.json` — the explicit infrastructure, mixed-environment and isolated-fixture manifest
 
 The defect manifest is generated from `data/known-defects.json` and carries the registry
 version, the site URL, source digests, counts and the full defect list. Each defect includes
@@ -75,6 +81,22 @@ comparing fingerprints.
   `not-run` means no observation exists.
 - **Review requirement:** `reviewStatus.dimensions.independentReview` distinguishes reviewed
   from unreviewed expectations.
+
+## Journey and scenario handover
+
+The journey manifest gives a consumer the objective, steps, routes, expected states, reset strategy and defect/control references. It does not prescribe an engine or an execution framework. A consumer must apply the reset strategy and any application-state query parameters.
+
+The scenario manifest gives reproducible conditions. A consumer must record the emulation method, browser version (when available) and the difference between an unsupported scenario and an untested one.
+
+The capability mapping at `data/evaluation/open-scans-capability.json` distinguishes:
+
+- supported now;
+- supported with existing configuration;
+- requires Open Scans changes;
+- requires manual evaluation;
+- not yet supported.
+
+It is a hand-reviewed mapping, not a claim that Open Scans currently supports every item. Upstream changes are listed under `upstreamRequirements` and require separate approval. This repository does not modify the Open Scans repository or its issue queue.
 
 ## Compatibility rules
 
@@ -160,3 +182,7 @@ changes the defect count or implies that the control is a failure.
 | :--- | :--- |
 | `known-defects/1` | Initial generated registry: imported Goose defects, derived ACT failures, curated subtle defects. |
 | `known-controls/1` | Initial generated control registry: curated conforming controls, derived ACT passed/inapplicable examples, derived comparison controls and false-positive observation support. |
+| `journeys-published/1` | Journey objectives, steps, routes, reset strategies and reference identifiers. |
+| `scenarios-published/1` | Reproducible conditions, targets and declared reference expectations. |
+| `evaluation-manifest/1` | Capability mapping, scenario counts and an explicit `observedResults: null` when no independent run exists. |
+| `page-classifications/1` | Infrastructure, mixed-environment and isolated-fixture routes with documented exemptions. |

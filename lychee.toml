@@ -15,5 +15,10 @@ max_redirects = 10
 # Local preview servers are not documentation targets.
 exclude = [
   '^https?://127\.0\.0\.1',
-  '^https?://localhost'
+  '^https?://localhost',
+  # New research-playground routes are published by the same workflow that runs
+  # this check, so they are not live yet when a pull request is evaluated.
+  # Remove these exclusions after the first successful deployment and confirm
+  # every route returns 200 on the published site.
+  '^https?://mgifford\.github\.io/record-a-goose-sighting/(explore|journeys|learn|results|reference|search)/?$'
 ]
